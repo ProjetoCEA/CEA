@@ -44,9 +44,9 @@ function documentHTML(a,content,path,article){
 ${article?'<progress max="100" value="0" aria-label="Progresso da leitura"></progress>':''}</header>
 <main class="wrap">${content}</main>
 <footer><div class="wrap"><a class="brand" href="blog.html">CEA<em>blog</em></a>
-<p>Publicação independente da equipe do Projeto CEA. A UFMS não participa da gestão do site nem responde pelo conteúdo publicado.</p>
+<p>Publicação independente da equipe do Projeto CEA.</p>
 <div data-privacidade><a href="../privacidade.html">Privacidade</a></div>
-<div class="foot"><a href="mailto:conhecendoengdealimentos@gmail.com">Sugira uma pauta</a><a href="conteudos.html">Conteúdos do CEA</a><span>Imagens desta edição geradas por IA</span></div></div></footer>
+<div class="foot"><a href="mailto:conhecendoengdealimentos@gmail.com">Sugira uma pauta</a><a href="conteudos.html">Conteúdos do CEA</a></div></div></footer>
 ${article?`<script>function progress(){document.querySelector('progress').value=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)}addEventListener('scroll',progress,{passive:true});progress()</script>`:''}
 <script src="../privacidade.js"></script></body></html>\n`;
 }
