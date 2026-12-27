@@ -1,5 +1,107 @@
 [
   {
+    "slug": "whey-protein-aquecido",
+    "tema": "Mitos e verdades",
+    "titulo": "Whey protein perde o efeito quando aquecido?",
+    "seo": "Whey protein perde o efeito quando aquecido? | Blog do CEA",
+    "autor": "Equipe do Projeto CEA",
+    "data": "2026-12-27",
+    "resumo": "Pode colocar whey no café quente ou na massa do bolo? Entenda por que a proteína forma grumos, o que muda com o calor e como acertar a textura.",
+    "capa": "img/cea-whey-panqueca.webp",
+    "alt": "Ilustração de uma medida de whey protein ao lado de panquecas com morangos e café",
+    "secoes": [
+      {
+        "titulo": "O whey ainda conta como proteína depois de ir ao fogo?",
+        "indice": null,
+        "paragrafos": [
+          "Sim. Em preparos comuns, como uma panqueca ou um café com leite, aquecer o whey não faz a proteína perder automaticamente seu valor nutricional. O calor pode mudar a forma das proteínas do soro do leite e a textura da receita. Isso, por si só, não impede que o organismo aproveite seus aminoácidos.",
+          "A dúvida costuma surgir quando a colher encontra uma bolinha de pó no fundo da xícara. Se o whey ficou empelotado, será que estragou? A aparência pode dizer bastante sobre a mistura que você preparou. Para saber quanto da proteína o corpo consegue aproveitar, porém, precisamos olhar para outra escala."
+        ]
+      },
+      {
+        "titulo": "O que significa desnaturar uma proteína?",
+        "indice": "Desnaturação",
+        "paragrafos": [
+          "Imagine um colar de contas dobrado sobre si mesmo. As contas representam os aminoácidos. O modo como a corrente se dobra ajuda a determinar como aquela proteína se comporta na água, no leite ou em uma massa.",
+          "O calor pode desfazer parte dessas dobras. É o que os cientistas chamam de desnaturação. Trechos antes escondidos ficam expostos e podem se ligar a outras proteínas, formando agregados. A clara de ovo que passa de transparente a branca na frigideira é um exemplo familiar de como essas mudanças se tornam visíveis.",
+          "Na digestão, enzimas cortam as cadeias em fragmentos menores. Ao se desdobrar, uma proteína pode deixar mais pontos acessíveis a essas enzimas. Quando várias cadeias se agrupam, alguns pontos podem ficar menos expostos. Por isso, saber que uma proteína desnaturou não basta para prever como ela será digerida."
+        ]
+      },
+      {
+        "titulo": "Pode colocar whey no café quente sem empelotar?",
+        "indice": "Whey no café",
+        "paragrafos": [
+          "Pode. Para obter uma bebida mais lisa, coloque o whey em uma xícara com um pouco de água ou leite em temperatura ambiente. Mexa até formar um creme uniforme. Acrescente o café aos poucos, sem parar de mexer.",
+          "Quando muito pó encontra o líquido de uma só vez, a parte externa de cada montinho pode se hidratar antes do centro. Ao abrir um grumo com a colher, às vezes você encontra pó seco no meio. Esse é um problema de dispersão. O aquecimento também pode favorecer a agregação das proteínas já hidratadas.",
+          "Quer comparar? Divida a mesma quantidade de café entre duas xícaras. Em uma, misture o pó diretamente. Na outra, faça o creme primeiro. Use as mesmas quantidades de whey e leite nas duas. Observe a textura e o fundo de cada xícara. Esse teste mostra o efeito da ordem de mistura, mas não mede a qualidade nutricional."
+        ],
+        "imagem": "img/cea-whey-cafe.webp",
+        "alt": "Ilustração de uma jarra lilás despejando uma mistura cremosa em uma xícara de café",
+        "chamada": "Como misturar whey no café sem empelotar?",
+        "rotulo": "Na xícara"
+      },
+      {
+        "titulo": "E no bolo, na panqueca ou no micro-ondas?",
+        "indice": "Forno e micro-ondas",
+        "paragrafos": [
+          "Também dá para usar whey nesses preparos. Uma frase como “assei o bolo a 180 °C” informa a temperatura selecionada no forno. Ela não descreve a temperatura que cada parte da massa atingiu ao longo do tempo.",
+          "Enquanto o miolo retém bastante água, a superfície perde umidade, aquece de outro modo e forma a crosta. É por isso que um mesmo bolinho pode sair dourado por fora e úmido por dentro. Na frigideira, a diferença entre a face da panqueca que encosta no metal e a que fica exposta ao ar é ainda mais fácil de perceber.",
+          "No micro-ondas, a distribuição do calor também varia. Se for aquecer um mingau já pronto, use intervalos curtos e mexa entre eles. Outra opção é misturar o whey depois de aquecer a aveia. Assim você controla a consistência enquanto acrescenta o pó.",
+          "Se o bolo ficou seco ou elástico, olhe para a proporção dos ingredientes. A farinha fornece amido e, no caso do trigo, proteínas que formam o glúten. O whey não cumpre as mesmas funções. Antes de trocar toda a farinha pelo suplemento, teste uma substituição pequena ou use uma receita formulada com whey."
+        ],
+        "imagem": "img/cea-whey-bolo.webp",
+        "alt": "Bolinho de banana com aveia aberto ao meio, com miolo claro e crosta dourada, em um prato lilás",
+        "chamada": "O que acontece com a proteína no forno?",
+        "rotulo": "Na massa"
+      },
+      {
+        "titulo": "Quando o calor pode reduzir o valor nutricional?",
+        "indice": "Calor e lisina",
+        "paragrafos": [
+          "Além das mudanças de forma, podem ocorrer reações químicas. Uma delas envolve açúcares redutores, como a lactose, e grupos presentes nas proteínas. É uma etapa da reação de Maillard, que também participa da formação de aromas e cores em alimentos assados.",
+          "Um dos aminoácidos envolvidos é a lisina. Quando ela reage com açúcares, parte pode ficar menos disponível para o organismo. Essa ligação é chamada de glicação. O efeito depende do tempo, da temperatura, da umidade e da composição do alimento. A cor de uma panqueca não permite calcular quanta lisina está disponível.",
+          "Em 2022, Francesca Accardo e colegas estudaram proteínas comerciais de soro a 30, 60 e 90 °C em diferentes condições de acidez. Em um modelo de digestão em laboratório, a digestibilidade aumentou com o aquecimento em condições neutras e ácidas. Em condições muito alcalinas, associadas a temperaturas elevadas, a digestibilidade caiu. O estudo mostra por que uma temperatura isolada não define um limite universal para o whey."
+        ]
+      },
+      {
+        "titulo": "O que os estudos dizem sobre o aproveitamento pelo músculo?",
+        "indice": "Efeito no músculo",
+        "paragrafos": [
+          "Em um ensaio clínico publicado em 2025 no The Journal of Nutrition, pesquisadores compararam proteínas do leite com diferentes graus de glicação. Nos homens estudados, a proteína mais glicada reduziu a disponibilidade de lisina após a ingestão. Ainda assim, os pesquisadores não detectaram diferença na taxa de síntese de proteína muscular durante o período avaliado.",
+          "Esse estudo avaliou proteínas do leite em condições controladas. Não comparou um shake gelado com uma panqueca de whey, nem acompanhou o ganho de massa muscular ao longo de meses. Seria exagero transformar o resultado em promessa de que qualquer receita produz o mesmo efeito.",
+          "Para quem está na cozinha, a conclusão é simples. Escolha o momento de adicionar o whey de acordo com a textura que procura. Não há motivo para descartar uma receita só porque a proteína foi aquecida."
+        ]
+      },
+      {
+        "titulo": "Quanto de proteína do whey fica em cada porção?",
+        "indice": "Conta por porção",
+        "paragrafos": [
+          "Imagine que o rótulo informe 24 g de proteína em 30 g de pó. Se você usar esses 30 g de whey em uma massa bem misturada e dividir o preparo em seis bolinhos iguais, cada um terá cerca de 4 g de proteína provenientes do suplemento. Os ovos, o leite e a farinha entram na conta à parte.",
+          "Essa é uma estimativa pela receita, não uma medição de absorção. E ela explica uma diferença que o calor não explica. Quem toma a dose inteira em um shake consome todo o whey de uma vez. Quem come um dos seis bolinhos consome apenas um sexto da dose."
+        ]
+      }
+    ],
+    "fontes": [
+      {
+        "nome": "Van Lieshout, G. A. A. et al. (2020). How processing may affect milk protein digestion and overall physiological outcomes: A systematic review. Critical Reviews in Food Science and Nutrition, 60, 2422–2445.",
+        "url": "https://doi.org/10.1080/10408398.2019.1646703"
+      },
+      {
+        "nome": "Accardo, F. et al. (2022). Structural and chemical changes induced by temperature and pH hinder the digestibility of whey proteins. Food Chemistry, 387, 132884.",
+        "url": "https://doi.org/10.1016/j.foodchem.2022.132884"
+      },
+      {
+        "nome": "Abd El-Salam, M. H. e El-Shibiny, S. (2018). Glycation of whey proteins: Technological and nutritional implications. International Journal of Biological Macromolecules, 112, 83–92.",
+        "url": "https://doi.org/10.1016/j.ijbiomac.2018.01.114"
+      },
+      {
+        "nome": "Van Lieshout, G. A. A. et al. (2025). Milk Protein Glycation Compromises Postprandial Lysine Bioavailability but does not Modulate Postprandial Muscle Protein Synthesis Rates In Vivo in Males: A Double-blind, Randomized Parallel Trial. The Journal of Nutrition, 155, 2215–2226.",
+        "url": "https://doi.org/10.1016/j.tjnut.2025.05.032"
+      }
+    ],
+    "relacionado": "tendencias-de-alimentos-2027"
+  },
+  {
     "slug": "tendencias-de-alimentos-2027",
     "tema": "Tendências e inovação",
     "titulo": "6 tendências de alimentos para 2027 que podem chegar à sua mesa",

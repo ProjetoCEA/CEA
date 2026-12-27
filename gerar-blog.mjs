@@ -18,7 +18,7 @@ const extra='[hidden]{display:none!important}.meta{display:block}.text a{text-de
 const cleanJSON=v=>JSON.stringify(v).replaceAll('<','\\u003c');
 const picture=(src,alt,lead=false)=>{
   assert(/^(img|assets)\/[a-zA-Z0-9_/-]+\.(jpg|jpeg|png|webp)$/.test(src)&&existsSync(src));
-  return `<img src="../${src}" alt="${text(alt)}" ${src.startsWith('img/cea-2027-')?'width="1536" height="1024"':''} ${lead?'fetchpriority="high"':'loading="lazy"'}>`;
+  return `<img src="../${src}" alt="${text(alt)}" ${/^img\/cea-(2027|whey)-/.test(src)?'width="1536" height="1024"':''} ${lead?'fetchpriority="high"':'loading="lazy"'}>`;
 };
 function documentHTML(a,content,path,article){
  const url=base+path, image=base+(a.capa||'assets/logo.png'), desc=text(a.resumo);
@@ -67,7 +67,7 @@ for(const a of posts.sort((a,b)=>b.data.localeCompare(a.data))){
     assert(Array.isArray(s.paragrafos)&&s.paragrafos.length);
     if(s.indice)toc+='<a href="#tema'+i+'"><b>'+String(i).padStart(2,'0')+'</b>'+text(s.indice)+'</a>';
     if(s.chamada)teasers+='<a href="'+href+'#tema'+i+'">'+picture(s.imagem,s.alt)+'<div><div class="label">'+text(s.rotulo)+'</div><h3>'+text(s.chamada)+'</h3></div></a>';
-    const photo=s.imagem?'<figure>'+picture(s.imagem,s.alt)+'<figcaption>'+text(s.legenda)+'</figcaption></figure>':'';
+    const photo=s.imagem?'<figure>'+picture(s.imagem,s.alt)+(s.legenda?'<figcaption>'+text(s.legenda)+'</figcaption>':'')+'</figure>':'';
     return '<section id="tema'+i+'"><h2>'+text(s.titulo)+'</h2>'+photo+s.paragrafos.map(p=>'<p>'+text(p)+'</p>').join('')+'</section>';
   }).join('\n');
   const refs=a.fontes.map(f=>{
@@ -80,9 +80,11 @@ for(const a of posts.sort((a,b)=>b.data.localeCompare(a.data))){
   const date=d.toLocaleDateString('pt-BR',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
   const meta=`<div class="meta">${author} &nbsp; · &nbsp; <time datetime="${a.data}">${date}</time> &nbsp; · &nbsp; ${mins} min de leitura</div>`;
   const intro='<p class="intro">'+summary+'</p>'+meta;
+  const related=posts.find(p=>p.slug===a.relacionado);
+  const more=related?'<p>Leia também <a href="artigo-'+related.slug+'.html">'+text(related.titulo)+'</a></p>':'';
   const article=`${marker}<article><div class="heading">${label}<h1>${title}</h1>${intro}</div>
-<div class="columns"><div>${cover?'<figure>'+cover+'<figcaption>'+text(a.credito||'Projeto CEA')+'</figcaption></figure>':''}
-<div class="text">${body}<h2 id="fontes">Fontes da reportagem</h2><ol>${refs}</ol>${ad('fim-artigo')}<a class="go" href="blog.html">← Voltar à capa</a></div></div>
+<div class="columns"><div>${cover?'<figure>'+cover+(a.credito?'<figcaption>'+text(a.credito)+'</figcaption>':'')+'</figure>':''}
+<div class="text">${body}${more}<h2 id="fontes">Fontes da reportagem</h2><ol>${refs}</ol>${ad('fim-artigo')}<a class="go" href="blog.html">← Voltar à capa</a></div></div>
 <aside><h3>Nesta reportagem</h3>${toc}<a href="#fontes">Fontes ↘</a></aside></div></article>`;
   files.set(path,documentHTML(a,article,path,true));
   if(!feature){
