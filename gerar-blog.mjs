@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 const read=f=>readFileSync(f,'utf8').replaceAll('\r','');
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const text=s=>{assert(typeof s==='string' && s.trim(),'Campo de texto vazio');return escape(s.trim())};
-const themes=['Tendências e inovação','Mitos e verdades','Ciência na cozinha'];
+const themes=['Tendências e inovação','Mitos e verdades','Ciência na cozinha','Sabores do Cerrado e do Pantanal','Segurança dos alimentos'];
 const base='https://projetocea.com.br/';
 const blog='pages/blog.html';
 
@@ -39,7 +39,7 @@ function documentHTML(a,content,path,article){
 <meta property="og:image:alt" content="${text(a.alt||'Projeto CEA')}"><meta property="og:description" content="${desc}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${cleanJSON(schema)}</script>
-<style>${css}\n${extra}</style></head><body>
+<style>${css}\n${extra}${article?'':capaCSS}</style></head><body>
 <header><nav><a class="brand" href="blog.html">CEA<em>blog</em></a><a href="blog.html">Capa</a><a href="artigo-${posts[0].slug}.html">Reportagem</a><a href="../">Projeto CEA ↗</a></nav>
 ${article?'<progress max="100" value="0" aria-label="Progresso da leitura"></progress>':''}</header>
 <main class="wrap">${content}</main>
@@ -51,7 +51,36 @@ ${article?`<script>function progress(){document.querySelector('progress').value=
 <script src="../privacidade.js"></script></body></html>\n`;
 }
 assert(posts.length,'Mantenha pelo menos uma reportagem na capa');
-let feature='';
+// Marque até duas entradas com "destaque": true para fixá-las na capa.
+const capaCSS=`
+.vitrine{margin:0}
+.cabeca{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:2px solid;padding-bottom:18px}
+.cabeca h1{font: bold clamp(32px,4vw,50px)/1 Georgia;letter-spacing:-1.7px;margin:0}
+.busca{display:flex;gap:10px}
+.busca :is(input,select){min-width:0;width:200px;margin:0;border:1px solid #b6a5ae;color:inherit;background:transparent;border-radius:24px;font:15px Arial;padding:11px 15px}
+.vitrine [role=status]{margin:12px 0;font-size:15px}
+.grade{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 32px;padding-top:12px}
+.grade article{grid-column:span 2;border:0;padding:0;display:flex;flex-direction:column;min-width:0}
+.grade .principal{grid-column:span 3}
+.grade a{display:block}
+.grade img{aspect-ratio:1.85;object-fit:cover}
+.grade .label{margin:18px 0 9px}
+.grade h2{font:bold 27px/1.1 Georgia;letter-spacing:-.8px;margin:0;text-wrap:balance}
+.principal h2{font-size:clamp(28px,2.85vw,36px)}
+.grade p{font:17px/1.5 Arial;margin:12px 0 18px;color:#514052}
+.grade .meta{margin-top:auto;border-top:1px solid #dacdd1;padding-top:12px}
+@media(max-width:960px){.cabeca{align-items:start;flex-direction:column}.grade article{grid-column:span 3}}
+@media(max-width:660px){
+main:has(.vitrine){padding-top:20px}
+.busca{width:100%}.busca :is(input,select){width:50%;font-size:16px;padding:9px}
+.grade{display:block;padding:0}
+.grade article{padding:16px 0;border-bottom:1px solid #dacdd1}
+.grade a{display:grid;grid-template-columns:34% 1fr;gap:6px 14px;align-items:end}
+.grade img{grid-row:1/3;height:100%;aspect-ratio:1;align-self:center}
+.grade .label{font-size:10px;letter-spacing:.7px;margin:0}
+.grade h2{font-size:clamp(19px,5vw,26px);align-self:start;letter-spacing:-.4px}
+.grade p{display:none}.grade .meta{border:0;font-size:12px}
+}`;
 
 for(const a of posts.sort((a,b)=>b.data.localeCompare(a.data))){
   assert(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(a.slug),'Slug inválido');
@@ -61,12 +90,11 @@ for(const a of posts.sort((a,b)=>b.data.localeCompare(a.data))){
   assert(!files.has(path)&&(!existsSync(path)||read(path).includes(marker)),'Slug duplicado ou arquivo protegido');
   const title=text(a.titulo),summary=text(a.resumo),author=text(a.autor);
   assert(Array.isArray(a.secoes)&&a.secoes.length&&Array.isArray(a.fontes)&&a.fontes.length,'Inclua seções e fontes');
-  let toc='', teasers='';
+  let toc='';
   const label='<div class="label">'+a.tema+'</div>';
   const body=a.secoes.map((s,i)=>{
     assert(Array.isArray(s.paragrafos)&&s.paragrafos.length);
     if(s.indice)toc+='<a href="#tema'+i+'"><b>'+String(i).padStart(2,'0')+'</b>'+text(s.indice)+'</a>';
-    if(s.chamada)teasers+='<a href="'+href+'#tema'+i+'">'+picture(s.imagem,s.alt)+'<div><div class="label">'+text(s.rotulo)+'</div><h3>'+text(s.chamada)+'</h3></div></a>';
     const photo=s.imagem?'<figure>'+picture(s.imagem,s.alt)+(s.legenda?'<figcaption>'+text(s.legenda)+'</figcaption>':'')+'</figure>':'';
     return '<section id="tema'+i+'"><h2>'+text(s.titulo)+'</h2>'+photo+s.paragrafos.map(p=>'<p>'+text(p)+'</p>').join('')+'</section>';
   }).join('\n');
@@ -87,15 +115,15 @@ for(const a of posts.sort((a,b)=>b.data.localeCompare(a.data))){
 <div class="text">${body}${more}<h2 id="fontes">Fontes da reportagem</h2><ol>${refs}</ol>${ad('fim-artigo')}<a class="go" href="blog.html">← Voltar à capa</a></div></div>
 <aside><h3>Nesta reportagem</h3>${toc}<a href="#fontes">Fontes ↘</a></aside></div></article>`;
   files.set(path,documentHTML(a,article,path,true));
-  if(!feature){
-    feature=`<div class="row strip"><strong>Edição ${String(posts.length).padStart(2,'0')} / ${date}</strong><span>A ciência por trás do que você come</span></div>
-<div class="hero">${cover?'<a href="'+href+'">'+cover+'</a>':''}<div>${label}<h1><a href="${href}">${title}</a></h1>${intro}<a href="${href}" class="go">Ler reportagem <span>→</span></a></div></div>
-${teasers?'<div class="row strip"><strong>Por dentro da reportagem</strong><span>Leituras da edição</span></div><div class="cards">'+teasers+'</div>':''}`;
-  }
-  cards.push('<article class="chamada" data-tema="'+a.tema+'">'+label+'<h3><a href="'+href+'">'+title+'</a></h3><p>'+summary+'</p>'+meta+'</article>');
+  cards.push({a,html:`<article class="chamada" data-tema="${a.tema}">
+<a href="${href}">${a.capa?picture(a.capa,a.alt,cards.length<2):''}<div class="label">${a.tema}</div><h2>${title}</h2></a>
+<p>${summary}</p>${meta}</article>`});
   urls.push('    <url><loc>'+base+path+'</loc><lastmod>'+(a.atualizado||a.data)+'</lastmod></url>');
 }
-const archive=cards.length>1?`<section class="archive"><h2>Todos os artigos</h2><input type="search" placeholder="Buscar artigos" aria-label="Buscar artigos"><select aria-label="Filtrar por tema"><option value="">Todos os temas</option>${themes.map(t=>'<option>'+t+'</option>').join('')}</select><p role="status"></p>${cards.join('\n')}</section>
+cards.sort((x,y)=>Number(y.a.destaque===true)-Number(x.a.destaque===true));
+const archive=`<section class="archive vitrine"><div class="cabeca"><h1>Reportagens</h1>
+<div class="busca"><input type="search" placeholder="Buscar artigos" aria-label="Buscar artigos"><select aria-label="Filtrar por tema"><option value="">Todos os temas</option>${themes.filter(t=>posts.some(p=>p.tema===t)).map(t=>'<option>'+t+'</option>').join('')}</select></div></div>
+<p role="status"></p><div class="grade">${cards.map(({html},i)=>i<2?html.replace('class="chamada"','class="chamada principal"'):html).join('\n')}</div></section>
 <script>
 const q=document.querySelector('.archive input'),t=document.querySelector('.archive select');
 const norm=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
@@ -103,8 +131,8 @@ function filter(){let n=0;for(const el of document.querySelectorAll('.chamada'))
 el.hidden=!!(t.value&&t.value!==el.dataset.tema)||!norm(el.textContent).includes(norm(q.value.trim()));if(!el.hidden)n++}
 document.querySelector('.archive [role=status]').textContent=n?'Resultados: '+n:'Nenhum artigo encontrado.'}
 q.oninput=t.onchange=filter;
-</script>`:'';
-files.set(blog,documentHTML({...posts[0],resumo:'Conheça o mundo da Engenharia de Alimentos com o Projeto CEA. Explore tendências, mitos e a ciência por trás do que você come.'},feature+archive+ad('apos-lista'),blog,false));
+</script>`;
+files.set(blog,documentHTML({...posts[0],resumo:'Conheça o mundo da Engenharia de Alimentos com o Projeto CEA. Explore tendências, mitos e a ciência por trás do que você come.'},archive+ad('apos-lista'),blog,false));
 const map=read('sitemap.xml').replace(/ *<!-- ARTIGOS -->[^]*?<!-- FIM ARTIGOS -->\n/,'');
 files.set('sitemap.xml',map.replace('</urlset>',['    <!-- ARTIGOS -->',...urls,'    <!-- FIM ARTIGOS -->','</urlset>'].join('\n')));
 for(const [f,html] of files)writeFileSync(f,html);
