@@ -43,14 +43,26 @@ function documentHTML(a,content,path,article){
 <meta property="og:image:alt" content="${text(a.alt||'Projeto CEA')}"><meta property="og:description" content="${desc}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${cleanJSON(schema)}</script>
-<style>${css}\n${extra}${article?'':capaCSS}</style></head><body>
+<style>${css}\n${extra}${article?'':capaCSS}
+.rodape{display:grid;grid-template-columns:1.55fr 1fr 1fr 1.1fr;gap:32px}
+.rodape>div,.rodape [data-privacidade]{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin:0}
+.rodape strong{color:#ffbc52;text-transform:uppercase;letter-spacing:1.45px;font:700 12px/1.5 Arial;padding:7px 0 10px}
+.rodape p{margin:14px 0 0;max-width:250px;line-height:1.55}
+.rodape a:not(.brand),.rodape [data-privacidade] button{padding:6px 0;font:15px/1.4 Arial;text-align:left;text-decoration:none}
+.rodape :is(a,button):hover{color:#ffbc52;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){.rodape{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.rodape{gap:20px 12px}.rodape .identidade,.rodape>div:last-child{grid-column:1/-1}.rodape>div:last-child{border-top:1px solid #ffffff38;padding-top:15px}.rodape a:not(.brand),.rodape [data-privacidade] button{padding:9px 0;font-size:14px}}
+</style></head><body>
 <header><nav><a class="brand" href="blog.html">CEA<em>blog</em></a><a href="blog.html">Capa</a><a href="artigo-${posts[0].slug}.html">Reportagem</a><a href="../">Projeto CEA ↗</a></nav>
 ${article?'<progress max="100" value="0" aria-label="Progresso da leitura"></progress>':''}</header>
 <main class="wrap">${content}</main>
-<footer><div class="wrap"><a class="brand" href="blog.html">CEA<em>blog</em></a>
-<p>Publicação independente da equipe do Projeto CEA.</p>
-<div data-privacidade><a href="../privacidade.html">Privacidade</a></div>
-<p><a href="juliano-g-rocha.html">Juliano G. Rocha</a> · <a href="politica-editorial.html">Política editorial</a> · <a href="politica-editorial.html#correcoes">Correções</a></p><div class="foot"><a href="mailto:conhecendoengdealimentos@gmail.com">Sugira uma pauta</a><a href="conteudos.html">Conteúdos do CEA</a></div></div></footer>
+<footer><div class="wrap rodape">
+<div class="identidade"><a class="brand" href="blog.html">CEA<em>blog</em></a>
+<p>Publicação independente da equipe do Projeto CEA.</p></div>
+<div><strong>Explore</strong><a href="blog.html">Reportagens</a><a href="conteudos.html">Conteúdos do CEA</a><a href="../">Projeto CEA ↗</a></div>
+<div><strong>Redação</strong><a href="juliano-g-rocha.html">Juliano G. Rocha</a><a href="politica-editorial.html">Política editorial</a><a href="politica-editorial.html#correcoes">Correções</a></div>
+<div><strong>Contato e privacidade</strong><a href="mailto:conhecendoengdealimentos@gmail.com">Sugira uma pauta</a><div data-privacidade><a href="../privacidade.html">Privacidade</a></div></div>
+</div></footer>
 ${article?`<script>function progress(){document.querySelector('progress').value=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)}addEventListener('scroll',progress,{passive:true});progress()</script>`:''}
 <script src="../privacidade.js"></script></body></html>\n`;
 }
