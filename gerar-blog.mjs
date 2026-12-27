@@ -52,12 +52,13 @@ function documentHTML(a,content,path,article){
 .rodape :is(a,button):hover{color:#ffbc52;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){.rodape{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:580px){.rodape{gap:20px 12px}.rodape .identidade,.rodape>div:last-child{grid-column:1/-1}.rodape>div:last-child{border-top:1px solid #ffffff38;padding-top:15px}.rodape a:not(.brand),.rodape [data-privacidade] button{padding:9px 0;font-size:14px}}
+.brand{display:inline-flex;align-items:baseline;white-space:nowrap}.brand img{width:1.94em;height:auto;flex:none;align-self:center;object-fit:contain}
 </style></head><body>
-<header><nav><a class="brand" href="blog.html">CEA<em>blog</em></a><a href="blog.html">Capa</a><a href="artigo-${posts[0].slug}.html">Reportagem</a><a href="../">Projeto CEA ↗</a></nav>
+<header><nav><a class="brand" href="blog.html"><img src="../img/cea-blog.png" alt="CEA" width="1523" height="617"><em>blog</em></a><a href="blog.html">Capa</a><a href="artigo-${posts[0].slug}.html">Reportagem</a><a href="../">Projeto CEA ↗</a></nav>
 ${article?'<progress max="100" value="0" aria-label="Progresso da leitura"></progress>':''}</header>
 <main class="wrap">${content}</main>
 <footer><div class="wrap rodape">
-<div class="identidade"><a class="brand" href="blog.html">CEA<em>blog</em></a>
+<div class="identidade"><a class="brand" href="blog.html"><img src="../img/cea-blog.png" alt="CEA" width="1523" height="617"><em>blog</em></a>
 <p>Publicação independente da equipe do Projeto CEA.</p></div>
 <div><strong>Explore</strong><a href="blog.html">Reportagens</a><a href="conteudos.html">Conteúdos do CEA</a><a href="../">Projeto CEA ↗</a></div>
 <div><strong>Redação</strong><a href="juliano-g-rocha.html">Juliano G. Rocha</a><a href="politica-editorial.html">Política editorial</a><a href="politica-editorial.html#correcoes">Correções</a></div>
