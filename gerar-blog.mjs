@@ -20,11 +20,15 @@ const picture=(src,alt,lead=false)=>{
   assert(/^(img|assets)\/[a-zA-Z0-9_/-]+\.(jpg|jpeg|png|webp)$/.test(src)&&existsSync(src));
   return `<img src="../${src}" alt="${text(alt)}" ${/^img\/cea-(2027|whey)-/.test(src)?'width="1536" height="1024"':''} ${lead?'fetchpriority="high"':'loading="lazy"'}>`;
 };
+
+const perfil='juliano-g-rocha.html', assinatura='Juliano G. Rocha';
+const pessoa={'@type':'Person',name:'Juliano Gonçalves Rocha',alternateName:assinatura,url:base+'pages/'+perfil,image:base+'img/juliano-rocha.jpg',sameAs:['https://busca-cv-lattes.cnpq.br/curriculo/7289753945284816','https://orcid.org/0009-0009-6478-8523','https://www.linkedin.com/in/julianogrocha/']};
+const autorHTML=n=>n===assinatura?'<a style="display:inline;text-decoration:underline" href="'+perfil+'">'+text(n)+'</a>':text(n);
 function documentHTML(a,content,path,article){
  const url=base+path, image=base+(a.capa||'assets/logo.png'), desc=text(a.resumo);
- const title=article?text(a.seo||a.titulo+' | Blog do CEA'):'Blog do CEA | Ciência e Engenharia de Alimentos';
- const data=article?{'@type':'Article',headline:a.titulo,description:a.resumo,image:[image,...a.secoes.filter(s=>s.imagem).map(s=>base+s.imagem)],datePublished:a.data,dateModified:a.atualizado||a.data,author:{'@type':'Person',name:a.autor},publisher:{'@type':'Organization',name:'Projeto CEA',url:base,logo:base+'assets/logo.png'},articleSection:a.tema,citation:a.fontes.map(f=>f.url),mainEntityOfPage:url}:{'@type':'Blog',name:'Blog do CEA',description:a.resumo,url,blogPost:posts.map(p=>({'@type':'BlogPosting',headline:p.titulo,url:base+'pages/artigo-'+p.slug+'.html'}))};
- const trail=[['Projeto CEA',base],['Blog',base+blog],...(article?[[a.titulo,url]]:[])];
+ const title=a.pagina?text(a.titulo)+' | Blog do CEA':article?text(a.seo||a.titulo+' | Blog do CEA'):'Blog do CEA | Ciência e Engenharia de Alimentos';
+ const data=a.pagina?{...a.pagina,url,name:a.titulo,description:a.resumo}:article?{'@type':'Article',headline:a.titulo,description:a.resumo,image:[image,...a.secoes.filter(s=>s.imagem).map(s=>base+s.imagem)],datePublished:a.data,dateModified:a.atualizado||a.data,author:a.autor===assinatura?pessoa:{'@type':'Person',name:a.autor},publisher:{'@type':'Organization',name:'Projeto CEA',url:base,logo:base+'assets/logo.png'},articleSection:a.tema,citation:a.fontes.map(f=>f.url),mainEntityOfPage:url}:{'@type':'Blog',name:'Blog do CEA',description:a.resumo,url,blogPost:posts.map(p=>({'@type':'BlogPosting',headline:p.titulo,url:base+'pages/artigo-'+p.slug+'.html'}))};
+ const trail=[['Projeto CEA',base],['Blog',base+blog],...(article||a.pagina?[[a.titulo,url]]:[])];
  const schema={'@context':'https://schema.org','@graph':[{...data,inLanguage:'pt-BR'},{'@type':'BreadcrumbList',itemListElement:trail.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))}]};
  return `<!doctype html>
 <html lang="pt-BR"><head>
@@ -46,13 +50,14 @@ ${article?'<progress max="100" value="0" aria-label="Progresso da leitura"></pro
 <footer><div class="wrap"><a class="brand" href="blog.html">CEA<em>blog</em></a>
 <p>Publicação independente da equipe do Projeto CEA.</p>
 <div data-privacidade><a href="../privacidade.html">Privacidade</a></div>
-<div class="foot"><a href="mailto:conhecendoengdealimentos@gmail.com">Sugira uma pauta</a><a href="conteudos.html">Conteúdos do CEA</a></div></div></footer>
+<p><a href="juliano-g-rocha.html">Juliano G. Rocha</a> · <a href="politica-editorial.html">Política editorial</a> · <a href="politica-editorial.html#correcoes">Correções</a></p><div class="foot"><a href="mailto:conhecendoengdealimentos@gmail.com">Sugira uma pauta</a><a href="conteudos.html">Conteúdos do CEA</a></div></div></footer>
 ${article?`<script>function progress(){document.querySelector('progress').value=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)}addEventListener('scroll',progress,{passive:true});progress()</script>`:''}
 <script src="../privacidade.js"></script></body></html>\n`;
 }
 assert(posts.length,'Mantenha pelo menos uma reportagem na capa');
 // Marque até duas entradas com "destaque": true para fixá-las na capa.
 const capaCSS=`
+.bio{max-width:850px;margin:auto;font:19px/1.65 Georgia;overflow-wrap:anywhere}.bio h1{font:bold clamp(36px,5vw,60px)/1 Georgia;letter-spacing:-.04em;margin:16px 0}.bio h2{font:bold 30px/1.15 Georgia;margin:38px 0 12px;scroll-margin-top:120px}.bio a{color:#80335c;text-decoration:underline;text-underline-offset:4px}.retrato{display:grid;grid-template-columns:35% 1fr;align-items:center;gap:6%;border-bottom:2px solid;padding-bottom:36px}.retrato img{border-radius:50%;aspect-ratio:1}.redes{display:flex;gap:16px;flex-wrap:wrap;font:bold 15px Arial}.obra{display:block;padding:14px 0;border-top:1px solid #dacdd1}@media(max-width:680px){.retrato{display:block}.retrato img{width:155px;margin-bottom:22px}}
 .vitrine{margin:0}
 .cabeca{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:2px solid;padding-bottom:18px}
 .cabeca h1{font: bold clamp(32px,4vw,50px)/1 Georgia;letter-spacing:-1.7px;margin:0}
@@ -88,7 +93,7 @@ for(const a of posts.sort((a,b)=>b.data.localeCompare(a.data))){
   assert(/^\d{4}-\d\d-\d\d$/.test(a.data)&&new Date(a.data).toISOString().startsWith(a.data),'Data inválida');
   const path='pages/artigo-'+a.slug+'.html', href=path.slice(6);
   assert(!files.has(path)&&(!existsSync(path)||read(path).includes(marker)),'Slug duplicado ou arquivo protegido');
-  const title=text(a.titulo),summary=text(a.resumo),author=text(a.autor);
+  const title=text(a.titulo),summary=text(a.resumo),author=autorHTML(a.autor);
   assert(Array.isArray(a.secoes)&&a.secoes.length&&Array.isArray(a.fontes)&&a.fontes.length,'Inclua seções e fontes');
   let toc='';
   const label='<div class="label">'+a.tema+'</div>';
@@ -106,13 +111,13 @@ for(const a of posts.sort((a,b)=>b.data.localeCompare(a.data))){
   const mins=Math.max(1,Math.ceil(body.replace(/<[^>]*>/g,' ').trim().split(/\s+/).length/200));
   const d=new Date(a.data+'T12:00:00Z');
   const date=d.toLocaleDateString('pt-BR',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
-  const meta=`<div class="meta">${author} &nbsp; · &nbsp; <time datetime="${a.data}">${date}</time> &nbsp; · &nbsp; ${mins} min de leitura</div>`;
+  const meta=`<div class="meta">Por ${author} &nbsp; · &nbsp; <time datetime="${a.data}">${date}</time> &nbsp; · &nbsp; ${mins} min de leitura</div>`;
   const intro='<p class="intro">'+summary+'</p>'+meta;
   const related=posts.find(p=>p.slug===a.relacionado);
   const more=related?'<p>Leia também <a href="artigo-'+related.slug+'.html">'+text(related.titulo)+'</a></p>':'';
   const article=`${marker}<article><div class="heading">${label}<h1>${title}</h1>${intro}</div>
 <div class="columns"><div>${cover?'<figure>'+cover+(a.credito?'<figcaption>'+text(a.credito)+'</figcaption>':'')+'</figure>':''}
-<div class="text">${body}${more}<h2 id="fontes">Fontes da reportagem</h2><ol>${refs}</ol>${ad('fim-artigo')}<a class="go" href="blog.html">← Voltar à capa</a></div></div>
+<div class="text">${body}${more}<h2 id="fontes">Fontes da reportagem</h2><ol>${refs}</ol><p><a href="politica-editorial.html#correcoes">Sugerir uma correção</a></p>${ad('fim-artigo')}<a class="go" href="blog.html">← Voltar à capa</a></div></div>
 <aside><h3>Nesta reportagem</h3>${toc}<a href="#fontes">Fontes ↘</a></aside></div></article>`;
   files.set(path,documentHTML(a,article,path,true));
   cards.push({a,html:`<article class="chamada" data-tema="${a.tema}">
@@ -133,6 +138,32 @@ document.querySelector('.archive [role=status]').textContent=n?'Resultados: '+n:
 q.oninput=t.onchange=filter;
 </script>`;
 files.set(blog,documentHTML({...posts[0],resumo:'Conheça o mundo da Engenharia de Alimentos com o Projeto CEA. Explore tendências, mitos e a ciência por trás do que você come.'},archive+ad('apos-lista'),blog,false));
+
+function pagina(nome,info,html){
+ const path='pages/'+nome;
+ files.set(path,documentHTML(info,'<div class="bio">'+html+'</div>',path,false));
+ urls.push('    <url><loc>'+base+path+'</loc></url>');
+}
+pagina(perfil,{titulo:pessoa.name,resumo:'Conheça Juliano G. Rocha, coordenador-geral do Projeto CEA, suas pesquisas em alimentos e as reportagens que assina.',capa:'img/juliano-rocha.jpg',alt:pessoa.name,pagina:{'@type':'ProfilePage',mainEntity:pessoa}},`
+<div class="retrato"><img src="../img/juliano-rocha.jpg" alt="Juliano Gonçalves Rocha" width="2088" height="2088">
+<div><div class="label">Coordenação geral · Projeto CEA</div><h1>Juliano Gonçalves Rocha</h1>
+<p>Assina como <strong>Juliano G. Rocha</strong>. Estuda Engenharia de Alimentos e pesquisa o desenvolvimento de novos produtos e os bigéis, materiais que combinam um gel à base de água e outro à base de óleo.</p>
+<div class="redes">${pessoa.sameAs.map((url,i)=>'<a href="'+url+'">'+['Currículo Lattes','ORCID','LinkedIn'][i]+'</a>').join('')}</div></div></div>
+<h2>Do microfone à coordenação do CEA</h2>
+<p>Juliano entrou no Projeto CEA em abril de 2025, quando criou um podcast de divulgação científica. Mais tarde, assumiu a coordenação geral do projeto. Hoje, também escreve para o blog sobre a ciência por trás dos alimentos.</p>
+<p>No 7º semestre de Engenharia de Alimentos, participa de uma pesquisa que incorpora frutos nativos do Cerrado e do Pantanal a massas alimentícias. No projeto Rota da Qualidade, trabalha com qualidade e segurança dos alimentos e integra a equipe do FoodSafe Fácil, aplicativo que auxilia empresas do setor na gestão e na regularização de suas atividades.</p>
+<h2>Da biologia à inovação</h2>
+<p>Entre 2015 e 2020, cursou o bacharelado em Ciências Biológicas na UFMS. No Herbário CGMS, incorporou ao acervo plantas prensadas e secas, chamadas exsicatas, e pesquisou características funcionais de leguminosas do Chaco úmido brasileiro.</p>
+<p>Foi monitor de Biologia Celular e Biologia Instrumental em Ciências Biológicas e de Microbiologia em Engenharia de Alimentos. Durante o edital UFMS TechLabs, reuniu uma equipe para propor uma alternativa ao soro fetal bovino usado no cultivo de células.</p>
+<p>Também estagiou no Centro de Reabilitação de Animais Silvestres, no Ibama/MS e no Imasul/MS. Em Campo Grande (MS), foi voluntário na COP15 sobre espécies migratórias. Fora dos projetos, gosta de viajar e adora gatos.</p>
+<h2>Reportagens de Juliano</h2>${posts.filter(p=>p.autor===assinatura).map(p=>'<a class="obra" href="artigo-'+p.slug+'.html">'+text(p.titulo)+' →</a>').join('')}`);
+pagina('politica-editorial.html',{titulo:'Política editorial e de correções',resumo:'Como o Blog do CEA seleciona fontes, identifica autores e recebe pedidos de correção.',pagina:{'@type':'WebPage'}},`
+<div class="label">Blog do CEA</div><h1>Política editorial e de correções</h1>
+<h2>Como escolhemos as pautas</h2><p>Partimos de dúvidas dos leitores, pesquisas e mudanças no setor de alimentos. Valorizamos os saberes das comunidades do Cerrado e do Pantanal e identificamos a origem dos usos tradicionais relatados.</p>
+<h2>Fontes e autoria</h2><p>Indicamos quem assina cada reportagem e as fontes consultadas. Priorizamos estudos científicos e documentos técnicos. Diferenciamos projeções de mercado, resultados de pesquisas e observações próprias. Quando houver revisão científica, identificaremos o revisor e sua área de atuação.</p>
+<h2>Independência editorial</h2><p>A equipe do Projeto CEA responde pelas decisões editoriais. Identificamos publicidade, patrocínios e conflitos de interesse relevantes. Anunciantes não escolhem as conclusões das reportagens.</p>
+<h2>Ilustrações e inteligência artificial</h2><p>Podemos usar inteligência artificial como apoio à redação e à ilustração. Cabe aos autores conferir as fontes e a precisão das representações. Ilustrações não constituem registros de experimentos.</p>
+<h2 id="correcoes">Como solicitar uma correção</h2><p>Escreva para <a href="mailto:conhecendoengdealimentos@gmail.com?subject=Correção%20no%20blog">conhecendoengdealimentos@gmail.com</a> com o link da reportagem, o trecho em questão e, se possível, uma fonte. A equipe avaliará o pedido e confrontará as informações com as referências disponíveis.</p><p>Correções que alterem o sentido do texto serão registradas na reportagem com a data e a explicação da mudança. Ajustes de ortografia não alteram a data de atualização.</p>`);
 const map=read('sitemap.xml').replace(/ *<!-- ARTIGOS -->[^]*?<!-- FIM ARTIGOS -->\n/,'');
 files.set('sitemap.xml',map.replace('</urlset>',['    <!-- ARTIGOS -->',...urls,'    <!-- FIM ARTIGOS -->','</urlset>'].join('\n')));
 for(const [f,html] of files)writeFileSync(f,html);
