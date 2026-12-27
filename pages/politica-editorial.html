@@ -45,7 +45,16 @@ main:has(.vitrine){padding-top:20px}
 .grade .label{font-size:10px;letter-spacing:.7px;margin:0}
 .grade h2{font-size:clamp(19px,5vw,26px);align-self:start;letter-spacing:-.4px}
 .grade p{display:none}.grade .meta{border:0;font-size:12px}
-}</style></head><body>
+}
+.rodape{display:grid;grid-template-columns:1.55fr 1fr 1fr 1.1fr;gap:32px}
+.rodape>div,.rodape [data-privacidade]{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin:0}
+.rodape strong{color:#ffbc52;text-transform:uppercase;letter-spacing:1.45px;font:700 12px/1.5 Arial;padding:7px 0 10px}
+.rodape p{margin:14px 0 0;max-width:250px;line-height:1.55}
+.rodape a:not(.brand),.rodape [data-privacidade] button{padding:6px 0;font:15px/1.4 Arial;text-align:left;text-decoration:none}
+.rodape :is(a,button):hover{color:#ffbc52;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){.rodape{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.rodape{gap:20px 12px}.rodape .identidade,.rodape>div:last-child{grid-column:1/-1}.rodape>div:last-child{border-top:1px solid #ffffff38;padding-top:15px}.rodape a:not(.brand),.rodape [data-privacidade] button{padding:9px 0;font-size:14px}}
+</style></head><body>
 <header><nav><a class="brand" href="blog.html">CEA<em>blog</em></a><a href="blog.html">Capa</a><a href="artigo-whey-protein-aquecido.html">Reportagem</a><a href="../">Projeto CEA ↗</a></nav>
 </header>
 <main class="wrap"><div class="bio">
@@ -55,9 +64,12 @@ main:has(.vitrine){padding-top:20px}
 <h2>Independência editorial</h2><p>A equipe do Projeto CEA responde pelas decisões editoriais. Identificamos publicidade, patrocínios e conflitos de interesse relevantes. Anunciantes não escolhem as conclusões das reportagens.</p>
 <h2>Ilustrações e inteligência artificial</h2><p>Podemos usar inteligência artificial como apoio à redação e à ilustração. Cabe aos autores conferir as fontes e a precisão das representações. Ilustrações não constituem registros de experimentos.</p>
 <h2 id="correcoes">Como solicitar uma correção</h2><p>Escreva para <a href="mailto:conhecendoengdealimentos@gmail.com?subject=Correção%20no%20blog">conhecendoengdealimentos@gmail.com</a> com o link da reportagem, o trecho em questão e, se possível, uma fonte. A equipe avaliará o pedido e confrontará as informações com as referências disponíveis.</p><p>Correções que alterem o sentido do texto serão registradas na reportagem com a data e a explicação da mudança. Ajustes de ortografia não alteram a data de atualização.</p></div></main>
-<footer><div class="wrap"><a class="brand" href="blog.html">CEA<em>blog</em></a>
-<p>Publicação independente da equipe do Projeto CEA.</p>
-<div data-privacidade><a href="../privacidade.html">Privacidade</a></div>
-<p><a href="juliano-g-rocha.html">Juliano G. Rocha</a> · <a href="politica-editorial.html">Política editorial</a> · <a href="politica-editorial.html#correcoes">Correções</a></p><div class="foot"><a href="mailto:conhecendoengdealimentos@gmail.com">Sugira uma pauta</a><a href="conteudos.html">Conteúdos do CEA</a></div></div></footer>
+<footer><div class="wrap rodape">
+<div class="identidade"><a class="brand" href="blog.html">CEA<em>blog</em></a>
+<p>Publicação independente da equipe do Projeto CEA.</p></div>
+<div><strong>Explore</strong><a href="blog.html">Reportagens</a><a href="conteudos.html">Conteúdos do CEA</a><a href="../">Projeto CEA ↗</a></div>
+<div><strong>Redação</strong><a href="juliano-g-rocha.html">Juliano G. Rocha</a><a href="politica-editorial.html">Política editorial</a><a href="politica-editorial.html#correcoes">Correções</a></div>
+<div><strong>Contato e privacidade</strong><a href="mailto:conhecendoengdealimentos@gmail.com">Sugira uma pauta</a><div data-privacidade><a href="../privacidade.html">Privacidade</a></div></div>
+</div></footer>
 
 <script src="../privacidade.js"></script></body></html>
