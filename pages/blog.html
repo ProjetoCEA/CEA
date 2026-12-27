@@ -8,7 +8,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Acompanhe as novidades e tendências do setor de alimentos, descubra o que a ciência diz sobre mitos populares e entenda o que acontece com a comida no dia a dia.">
-    <meta property="og:title" content="Conheça o mundo da Engenharia de Alimentos | Projeto CEA UFMS">
+    <meta property="og:title" content="Conheça o mundo da Engenharia de Alimentos | Projeto CEA">
     <meta property="og:description" content="Acompanhe as novidades e tendências do setor de alimentos, descubra o que a ciência diz sobre mitos populares e entenda o que acontece com a comida no dia a dia.">
     <meta property="og:image" content="https://projetocea.com.br/assets/logo.png">
     <meta property="og:type" content="website">
@@ -20,6 +20,31 @@
         main .page-hero { padding-block: clamp(60px, 10vw, 132px); }
         .page-hero h1 { max-width: 24ch; margin-inline: auto; text-wrap: balance; line-height: 1.15; }
         .page-hero p { max-width: 58ch; color: var(--bege); line-height: 1.65; text-wrap: pretty; }
+
+        .revista {max-width:1100px;margin:auto;padding:48px 20px 64px;color:#431d50}
+        .revista h2,.leitura h2 {font:700 clamp(1.6rem,4vw,2.1rem)/1.2 Georgia,serif;margin:0 0 20px}
+        .temas,.grade {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px}
+        .temas section,.chamada {padding:26px;border-radius:22px;background:#f2e6fb;color:#431d50}
+        .temas section:nth-child(2){background:#ffe5af}
+        .temas section:nth-child(3){background:#431d50;color:#fff5de}
+        .temas svg {width:56px;height:56px;display:block;margin-bottom:24px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+        .temas h3,.chamada h3 {font:700 1.45rem/1.2 Georgia,serif;margin:0 0 10px;color:inherit}
+        .temas p,.chamada p {color:inherit;line-height:1.6}
+        .revista a,.leitura a {color:inherit;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+        .pauta {margin-top:32px;line-height:1.7}
+        .filtros {display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+        .filtros input,.filtros select {font:inherit;min-width:0;max-width:100%;padding:12px;border:1px solid #78567e;border-radius:12px;color:#431d50;background:white}
+        .filtros input {flex:1 1 240px}
+        .chamada img,.leitura img {display:block;border-radius:14px;width:100%;margin:0 0 20px}
+        .chamada img {aspect-ratio:16/9;object-fit:cover}
+        .chamada small,.leitura small {display:block;font-weight:600;margin:12px 0}
+        .leitura {max-width:780px;margin:auto;padding:48px 20px;color:#431d50;overflow-wrap:anywhere}
+        .leitura h1 {font:700 clamp(2rem,6vw,3.4rem)/1.08 Georgia,serif;margin:18px 0}
+        .leitura p,.leitura li {font-size:1.1rem;line-height:1.8;margin:16px 0}
+        .leitura h2 {margin:32px 0 12px}
+        .leitura ol {padding-left:24px}
+        .publicidade:not([hidden]) {display:block;width:100%;margin:32px auto;text-align:center;font-size:.8rem}
+        .revista [hidden],.leitura [hidden] {display:none!important}
     </style>
 
 
@@ -33,7 +58,7 @@
         <a href="../" class="logo logo-idv">
     <img
         src="../assets/idv/logo-cea-horizontal.png"
-        alt="CEA UFMS — Página inicial"
+        alt="CEA — Página inicial"
         class="logo-idv-img"
     >
 </a>
@@ -60,6 +85,32 @@
         <h1>Conheça o mundo da Engenharia de Alimentos</h1>
         <p>Acompanhe as novidades e tendências do setor de alimentos, descubra o que a ciência diz sobre mitos populares e entenda o que acontece com a comida no dia a dia.</p>
     </section>
+    <div class="revista">
+        <!-- INICIO DA LISTA -->
+        <aside class="publicidade" data-posicao="apos-lista" aria-label="Publicidade" hidden>Publicidade</aside>
+        <!-- FIM DA LISTA -->
+        <div id="temas">
+            <h2>O que vem por aí</h2>
+            <div class="temas">
+                <section>
+                    <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M6 46h44M10 38l13-14 9 7 15-20M35 11h12v12"/><circle cx="13" cy="13" r="5"/></svg>
+                    <h3>Tendências e inovação</h3>
+                    <p>Como as embalagens inteligentes podem indicar o frescor dos alimentos? Vamos acompanhar as tecnologias que chegam às prateleiras.</p>
+                </section>
+                <section>
+                    <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="23" cy="23" r="17"/><path d="M35 35l15 15M17 19a6 6 0 1 1 9 5q-3 2-3 5M23 34h.1"/></svg>
+                    <h3>Mitos e verdades</h3>
+                    <p>Congelar um alimento muda seu valor nutricional? Vamos investigar as afirmações que circulam por aí e mostrar o que os estudos dizem.</p>
+                </section>
+                <section>
+                    <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M8 26h40v12q0 10-10 10H18Q8 48 8 38ZM3 21h50M22 21v-5h12v5M8 32H2M48 32h6M16 15C9 10 20 8 14 3M41 15C34 10 45 8 39 3"/></svg>
+                    <h3>Ciência na cozinha</h3>
+                    <p>Por que o pão ganha uma crosta dourada e a maçã escurece depois de cortada? Vamos explorar as transformações que acontecem na cozinha.</p>
+                </section>
+            </div>
+        </div>
+        <p class="pauta"><strong>Qual é a sua dúvida sobre alimentos?</strong> <a href="mailto:conhecendoengdealimentos@gmail.com?subject=Sugest%C3%A3o%20para%20o%20Blog%20CEA">Sugira um tema para o Blog</a>.</p>
+    </div>
 </main>
 
 <footer class="footer-modern">
@@ -71,7 +122,6 @@
                     <img src="../assets/logo.png" alt="Logo CEA" class="footer-logo-icon">
                     <div>
                         <span class="logo-cea">CEA</span>
-                        <span class="logo-sub">UFMS</span>
                     </div>
                 </div>
 
@@ -91,15 +141,16 @@
 
             <div class="footer-column">
                 <h4>Projeto CEA</h4>
-                <span>UFMS</span>
+                <span>Engenharia de Alimentos</span>
                 <span>Campo Grande · MS</span>
             </div>
 
         </div>
 
         <div data-privacidade><a href="../privacidade.html">Política de privacidade</a></div>
+        <p style="max-width:72ch;margin:20px auto;text-align:center;color:#fff5de;font-size:.9rem;line-height:1.6">Site independente, administrado pela equipe do Projeto CEA. A UFMS não participa da gestão do site nem responde pelo conteúdo publicado.</p>
         <div class="footer-bottom">
-            <p>© 2026 Projeto CEA – UFMS</p>
+            <p>© 2026 Projeto CEA</p>
             <span class="footer-signature">Feito com ❤️ por Juliano Rocha</span>
         </div>
     </div>
