@@ -16,13 +16,45 @@
 @media(max-width:850px){.hero,.columns,.cards{grid-template-columns:1fr;gap:24px}.hero img{height:auto;min-height:0}.hero>a{height:auto}.columns aside{position:static;grid-row:1;border-top-width:2px}aside h3{font-size:24px;margin-bottom:8px}aside a{padding:7px 0;font-size:15px}nav{height:66px;gap:15px}nav a{font-size:13px}nav a:last-child{border:0;padding:0}.brand{font-size:38px;letter-spacing:-3px}.brand em{font-size:23px;margin-left:6px}.strip{font-size:10px;letter-spacing:.35px}.intro{font-size:20px}.text p{font-size:19px}.heading h1{font-size:clamp(36px,8vw,56px)}main{padding-top:25px}.meta{font-size:13px}.cards a{gap:12px}.cards .label{font-size:10px;letter-spacing:.5px}.cards img{height:100%;min-height:110px}.cards h3{font-size:21px}.text h2{margin-top:31px}.row{gap:8px}}
 @media(max-width:420px){nav a:nth-child(3){display:none}.brand em{font-size:21px}.strip span{max-width:54%;text-align:right}.hero h1{font-size:35px}}
 
-[hidden]{display:none!important}.meta{display:block}.text a{text-decoration:underline;overflow-wrap:anywhere}.archive input,.archive select{padding:12px;font:inherit;margin:8px 8px 8px 0;max-width:100%}.archive article{border-top:1px solid #ccbcca;padding:20px 0}.archive h3{font-size:27px}.archive{margin:42px 0}.hero img{object-fit:cover}#cea-panel{font-family:Arial,sans-serif}footer [data-privacidade]{justify-content:flex-start;margin:0}footer [data-privacidade] a{padding-left:0}.heading h1,.hero h1{overflow-wrap:anywhere} .text figure img{aspect-ratio:3/2}</style></head><body>
+[hidden]{display:none!important}.meta{display:block}.text a{text-decoration:underline;overflow-wrap:anywhere}.archive input,.archive select{padding:12px;font:inherit;margin:8px 8px 8px 0;max-width:100%}.archive article{border-top:1px solid #ccbcca;padding:20px 0}.archive h3{font-size:27px}.archive{margin:42px 0}.hero img{object-fit:cover}#cea-panel{font-family:Arial,sans-serif}footer [data-privacidade]{justify-content:flex-start;margin:0}footer [data-privacidade] a{padding-left:0}.heading h1,.hero h1{overflow-wrap:anywhere} .text figure img{aspect-ratio:3/2}
+.vitrine{margin:0}
+.cabeca{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:2px solid;padding-bottom:18px}
+.cabeca h1{font: bold clamp(32px,4vw,50px)/1 Georgia;letter-spacing:-1.7px;margin:0}
+.busca{display:flex;gap:10px}
+.busca :is(input,select){min-width:0;width:200px;margin:0;border:1px solid #b6a5ae;color:inherit;background:transparent;border-radius:24px;font:15px Arial;padding:11px 15px}
+.vitrine [role=status]{margin:12px 0;font-size:15px}
+.grade{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 32px;padding-top:12px}
+.grade article{grid-column:span 2;border:0;padding:0;display:flex;flex-direction:column;min-width:0}
+.grade .principal{grid-column:span 3}
+.grade a{display:block}
+.grade img{aspect-ratio:1.85;object-fit:cover}
+.grade .label{margin:18px 0 9px}
+.grade h2{font:bold 27px/1.1 Georgia;letter-spacing:-.8px;margin:0;text-wrap:balance}
+.principal h2{font-size:clamp(28px,2.85vw,36px)}
+.grade p{font:17px/1.5 Arial;margin:12px 0 18px;color:#514052}
+.grade .meta{margin-top:auto;border-top:1px solid #dacdd1;padding-top:12px}
+@media(max-width:960px){.cabeca{align-items:start;flex-direction:column}.grade article{grid-column:span 3}}
+@media(max-width:660px){
+main:has(.vitrine){padding-top:20px}
+.busca{width:100%}.busca :is(input,select){width:50%;font-size:16px;padding:9px}
+.grade{display:block;padding:0}
+.grade article{padding:16px 0;border-bottom:1px solid #dacdd1}
+.grade a{display:grid;grid-template-columns:34% 1fr;gap:6px 14px;align-items:end}
+.grade img{grid-row:1/3;height:100%;aspect-ratio:1;align-self:center}
+.grade .label{font-size:10px;letter-spacing:.7px;margin:0}
+.grade h2{font-size:clamp(19px,5vw,26px);align-self:start;letter-spacing:-.4px}
+.grade p{display:none}.grade .meta{border:0;font-size:12px}
+}</style></head><body>
 <header><nav><a class="brand" href="blog.html">CEA<em>blog</em></a><a href="blog.html">Capa</a><a href="artigo-whey-protein-aquecido.html">Reportagem</a><a href="../">Projeto CEA ↗</a></nav>
 </header>
-<main class="wrap"><div class="row strip"><strong>Edição 02 / 27 de dez. de 2026</strong><span>A ciência por trás do que você come</span></div>
-<div class="hero"><a href="artigo-whey-protein-aquecido.html"><img src="../img/cea-whey-panqueca.webp" alt="Ilustração de uma medida de whey protein ao lado de panquecas com morangos e café" width="1536" height="1024" fetchpriority="high"></a><div><div class="label">Mitos e verdades</div><h1><a href="artigo-whey-protein-aquecido.html">Whey protein perde o efeito quando aquecido?</a></h1><p class="intro">Pode colocar whey no café quente ou na massa do bolo? Entenda por que a proteína forma grumos, o que muda com o calor e como acertar a textura.</p><div class="meta">Equipe do Projeto CEA &nbsp; · &nbsp; <time datetime="2026-12-27">27 de dez. de 2026</time> &nbsp; · &nbsp; 6 min de leitura</div><a href="artigo-whey-protein-aquecido.html" class="go">Ler reportagem <span>→</span></a></div></div>
-<div class="row strip"><strong>Por dentro da reportagem</strong><span>Leituras da edição</span></div><div class="cards"><a href="artigo-whey-protein-aquecido.html#tema2"><img src="../img/cea-whey-cafe.webp" alt="Ilustração de uma jarra lilás despejando uma mistura cremosa em uma xícara de café" width="1536" height="1024" loading="lazy"><div><div class="label">Na xícara</div><h3>Como misturar whey no café sem empelotar?</h3></div></a><a href="artigo-whey-protein-aquecido.html#tema3"><img src="../img/cea-whey-bolo.webp" alt="Bolinho de banana com aveia aberto ao meio, com miolo claro e crosta dourada, em um prato lilás" width="1536" height="1024" loading="lazy"><div><div class="label">Na massa</div><h3>O que acontece com a proteína no forno?</h3></div></a></div><section class="archive"><h2>Todos os artigos</h2><input type="search" placeholder="Buscar artigos" aria-label="Buscar artigos"><select aria-label="Filtrar por tema"><option value="">Todos os temas</option><option>Tendências e inovação</option><option>Mitos e verdades</option><option>Ciência na cozinha</option></select><p role="status"></p><article class="chamada" data-tema="Mitos e verdades"><div class="label">Mitos e verdades</div><h3><a href="artigo-whey-protein-aquecido.html">Whey protein perde o efeito quando aquecido?</a></h3><p>Pode colocar whey no café quente ou na massa do bolo? Entenda por que a proteína forma grumos, o que muda com o calor e como acertar a textura.</p><div class="meta">Equipe do Projeto CEA &nbsp; · &nbsp; <time datetime="2026-12-27">27 de dez. de 2026</time> &nbsp; · &nbsp; 6 min de leitura</div></article>
-<article class="chamada" data-tema="Tendências e inovação"><div class="label">Tendências e inovação</div><h3><a href="artigo-tendencias-de-alimentos-2027.html">6 tendências de alimentos para 2027 que podem chegar à sua mesa</a></h3><p>Feijão em biscoitos, fibra de caju em hambúrgueres e novas combinações de texturas. Veja seis tendências de alimentos para 2027 e o que elas significam no Brasil.</p><div class="meta">Equipe do Projeto CEA &nbsp; · &nbsp; <time datetime="2026-12-27">27 de dez. de 2026</time> &nbsp; · &nbsp; 6 min de leitura</div></article></section>
+<main class="wrap"><section class="archive vitrine"><div class="cabeca"><h1>Reportagens</h1>
+<div class="busca"><input type="search" placeholder="Buscar artigos" aria-label="Buscar artigos"><select aria-label="Filtrar por tema"><option value="">Todos os temas</option><option>Tendências e inovação</option><option>Mitos e verdades</option></select></div></div>
+<p role="status"></p><div class="grade"><article class="chamada principal" data-tema="Mitos e verdades">
+<a href="artigo-whey-protein-aquecido.html"><img src="../img/cea-whey-panqueca.webp" alt="Ilustração de uma medida de whey protein ao lado de panquecas com morangos e café" width="1536" height="1024" fetchpriority="high"><div class="label">Mitos e verdades</div><h2>Whey protein perde o efeito quando aquecido?</h2></a>
+<p>Pode colocar whey no café quente ou na massa do bolo? Entenda por que a proteína forma grumos, o que muda com o calor e como acertar a textura.</p><div class="meta">Equipe do Projeto CEA &nbsp; · &nbsp; <time datetime="2026-12-27">27 de dez. de 2026</time> &nbsp; · &nbsp; 6 min de leitura</div></article>
+<article class="chamada principal" data-tema="Tendências e inovação">
+<a href="artigo-tendencias-de-alimentos-2027.html"><img src="../img/cea-2027-caju.webp" alt="Cajus, feijão carioca, biscoitos e café sobre uma mesa roxa" width="1536" height="1024" fetchpriority="high"><div class="label">Tendências e inovação</div><h2>6 tendências de alimentos para 2027 que podem chegar à sua mesa</h2></a>
+<p>Feijão em biscoitos, fibra de caju em hambúrgueres e novas combinações de texturas. Veja seis tendências de alimentos para 2027 e o que elas significam no Brasil.</p><div class="meta">Equipe do Projeto CEA &nbsp; · &nbsp; <time datetime="2026-12-27">27 de dez. de 2026</time> &nbsp; · &nbsp; 6 min de leitura</div></article></div></section>
 <script>
 const q=document.querySelector('.archive input'),t=document.querySelector('.archive select');
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
