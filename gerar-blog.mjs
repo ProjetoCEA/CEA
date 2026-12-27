@@ -7,12 +7,52 @@ const text=s=>{assert(typeof s==='string' && s.trim(),'Campo de texto vazio');re
 const themes=['Tendências e inovação','Mitos e verdades','Ciência na cozinha'];
 const base='https://projetocea.com.br/';
 const blog='pages/blog.html';
-const page=read(blog);
+
 const posts=JSON.parse(read('artigos.json'));
 assert(Array.isArray(posts));
 const marker='<!-- Artigo gerado por gerar-blog.mjs -->';
 const files=new Map(),cards=[],urls=[];
 const ad=name=>'<aside class="publicidade" data-posicao="'+name+'" aria-label="Publicidade" hidden>Publicidade</aside>';
+const css="\n*{box-sizing:border-box}body{margin:0;background:#fffcf6;color:#28132d;font:17px/1.5 Arial,sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}img{width:100%;height:auto;display:block;object-fit:cover}header,footer{background:#321039;color:#fff8e8}.wrap,nav{width:min(1180px,90%);margin:auto}nav,.row,.meta{display:flex;align-items:center;justify-content:space-between;gap:20px}nav{height:85px}nav a{font-weight:bold;font-size:15px}.brand{font:bold 54px/.95 Georgia;letter-spacing:-5px;margin-right:auto}.brand em{font:italic 32px Georgia;letter-spacing:-2px;color:#ffbc52;margin-left:10px}nav a:last-child{border:1px solid #ffffff66;border-radius:40px;padding:9px 18px}header{position:sticky;top:0;z-index:5}progress{position:absolute;bottom:-3px;width:100%;height:3px;border:0;appearance:none;background:transparent}progress::-webkit-progress-bar{background:transparent}progress::-webkit-progress-value{background:#f69b30}progress::-moz-progress-bar{background:#f69b30}main{padding:42px 0 70px}.label,.meta,figcaption,.number{font:bold 12px/1.5 Arial;letter-spacing:1.5px;text-transform:uppercase}.label{color:#80335c}.label:before{content:'';display:inline-block;background:#f4a12a;width:10px;height:10px;border-radius:50%;margin-right:9px}.meta,figcaption{font-weight:400;text-transform:none;letter-spacing:0;font-size:14px;color:#69596a;margin-top:12px}.hero{display:grid;grid-template-columns:1.24fr 1fr;gap:4%;align-items:center;padding:26px 0 44px}.hero img{height:100%;min-height:460px}.hero>a{height:100%}h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:Georgia,serif;letter-spacing:-.045em;text-wrap:balance}h1{font-size:clamp(44px,5vw,76px);line-height:1.01;margin:19px 0 23px}.hero h1{font-size:clamp(38px,4vw,60px)}.intro{font:italic 23px/1.42 Georgia;color:#604b60}.go{display:inline-flex;gap:26px;align-items:center;background:#36143c;color:white;padding:13px 22px;border-radius:40px;font-size:15px;font-weight:bold;margin-top:26px}.strip{border-block:1px solid #402340;padding:11px 0;font-size:13px;letter-spacing:1px;text-transform:uppercase}.strip strong{color:#642552}.cards{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:25px 0}.cards a{display:grid;grid-template-columns:38% 1fr;align-items:center;gap:18px}.cards h3{font-size:clamp(22px,2vw,32px);line-height:1.1;margin-top:9px}.cards img{aspect-ratio:1.4;height:auto}.heading{max-width:1020px}.heading .intro{max-width:840px}.heading .meta{margin:24px 0 30px;border-top:1px solid #d9ccd6;padding-top:15px}.columns{display:grid;grid-template-columns:minmax(0,2.55fr) minmax(240px,1fr);gap:5%}aside{align-self:start;position:sticky;top:110px;border-top:5px solid #401449;padding-top:14px}aside h3{font-size:31px;margin-bottom:15px}aside a{display:flex;padding:14px 0;border-top:1px solid #dcd2d8;gap:17px;font-weight:600;font-size:16px}aside b{color:#91476e;font:italic 20px Georgia}.text{max-width:700px;margin:auto}.text p{font:20px/1.72 Georgia,serif;margin:20px 0}.text h2{font-size:clamp(31px,3vw,43px);line-height:1.15;margin:46px 0 21px}.text section:first-child p:first-of-type:first-letter{float:left;font:bold 76px/.83 Georgia;color:#822b58;padding:6px 9px 0 0}section,#fontes{scroll-margin-top:115px}ol{padding-left:20px}li{margin:14px 0}li a{text-decoration:underline}footer{padding:38px 0;font-size:14px}footer p{max-width:650px;margin:20px 0;color:#e7d6e8}.foot{display:flex;gap:22px;flex-wrap:wrap}.foot a{text-decoration:underline}[hidden]{display:none!important}\n@media(max-width:850px){.hero,.columns,.cards{grid-template-columns:1fr;gap:24px}.hero img{height:auto;min-height:0}.hero>a{height:auto}.columns aside{position:static;grid-row:1;border-top-width:2px}aside h3{font-size:24px;margin-bottom:8px}aside a{padding:7px 0;font-size:15px}nav{height:66px;gap:15px}nav a{font-size:13px}nav a:last-child{border:0;padding:0}.brand{font-size:38px;letter-spacing:-3px}.brand em{font-size:23px;margin-left:6px}.strip{font-size:10px;letter-spacing:.35px}.intro{font-size:20px}.text p{font-size:19px}.heading h1{font-size:clamp(36px,8vw,56px)}main{padding-top:25px}.meta{font-size:13px}.cards a{gap:12px}.cards .label{font-size:10px;letter-spacing:.5px}.cards img{height:100%;min-height:110px}.cards h3{font-size:21px}.text h2{margin-top:31px}.row{gap:8px}}\n@media(max-width:420px){nav a:nth-child(3){display:none}.brand em{font-size:21px}.strip span{max-width:54%;text-align:right}.hero h1{font-size:35px}}\n";
+const extra='[hidden]{display:none!important}.meta{display:block}.text a{text-decoration:underline;overflow-wrap:anywhere}.archive input,.archive select{padding:12px;font:inherit;margin:8px 8px 8px 0;max-width:100%}.archive article{border-top:1px solid #ccbcca;padding:20px 0}.archive h3{font-size:27px}.archive{margin:42px 0}.hero img{object-fit:cover}#cea-panel{font-family:Arial,sans-serif}footer [data-privacidade]{justify-content:flex-start;margin:0}footer [data-privacidade] a{padding-left:0}.heading h1,.hero h1{overflow-wrap:anywhere} .text figure img{aspect-ratio:3/2}';
+const cleanJSON=v=>JSON.stringify(v).replaceAll('<','\\u003c');
+const picture=(src,alt,lead=false)=>{
+  assert(/^(img|assets)\/[a-zA-Z0-9_/-]+\.(jpg|jpeg|png|webp)$/.test(src)&&existsSync(src));
+  return `<img src="../${src}" alt="${text(alt)}" ${src.startsWith('img/cea-2027-')?'width="1536" height="1024"':''} ${lead?'fetchpriority="high"':'loading="lazy"'}>`;
+};
+function documentHTML(a,content,path,article){
+ const url=base+path, image=base+(a.capa||'assets/logo.png'), desc=text(a.resumo);
+ const title=article?text(a.seo||a.titulo+' | Blog do CEA'):'Blog do CEA | Ciência e Engenharia de Alimentos';
+ const data=article?{'@type':'Article',headline:a.titulo,description:a.resumo,image:[image,...a.secoes.filter(s=>s.imagem).map(s=>base+s.imagem)],datePublished:a.data,dateModified:a.atualizado||a.data,author:{'@type':'Organization',name:a.autor,url:base+'pages/sobre.html'},publisher:{'@type':'Organization',name:'Projeto CEA',url:base,logo:base+'assets/logo.png'},articleSection:a.tema,citation:a.fontes.map(f=>f.url),mainEntityOfPage:url}:{'@type':'Blog',name:'Blog do CEA',description:a.resumo,url,blogPost:posts.map(p=>({'@type':'BlogPosting',headline:p.titulo,url:base+'pages/artigo-'+p.slug+'.html'}))};
+ const trail=[['Projeto CEA',base],['Blog',base+blog],...(article?[[a.titulo,url]]:[])];
+ const schema={'@context':'https://schema.org','@graph':[{...data,inLanguage:'pt-BR'},{'@type':'BreadcrumbList',itemListElement:trail.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))}]};
+ return `<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-8819390444301819">
+<title>${title}</title><meta name="description" content="${desc}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="${url}"><link rel="icon" href="../assets/logo.png">
+<meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Blog do CEA">
+<meta property="og:title" content="${article?text(a.titulo):title}"><meta property="og:type" content="${article?'article':'website'}">
+<meta property="og:url" content="${url}"><meta property="og:image" content="${image}">
+<meta property="og:image:alt" content="${text(a.alt||'Projeto CEA')}"><meta property="og:description" content="${desc}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${cleanJSON(schema)}</script>
+<style>${css}\n${extra}</style></head><body>
+<header><nav><a class="brand" href="blog.html">CEA<em>blog</em></a><a href="blog.html">Capa</a><a href="artigo-${posts[0].slug}.html">Reportagem</a><a href="../">Projeto CEA ↗</a></nav>
+${article?'<progress max="100" value="0" aria-label="Progresso da leitura"></progress>':''}</header>
+<main class="wrap">${content}</main>
+<footer><div class="wrap"><a class="brand" href="blog.html">CEA<em>blog</em></a>
+<p>Publicação independente da equipe do Projeto CEA. A UFMS não participa da gestão do site nem responde pelo conteúdo publicado.</p>
+<div data-privacidade><a href="../privacidade.html">Privacidade</a></div>
+<div class="foot"><a href="mailto:conhecendoengdealimentos@gmail.com">Sugira uma pauta</a><a href="conteudos.html">Conteúdos do CEA</a><span>Imagens desta edição geradas por IA</span></div></div></footer>
+${article?`<script>function progress(){document.querySelector('progress').value=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)}addEventListener('scroll',progress,{passive:true});progress()</script>`:''}
+<script src="../privacidade.js"></script></body></html>\n`;
+}
+assert(posts.length,'Mantenha pelo menos uma reportagem na capa');
+let feature='';
+
 for(const a of posts.sort((a,b)=>b.data.localeCompare(a.data))){
   assert(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(a.slug),'Slug inválido');
   assert(themes.includes(a.tema),'Tema inválido');
@@ -21,57 +61,48 @@ for(const a of posts.sort((a,b)=>b.data.localeCompare(a.data))){
   assert(!files.has(path)&&(!existsSync(path)||read(path).includes(marker)),'Slug duplicado ou arquivo protegido');
   const title=text(a.titulo),summary=text(a.resumo),author=text(a.autor);
   assert(Array.isArray(a.secoes)&&a.secoes.length&&Array.isArray(a.fontes)&&a.fontes.length,'Inclua seções e fontes');
-  const body=a.secoes.map(s=>{
+  let toc='', teasers='';
+  const label='<div class="label">'+a.tema+'</div>';
+  const body=a.secoes.map((s,i)=>{
     assert(Array.isArray(s.paragrafos)&&s.paragrafos.length);
-    return '<section><h2>'+text(s.titulo)+'</h2>'+s.paragrafos.map(p=>'<p>'+text(p)+'</p>').join('')+'</section>';
+    if(s.indice)toc+='<a href="#tema'+i+'"><b>'+String(i).padStart(2,'0')+'</b>'+text(s.indice)+'</a>';
+    if(s.chamada)teasers+='<a href="'+href+'#tema'+i+'">'+picture(s.imagem,s.alt)+'<div><div class="label">'+text(s.rotulo)+'</div><h3>'+text(s.chamada)+'</h3></div></a>';
+    const photo=s.imagem?'<figure>'+picture(s.imagem,s.alt)+'<figcaption>'+text(s.legenda)+'</figcaption></figure>':'';
+    return '<section id="tema'+i+'"><h2>'+text(s.titulo)+'</h2>'+photo+s.paragrafos.map(p=>'<p>'+text(p)+'</p>').join('')+'</section>';
   }).join('\n');
   const refs=a.fontes.map(f=>{
     assert(new URL(f.url).protocol==='https:');
     return '<li><a href="'+text(f.url)+'">'+text(f.nome)+'</a></li>';
   }).join('');
-  let cover='';
-  if(a.capa){
-    assert(/^(img|assets)\/[a-zA-Z0-9_/-]+\.(jpg|jpeg|png|webp)$/.test(a.capa)&&existsSync(a.capa),'Capa local inválida');
-    cover='<img src="../'+a.capa+'" alt="'+text(a.alt)+'">';
-  }
+  const cover=a.capa?picture(a.capa,a.alt,true):'';
   const mins=Math.max(1,Math.ceil(body.replace(/<[^>]*>/g,' ').trim().split(/\s+/).length/200));
-  const date='<time datetime="'+a.data+'">'+a.data.split('-').reverse().join('/')+'</time>';
-  const meta='<small>'+a.tema+' · '+date+' · '+mins+' min de leitura</small>';
-  const article='<main class="leitura">'+marker+'<a href="blog.html">← Blog do CEA</a><article>'+meta+'<h1>'+title+'</h1><p>'+summary+'</p><p>Por '+author+'</p>'+cover+body+'<h2>Referências</h2><ol>'+refs+'</ol></article>'+ad('fim-artigo')+'<a href="blog.html">Todos os artigos</a></main>';
-  const html=page.replace(/<main>[^]*?<\/main>/,()=>article)
-    .replaceAll('aria-current="page"','aria-current="location"')
-    .replaceAll(base+blog,base+path)
-    .replace(/<title>.*?<\/title>/,()=>'<title>'+title+' | Blog do CEA</title>')
-    .replace(/<meta (name="description"|property="og:(?:title|description|type|image)") content="[^"]*">/g,(_,key)=>{
-      const v=key.includes('title')?title:key.includes('type')?'article':key.includes('image')?base+(a.capa||'assets/logo.png'):summary;
-      return '<meta '+key+' content="'+v+'">';
-    });
-  files.set(path,html);
-  cards.push('<article class="chamada" data-tema="'+a.tema+'">'+cover+meta+'<h3><a href="'+href+'">'+title+'</a></h3><p>'+summary+'</p><small>Por '+author+'</small></article>');
-  urls.push('    <url><loc>'+base+path+'</loc></url>');
-}
-const listing=cards.length?`<h2>Artigos recentes</h2>
-<div class="filtros"><input type="search" aria-label="Buscar artigos" placeholder="Buscar por título, assunto ou autor"><select aria-label="Filtrar por tema"><option value="">Todos os temas</option>${themes.map(t=>'<option>'+t+'</option>').join('')}</select></div>
-<p role="status"></p><div class="grade">${cards.join('\n')}</div>${ad('apos-lista')}
-<script>
-(()=>{
- const q=document.querySelector('.filtros input'), theme=document.querySelector('.filtros select');
- const norm=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
- function filter(){
-  let n=0;
-  for(const el of document.querySelectorAll('.chamada[data-tema]')){
-   el.hidden=!!(theme.value && el.dataset.tema!==theme.value)||!norm(el.textContent).includes(norm(q.value.trim()));
-   if(!el.hidden)n++;
+  const d=new Date(a.data+'T12:00:00Z');
+  const date=d.toLocaleDateString('pt-BR',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+  const meta=`<div class="meta">${author} &nbsp; · &nbsp; <time datetime="${a.data}">${date}</time> &nbsp; · &nbsp; ${mins} min de leitura</div>`;
+  const intro='<p class="intro">'+summary+'</p>'+meta;
+  const article=`${marker}<article><div class="heading">${label}<h1>${title}</h1>${intro}</div>
+<div class="columns"><div>${cover?'<figure>'+cover+'<figcaption>'+text(a.credito||'Projeto CEA')+'</figcaption></figure>':''}
+<div class="text">${body}<h2 id="fontes">Fontes da reportagem</h2><ol>${refs}</ol>${ad('fim-artigo')}<a class="go" href="blog.html">← Voltar à capa</a></div></div>
+<aside><h3>Nesta reportagem</h3>${toc}<a href="#fontes">Fontes ↘</a></aside></div></article>`;
+  files.set(path,documentHTML(a,article,path,true));
+  if(!feature){
+    feature=`<div class="row strip"><strong>Edição ${String(posts.length).padStart(2,'0')} / ${date}</strong><span>A ciência por trás do que você come</span></div>
+<div class="hero">${cover?'<a href="'+href+'">'+cover+'</a>':''}<div>${label}<h1><a href="${href}">${title}</a></h1>${intro}<a href="${href}" class="go">Ler reportagem <span>→</span></a></div></div>
+${teasers?'<div class="row strip"><strong>Por dentro da reportagem</strong><span>Leituras da edição</span></div><div class="cards">'+teasers+'</div>':''}`;
   }
-  document.querySelector('.revista [role=status]').textContent=n?(n===1?'1 artigo':n+' artigos'):'Nenhum artigo encontrado. Tente outro tema ou termo.';
- }
- q.oninput=theme.onchange=filter;
- filter();
-})();
-</script>`:ad('apos-lista');
-const result=page.replace(/<!-- INICIO DA LISTA -->[^]*?<!-- FIM DA LISTA -->/,()=>'<!-- INICIO DA LISTA -->\n        '+listing+'\n        <!-- FIM DA LISTA -->')
-.replace(/<div id="temas"( hidden)?>/,cards.length?'<div id="temas" hidden>':'<div id="temas">');
-files.set(blog,result);
+  cards.push('<article class="chamada" data-tema="'+a.tema+'">'+label+'<h3><a href="'+href+'">'+title+'</a></h3><p>'+summary+'</p>'+meta+'</article>');
+  urls.push('    <url><loc>'+base+path+'</loc><lastmod>'+(a.atualizado||a.data)+'</lastmod></url>');
+}
+const archive=cards.length>1?`<section class="archive"><h2>Todos os artigos</h2><input type="search" placeholder="Buscar artigos" aria-label="Buscar artigos"><select aria-label="Filtrar por tema"><option value="">Todos os temas</option>${themes.map(t=>'<option>'+t+'</option>').join('')}</select><p role="status"></p>${cards.join('\n')}</section>
+<script>
+const q=document.querySelector('.archive input'),t=document.querySelector('.archive select');
+const norm=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+function filter(){let n=0;for(const el of document.querySelectorAll('.chamada')){
+el.hidden=!!(t.value&&t.value!==el.dataset.tema)||!norm(el.textContent).includes(norm(q.value.trim()));if(!el.hidden)n++}
+document.querySelector('.archive [role=status]').textContent=n?'Resultados: '+n:'Nenhum artigo encontrado.'}
+q.oninput=t.onchange=filter;
+</script>`:'';
+files.set(blog,documentHTML({...posts[0],resumo:'Conheça o mundo da Engenharia de Alimentos com o Projeto CEA. Explore tendências, mitos e a ciência por trás do que você come.'},feature+archive+ad('apos-lista'),blog,false));
 const map=read('sitemap.xml').replace(/ *<!-- ARTIGOS -->[^]*?<!-- FIM ARTIGOS -->\n/,'');
 files.set('sitemap.xml',map.replace('</urlset>',['    <!-- ARTIGOS -->',...urls,'    <!-- FIM ARTIGOS -->','</urlset>'].join('\n')));
 for(const [f,html] of files)writeFileSync(f,html);
