@@ -16,6 +16,9 @@
         "paragrafos": [
           "Sim. Em preparos comuns, como uma panqueca ou um café com leite, aquecer o whey não faz a proteína perder automaticamente seu valor nutricional. O calor pode mudar a forma das proteínas do soro do leite e a textura da receita. Isso, por si só, não impede que o organismo aproveite seus aminoácidos.",
           "A dúvida costuma surgir quando a colher encontra uma bolinha de pó no fundo da xícara. Se o whey ficou empelotado, será que estragou? A aparência pode dizer bastante sobre a mistura que você preparou. Para saber quanto da proteína o corpo consegue aproveitar, porém, precisamos olhar para outra escala."
+        ],
+        "referencias": [
+          1
         ]
       },
       {
@@ -25,6 +28,10 @@
           "Imagine um colar de contas dobrado sobre si mesmo. As contas representam os aminoácidos. O modo como a corrente se dobra ajuda a determinar como aquela proteína se comporta na água, no leite ou em uma massa.",
           "O calor pode desfazer parte dessas dobras. É o que os cientistas chamam de desnaturação. Trechos antes escondidos ficam expostos e podem se ligar a outras proteínas, formando agregados. A clara de ovo que passa de transparente a branca na frigideira é um exemplo familiar de como essas mudanças se tornam visíveis.",
           "Na digestão, enzimas cortam as cadeias em fragmentos menores. Ao se desdobrar, uma proteína pode deixar mais pontos acessíveis a essas enzimas. Quando várias cadeias se agrupam, alguns pontos podem ficar menos expostos. Por isso, saber que uma proteína desnaturou não basta para prever como ela será digerida."
+        ],
+        "referencias": [
+          1,
+          2
         ]
       },
       {
@@ -61,6 +68,10 @@
           "Além das mudanças de forma, podem ocorrer reações químicas. Uma delas envolve açúcares redutores, como a lactose, e grupos presentes nas proteínas. É uma etapa da reação de Maillard, que também participa da formação de aromas e cores em alimentos assados.",
           "Um dos aminoácidos envolvidos é a lisina. Quando ela reage com açúcares, parte pode ficar menos disponível para o organismo. Essa ligação é chamada de glicação. O efeito depende do tempo, da temperatura, da umidade e da composição do alimento. A cor de uma panqueca não permite calcular quanta lisina está disponível.",
           "Em 2022, Francesca Accardo e colegas estudaram proteínas comerciais de soro a 30, 60 e 90 °C em diferentes condições de acidez. Em um modelo de digestão em laboratório, a digestibilidade aumentou com o aquecimento em condições neutras e ácidas. Em condições muito alcalinas, associadas a temperaturas elevadas, a digestibilidade caiu. O estudo mostra por que uma temperatura isolada não define um limite universal para o whey."
+        ],
+        "referencias": [
+          2,
+          3
         ]
       },
       {
@@ -70,6 +81,9 @@
           "Em um ensaio clínico publicado em 2025 no The Journal of Nutrition, pesquisadores compararam proteínas do leite com diferentes graus de glicação. Nos homens estudados, a proteína mais glicada reduziu a disponibilidade de lisina após a ingestão. Ainda assim, os pesquisadores não detectaram diferença na taxa de síntese de proteína muscular durante o período avaliado.",
           "Esse estudo avaliou proteínas do leite em condições controladas. Não comparou um shake gelado com uma panqueca de whey, nem acompanhou o ganho de massa muscular ao longo de meses. Seria exagero transformar o resultado em promessa de que qualquer receita produz o mesmo efeito.",
           "Para quem está na cozinha, a conclusão é simples. Escolha o momento de adicionar o whey de acordo com a textura que procura. Não há motivo para descartar uma receita só porque a proteína foi aquecida."
+        ],
+        "referencias": [
+          4
         ]
       },
       {
@@ -99,7 +113,52 @@
         "url": "https://doi.org/10.1016/j.tjnut.2025.05.032"
       }
     ],
-    "relacionado": "tendencias-de-alimentos-2027"
+    "relacionado": "tendencias-de-alimentos-2027",
+    "atualizado": "2026-12-28",
+    "resposta": "Aquecer o whey no café ou na massa de uma panqueca pode mudar a textura sem eliminar a proteína. A intensidade e a duração do aquecimento, o pH e os demais ingredientes influenciam o que acontece com os aminoácidos.",
+    "tabela": {
+      "titulo": "Quanto de proteína do whey há em cada bolinho?",
+      "colunas": [
+        "Divisão da massa",
+        "Conta",
+        "Proteína do whey por unidade"
+      ],
+      "linhas": [
+        [
+          "4 bolinhos",
+          "24 ÷ 4",
+          "6 g"
+        ],
+        [
+          "6 bolinhos",
+          "24 ÷ 6",
+          "4 g"
+        ],
+        [
+          "8 bolinhos",
+          "24 ÷ 8",
+          "3 g"
+        ]
+      ],
+      "nota": "Exemplo calculado pelo CEA para uma receita com 30 g de pó que fornecem 24 g de proteína. A conta supõe porções iguais e mistura uniforme. Não inclui os outros ingredientes nem mede a digestibilidade."
+    },
+    "perguntas": [
+      [
+        "O whey empelotou. Isso indica perda de proteína?",
+        "Um grumo pode ter pó seco no centro ou reunir proteínas que se agregaram. Só pela aparência não dá para medir a digestibilidade.",
+        2
+      ],
+      [
+        "Existe uma temperatura máxima para aquecer whey?",
+        "Não há um limite único que sirva para todas as receitas. O tempo de exposição e a acidez da mistura também influenciam o resultado.",
+        4
+      ],
+      [
+        "Desnaturação e glicação são a mesma coisa?",
+        "Na desnaturação, a proteína muda de forma. Na glicação, açúcares redutores reagem com grupos da proteína e podem diminuir a disponibilidade de aminoácidos como a lisina.",
+        4
+      ]
+    ]
   },
   {
     "slug": "tendencias-de-alimentos-2027",
@@ -115,6 +174,10 @@
           "No almoço, arroz e feijão dividem o prato. No laboratório, a dupla já virou farinha para biscoitos. Pesquisadores brasileiros estudaram como aproveitar grãos quebrados de arroz e pedaços de feijão carioca em cookies. Anos depois, uma rede de supermercados dos Estados Unidos colocou as leguminosas entre suas principais apostas para 2027.",
           "Esse encontro entre uma pesquisa brasileira e uma previsão estrangeira levanta uma pergunta interessante. Quando uma ideia vira tendência, o que há de novo nela? Às vezes, é o lugar que um ingrediente conhecido passa a ocupar no supermercado.",
           "Para investigar, cruzamos as previsões da consultoria Innova Market Insights e da rede Whole Foods Market com exemplos brasileiros. A Innova acompanha lançamentos, pesquisas com consumidores e conversas em redes sociais. A Whole Foods traz o olhar de uma varejista dos Estados Unidos. Os seis temas abaixo são uma seleção do CEA. Os percentuais são globais e não medem as vendas previstas no Brasil."
+        ],
+        "referencias": [
+          2,
+          3
         ]
       },
       {
@@ -124,7 +187,11 @@
           "No estudo disponível na Embrapa, os pesquisadores trabalharam com a chamada bandinha, uma parte do grão que se separa na quebra do feijão. Ela entrou na composição de uma farinha mista com arroz, processada por extrusão. Nesse processo, o material é empurrado por uma abertura sob condições controladas de temperatura, pressão e umidade.",
           "Imagine o desafio de criar um biscoito com essa farinha. Quanto feijão cabe na receita antes que o aroma fique intenso demais? Como manter a textura que o consumidor espera de um cookie? É nesse ponto que uma boa ideia de aproveitamento vira um problema de Engenharia de Alimentos."
         ],
-        "indice": "O feijão fora do prato"
+        "indice": "O feijão fora do prato",
+        "referencias": [
+          2,
+          3
+        ]
       },
       {
         "titulo": "2. A origem da proteína ganha espaço ao lado da quantidade",
@@ -133,7 +200,10 @@
           "Pense em duas bebidas que anunciam 15 gramas de proteína na frente da embalagem. Uma pode usar proteínas do leite e a outra, uma combinação de ingredientes vegetais. A lista de ingredientes é um bom ponto de partida para descobrir de onde vêm esses 15 gramas.",
           "Para a equipe que desenvolve a bebida, a escolha também muda o trabalho. É preciso testar se a mistura continua uniforme até o fim da validade e se deixa uma sensação arenosa na boca. O teor de proteína, sozinho, não responde a nenhuma dessas perguntas."
         ],
-        "indice": "A origem das proteínas"
+        "indice": "A origem das proteínas",
+        "referencias": [
+          1
+        ]
       },
       {
         "titulo": "3. A comparação entre rótulos vai além da frase em destaque",
@@ -142,7 +212,11 @@
           "No Brasil, a tabela nutricional tem uma ferramenta útil para essa comparação. A Anvisa estabeleceu a declaração de valores por 100 g ou 100 ml, além das informações por porção. Isso ajuda quando marcas diferentes escolhem embalagens de tamanhos distintos.",
           "Voltemos às duas bebidas. Se os 15 g de proteína estiverem em uma garrafa de 250 ml, são 6 g a cada 100 ml. Se estiverem em 300 ml, são 5 g a cada 100 ml. O total por garrafa é igual. A concentração muda. Para comparar produtos pelo mesmo volume, procure essa coluna e observe também os açúcares adicionados e o sódio."
         ],
-        "indice": "Como comparar rótulos"
+        "indice": "Como comparar rótulos",
+        "referencias": [
+          1,
+          4
+        ]
       },
       {
         "titulo": "4. O contraste entre cremoso e crocante vira parte da receita",
@@ -156,7 +230,10 @@
         "alt": "Iogurte com granola em uma tigela azul",
         "legenda": "Misturar a granola na hora de comer preserva a crocância. · Imagem gerada por IA",
         "chamada": "Por que a granola vem separada do iogurte?",
-        "rotulo": "Texturas"
+        "rotulo": "Texturas",
+        "referencias": [
+          1
+        ]
       },
       {
         "titulo": "5. A fibra que sobra do suco pode virar ingrediente",
@@ -165,7 +242,11 @@
           "A Embrapa descreve o uso dessa fibra como base para hambúrguer vegetal. Em vez de tentar esconder a textura do caju, a receita pode explorar justamente a resistência que as fibras oferecem à mordida.",
           "Para sair do laboratório, o produto precisa ter características consistentes entre lotes. Um desafio é controlar a umidade. Outro é ajustar quanto do sabor de caju permanece. E, para avaliar se há ganho ambiental, também é preciso considerar a água, a energia e o transporte usados na transformação."
         ],
-        "indice": "A segunda vida do caju"
+        "indice": "A segunda vida do caju",
+        "referencias": [
+          2,
+          5
+        ]
       },
       {
         "titulo": "6. A origem do alimento ganha um endereço mais preciso",
@@ -179,7 +260,11 @@
         "alt": "Xícara de café, grãos torrados e frutos do cafeeiro",
         "legenda": "O caminho do café pode começar no nome da região impresso na embalagem. · Imagem gerada por IA",
         "chamada": "O que a região de produção revela sobre o café?",
-        "rotulo": "Origem"
+        "rotulo": "Origem",
+        "referencias": [
+          2,
+          6
+        ]
       },
       {
         "titulo": "Quais dessas tendências já fazem parte da mesa brasileira?",
@@ -200,7 +285,7 @@
       },
       {
         "nome": "Embrapa — Elaboração de cookies utilizando farinha mista extrusada de arroz e feijão",
-        "url": "https://www.embrapa.br/busca-de-publicacoes/-/publicacao/924059/elaboracao-de-cookies-utilizando-farinha-mista-extrusada-de-arroz-e-feijao"
+        "url": "https://www.alice.cnptia.embrapa.br/alice/handle/doc/924059"
       },
       {
         "nome": "Anvisa — Rotulagem nutricional",
@@ -218,6 +303,46 @@
     "capa": "img/cea-2027-caju.webp",
     "alt": "Cajus, feijão carioca, biscoitos e café sobre uma mesa roxa",
     "credito": "Imagem gerada por IA",
-    "seo": "6 tendências de alimentos para 2027 | Blog do CEA"
+    "seo": "6 tendências de alimentos para 2027 | Blog do CEA",
+    "atualizado": "2026-12-28",
+    "resposta": "O CEA selecionou seis tendências para 2027. Elas envolvem novos usos das leguminosas, a fonte da proteína, a leitura dos rótulos, o contraste de texturas, o aproveitamento de subprodutos e a origem geográfica dos alimentos.",
+    "tabela": {
+      "titulo": "Duas garrafas com 15 g de proteína",
+      "colunas": [
+        "Volume",
+        "Proteína por garrafa",
+        "Proteína por 100 ml"
+      ],
+      "linhas": [
+        [
+          "250 ml",
+          "15 g",
+          "6 g"
+        ],
+        [
+          "300 ml",
+          "15 g",
+          "5 g"
+        ]
+      ],
+      "nota": "Exemplo calculado pelo CEA. Divida os gramas de proteína pelo volume em mililitros e multiplique por 100. A garrafa menor tem a maior concentração."
+    },
+    "perguntas": [
+      [
+        "As seis tendências são previsões de vendas no Brasil?",
+        "Não. A seleção combina projeções internacionais da Innova e da Whole Foods com exemplos brasileiros. Os percentuais das pesquisas globais não estimam as compras das famílias brasileiras.",
+        0
+      ],
+      [
+        "O biscoito de arroz e feijão já foi estudado no Brasil?",
+        "Sim. Pesquisadores brasileiros estudaram cookies com farinha mista de arroz e feijão. O trabalho documenta o desenvolvimento do produto, sem prever a aceitação comercial em 2027.",
+        1
+      ],
+      [
+        "Onde procurar a origem de um café?",
+        "Confira a região indicada na embalagem e procure o nome da indicação geográfica. Um exemplo é a Região do Cerrado Mineiro.",
+        6
+      ]
+    ]
   }
 ]

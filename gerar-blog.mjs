@@ -24,11 +24,51 @@ const picture=(src,alt,lead=false)=>{
 const perfil='juliano-g-rocha.html', assinatura='Juliano G. Rocha';
 const pessoa={'@type':'Person',name:'Juliano Gonçalves Rocha',alternateName:assinatura,url:base+'pages/'+perfil,image:base+'img/juliano-rocha.jpg',sameAs:['https://busca-cv-lattes.cnpq.br/curriculo/7289753945284816','https://orcid.org/0009-0009-6478-8523','https://www.linkedin.com/in/julianogrocha/']};
 const autorHTML=n=>n===assinatura?'<a style="display:inline;text-decoration:underline" href="'+perfil+'">'+text(n)+'</a>':text(n);
+const articleCSS = `
+.text .consulta{margin:2rem 0;padding:clamp(12px,3vw,24px);background:#fff3db;border-top:4px solid #e6a32b;color:#321039}
+.text .consulta h2,.text #perguntas h2{margin:0 0 1rem}
+.consulta table{width:100%;border-collapse:collapse;table-layout:fixed;font:clamp(14px,2vw,17px)/1.4 Arial,sans-serif;overflow-wrap:anywhere}
+.consulta th,.consulta td{padding:10px 4px;border-bottom:1px solid #d6bfa9;text-align:left;vertical-align:top}
+.text .consulta p,.text .apoio,.text .atalhos,.text .revisao{font:15px/1.55 Arial,sans-serif;color:#573952;margin:12px 0}
+.text .apoio a,.text .atalhos a{display:inline-block;padding:4px 6px;text-underline-offset:3px}
+.text #perguntas h3{font:bold 1.23em/1.25 Georgia,serif;color:#321039;margin:1.4em 0 .4em}
+.text :target{scroll-margin-top:120px}
+@media(max-height:760px){.columns>aside{position:static}}
+.text li:target{background:#fff0ca}
+`;
+function complementos(a){
+ const t=a.tabela, faq=a.perguntas;
+ let out='';
+ if(t){
+   assert(t.colunas.length===3 && t.linhas.length && t.linhas.every(row=>row.length===3),'Confira a tabela');
+   const headings=t.colunas.map(h=>'<th scope="col">'+text(h)+'</th>').join('');
+   const rows=t.linhas.map(([h,...cells])=>'<tr><th scope="row">'+text(h)+'</th>'+cells.map(c=>'<td>'+text(c)+'</td>').join('')+'</tr>').join('');
+   out+='<section class="consulta" id="comparacao"><h2 id="tabela-titulo">'+text(t.titulo)+'</h2><table aria-labelledby="tabela-titulo"><thead><tr>'+headings+'</tr></thead><tbody>'+rows+'</tbody></table><p>'+text(t.nota)+'</p></section>';
+ }
+ if(faq?.length){
+   out+='<section id="perguntas"><h2>Perguntas frequentes</h2>'+faq.map(([q,r,i],n)=>{
+     assert(Number.isInteger(i)&&a.secoes[i],'Seção da resposta inválida');
+     return '<h3 id="pergunta-'+(n+1)+'">'+text(q)+'</h3><p>'+text(r)+' <a href="#tema'+i+'">'+text(a.secoes[i].indice||'Ver contexto')+'</a></p>';
+   }).join('')+'</section>';
+ }
+ return out;
+}
 function documentHTML(a,content,path,article){
  const url=base+path, image=base+(a.capa||'assets/logo.png'), desc=text(a.resumo);
  const title=a.pagina?text(a.titulo)+' | Blog do CEA':article?text(a.seo||a.titulo+' | Blog do CEA'):'Blog do CEA | Ciência e Engenharia de Alimentos';
- const data=a.pagina?{...a.pagina,url,name:a.titulo,description:a.resumo}:article?{'@type':'Article',headline:a.titulo,description:a.resumo,image:[image,...a.secoes.filter(s=>s.imagem).map(s=>base+s.imagem)],datePublished:a.data,dateModified:a.atualizado||a.data,author:a.autor===assinatura?pessoa:{'@type':'Person',name:a.autor},publisher:{'@type':'Organization',name:'Projeto CEA',url:base,logo:base+'assets/logo.png'},articleSection:a.tema,citation:a.fontes.map(f=>f.url),mainEntityOfPage:url}:{'@type':'Blog',name:'Blog do CEA',description:a.resumo,url,blogPost:posts.map(p=>({'@type':'BlogPosting',headline:p.titulo,url:base+'pages/artigo-'+p.slug+'.html'}))};
+ const data=a.pagina?{...a.pagina,url,name:a.titulo,description:a.resumo}:article?{'@type':'BlogPosting',headline:a.titulo,description:a.resumo,image:[image,...a.secoes.filter(s=>s.imagem).map(s=>base+s.imagem)],datePublished:a.data,dateModified:a.atualizado||a.data,author:a.autor===assinatura?pessoa:{'@type':'Person',name:a.autor},publisher:{'@type':'Organization',name:'Projeto CEA',url:base,logo:base+'assets/logo.png'},articleSection:a.tema,mainEntityOfPage:url}:{'@type':'Blog',name:'Blog do CEA',description:a.resumo,url,blogPost:posts.map(p=>({'@type':'BlogPosting',headline:p.titulo,url:base+'pages/artigo-'+p.slug+'.html'}))};
  const trail=[['Projeto CEA',base],['Blog',base+blog],...(article||a.pagina?[[a.titulo,url]]:[])];
+ if(article){
+   Object.assign(data,{'@id':url+'#artigo',url,abstract:a.resposta||a.resumo,
+     isPartOf:{'@type':'Blog','@id':base+blog+'#blog',name:'Blog do CEA',url:base+blog},
+     hasPart:a.secoes.map((s,i)=>({'@type':'WebPageElement',name:s.titulo,url:url+'#tema'+i})),
+     citation:a.fontes.map(f=>({'@type':'CreativeWork',name:f.nome,url:f.url}))});
+ } else if(path===blog){
+   data['@id']=url+'#blog';
+   data.blogPost.forEach((entry,i)=>Object.assign(entry,{'@id':entry.url+'#artigo',datePublished:posts[i].data,
+     dateModified:posts[i].atualizado||posts[i].data,description:posts[i].resposta||posts[i].resumo,
+     author:posts[i].autor===assinatura?pessoa:{'@type':'Person',name:posts[i].autor}}));
+ }
  const schema={'@context':'https://schema.org','@graph':[{...data,inLanguage:'pt-BR'},{'@type':'BreadcrumbList',itemListElement:trail.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))}]};
  return `<!doctype html>
 <html lang="pt-BR"><head>
@@ -43,7 +83,7 @@ function documentHTML(a,content,path,article){
 <meta property="og:image:alt" content="${text(a.alt||'Projeto CEA')}"><meta property="og:description" content="${desc}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${cleanJSON(schema)}</script>
-<style>${css}\n${extra}${article?'':capaCSS}
+<style>${css}\n${extra}${article?articleCSS:capaCSS}
 .rodape{display:grid;grid-template-columns:1.55fr 1fr 1fr 1.1fr;gap:32px}
 .rodape>div,.rodape [data-privacidade]{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin:0}
 .rodape strong{color:#ffbc52;text-transform:uppercase;letter-spacing:1.45px;font:700 12px/1.5 Arial;padding:7px 0 10px}
@@ -114,28 +154,39 @@ for(const a of posts.sort((a,b)=>b.data.localeCompare(a.data))){
     assert(Array.isArray(s.paragrafos)&&s.paragrafos.length);
     if(s.indice)toc+='<a href="#tema'+i+'"><b>'+String(i).padStart(2,'0')+'</b>'+text(s.indice)+'</a>';
     const photo=s.imagem?'<figure>'+picture(s.imagem,s.alt)+(s.legenda?'<figcaption>'+text(s.legenda)+'</figcaption>':'')+'</figure>':'';
-    return '<section id="tema'+i+'"><h2>'+text(s.titulo)+'</h2>'+photo+s.paragrafos.map(p=>'<p>'+text(p)+'</p>').join('')+'</section>';
+    const links=(s.referencias||[]).map(n=>{
+      assert(Number.isInteger(n)&&n>0&&a.fontes[n-1],'Referência inexistente');
+      return '<a href="#fonte-'+n+'" title="'+text(a.fontes[n-1].nome)+'" aria-label="Fonte '+n+'">['+n+']</a>';
+    });
+    const apoio=links.length?'<p class="apoio">Ver '+(links.length===1?'fonte':'fontes')+' '+links.join(' ')+'</p>':'';
+    return '<section id="tema'+i+'"><h2>'+text(s.titulo)+'</h2>'+photo+s.paragrafos.map(p=>'<p>'+text(p)+'</p>').join('')+apoio+'</section>';
   }).join('\n');
-  const refs=a.fontes.map(f=>{
+  const refs=a.fontes.map((f,i)=>{
     assert(new URL(f.url).protocol==='https:');
-    return '<li><a href="'+text(f.url)+'">'+text(f.nome)+'</a></li>';
+    return '<li id="fonte-'+(i+1)+'"><a href="'+text(f.url)+'">'+text(f.nome)+'</a></li>';
   }).join('');
   const cover=a.capa?picture(a.capa,a.alt,true):'';
-  const mins=Math.max(1,Math.ceil(body.replace(/<[^>]*>/g,' ').trim().split(/\s+/).length/200));
+  const extras=complementos(a);
+  if(a.tabela)toc+='<a href="#comparacao">Tabela comparativa</a>';
+  if(a.perguntas?.length)toc+='<a href="#perguntas">Perguntas frequentes</a>';
+  if(a.atualizado)assert(/^\d{4}-\d\d-\d\d$/.test(a.atualizado)&&new Date(a.atualizado).toISOString().startsWith(a.atualizado)&&a.atualizado>=a.data,'Atualização inválida');
+  const updated=a.atualizado?'<p class="revisao">Atualizado em <time datetime="'+a.atualizado+'">'+a.atualizado.split('-').reverse().join('/')+'</time></p>':'';
+  const shortcuts=(a.tabela?'<a href="#comparacao">Tabela comparativa</a> ':'')+(a.perguntas?.length?'<a href="#perguntas">Perguntas frequentes</a> ':'')+'<a href="#fontes">Fontes</a>';
+  const mins=Math.max(1,Math.ceil((body+extras).replace(/<[^>]*>/g,' ').trim().split(/\s+/).length/200));
   const d=new Date(a.data+'T12:00:00Z');
   const date=d.toLocaleDateString('pt-BR',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
   const meta=`<div class="meta">Por ${author} &nbsp; · &nbsp; <time datetime="${a.data}">${date}</time> &nbsp; · &nbsp; ${mins} min de leitura</div>`;
-  const intro='<p class="intro">'+summary+'</p>'+meta;
+  const intro='<p class="intro">'+(a.resposta?text(a.resposta):summary)+'</p>'+meta;
   const related=posts.find(p=>p.slug===a.relacionado);
   const more=related?'<p>Leia também <a href="artigo-'+related.slug+'.html">'+text(related.titulo)+'</a></p>':'';
   const article=`${marker}<article><div class="heading">${label}<h1>${title}</h1>${intro}</div>
 <div class="columns"><div>${cover?'<figure>'+cover+(a.credito?'<figcaption>'+text(a.credito)+'</figcaption>':'')+'</figure>':''}
-<div class="text">${body}${more}<h2 id="fontes">Fontes da reportagem</h2><ol>${refs}</ol><p><a href="politica-editorial.html#correcoes">Sugerir uma correção</a></p>${ad('fim-artigo')}<a class="go" href="blog.html">← Voltar à capa</a></div></div>
+<div class="text">${updated}<div class="atalhos">${shortcuts}</div>${body}${extras}${more}<h2 id="fontes">Fontes da reportagem</h2><ol>${refs}</ol><p><a href="politica-editorial.html#correcoes">Sugerir uma correção</a></p>${ad('fim-artigo')}<a class="go" href="blog.html">← Voltar à capa</a></div></div>
 <aside><h3>Nesta reportagem</h3>${toc}<a href="#fontes">Fontes ↘</a></aside></div></article>`;
   files.set(path,documentHTML(a,article,path,true));
   cards.push({a,html:`<article class="chamada" data-tema="${a.tema}">
 <a href="${href}">${a.capa?picture(a.capa,a.alt,cards.length<2):''}<div class="label">${a.tema}</div><h2>${title}</h2></a>
-<p>${summary}</p>${meta}</article>`});
+<p>${summary}</p>${meta}${a.perguntas?.length?'<a style="display:block;font-size:15px;text-decoration:underline;margin-top:12px" href="'+href+'#perguntas">Perguntas frequentes ↗</a>':''}</article>`});
   urls.push('    <url><loc>'+base+path+'</loc><lastmod>'+(a.atualizado||a.data)+'</lastmod></url>');
 }
 cards.sort((x,y)=>Number(y.a.destaque===true)-Number(x.a.destaque===true));
