@@ -99,7 +99,121 @@
     sources?.addEventListener('click', reference);
     sources?.addEventListener('auxclick', reference);
   }
+  // Duas liberações manuais independentes. Nunca inferir aprovação pelo ads.txt.
+  const adsenseApproved = false;
+  const consentValidated = false;
+  const adsEnabled = adsenseApproved && consentValidated;
+  const isBlog = /^\/pages\/(blog|artigo-[a-z0-9-]+)\.html$/.test(location.pathname);
+  let adsStarted = false;
+  function mayAdvertise() {
+    return adsEnabled && isBlog && location.hostname === 'projetocea.com.br' &&
+      choice?.ads === true && choice.until > Date.now();
+  }
+
+  function startAds() {
+    if (!mayAdvertise() || adsStarted || !window.IntersectionObserver) return;
+    const grid = document.querySelector('.vitrine .grade');
+    const end = document.querySelector('article [data-posicao="fim-artigo"]');
+    if (!grid && !end?.previousElementSibling) return;
+    adsStarted = true;
+    const client = 'ca-pub-8819390444301819';
+    const slots = {
+      capa: { adSlot: '5069279528', adFormat: 'auto', fullWidthResponsive: 'true' },
+      interno: { adSlot: '6222102763', adFormat: 'fluid', adLayout: 'in-article' },
+      final: { adSlot: '2851356479', adFormat: 'auto', fullWidthResponsive: 'true' },
+      feed: { adSlot: '2443116188', adFormat: 'fluid', adLayoutKey: '-g2+12-2u-m6+1ge' }
+    };
+    let authorized = false;
+    const placements = [];
+    let changes;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const box = entry.target;
+        if (!entry.isIntersecting || !authorized || !mayAdvertise() || box.hidden ||
+            !box.clientWidth || box.querySelector('ins')) continue;
+        observer.unobserve(box);
+        const unit = document.createElement('ins');
+        unit.className = 'adsbygoogle';
+        unit.style.display = 'block';
+        Object.assign(unit.dataset, { adClient: client }, slots[box.dataset.slot]);
+        box.append(unit);
+        try { (window.adsbygoogle ||= []).push({}); }
+        catch { box.hidden = true; }
+      }
+    }, { rootMargin: '200px' });
+
+    function place(after, slot, box = document.createElement('aside')) {
+      box.className = 'publicidade';
+      box.setAttribute('aria-label','Publicidade');
+      box.textContent = 'Publicidade';
+      box.dataset.slot = slot;
+      box.hidden = true;
+      after.after(box);
+      placements.push(box);
+    }
+    function refresh() {
+      const filtered = grid?.querySelector('.chamada[hidden]');
+      placements.forEach(box => {
+        box.hidden = !authorized || !!filtered;
+        if (!box.hidden && !box.querySelector('ins')) observer.observe(box);
+      });
+    }
+    function prepare() {
+      if (grid) {
+        const cards = [...grid.querySelectorAll('.chamada')];
+        if (cards.length >= 2) place(cards[1], 'capa', document.querySelector('[data-posicao="apos-lista"]') || undefined);
+        for (let i = 5; i < cards.length - 1; i += 6) place(cards[i], 'feed');
+        changes = new MutationObserver(refresh);
+        cards.forEach(card => changes.observe(card, {attributeFilter:['hidden']}));
+      } else {
+        const sections = [...document.querySelectorAll('article .text > section')];
+        const total = sections.reduce((n, el) => n + el.textContent.length, 0);
+        if (sections.length >= 4 && total >= 3000) {
+          let count = 0;
+          const index = sections.findIndex(el => (count += el.textContent.length) >= total * .4);
+          place(sections[Math.min(index, sections.length - 3)], 'interno');
+        }
+        place(end.previousElementSibling, 'final', end);
+      }
+    }
+    // A autorização local permite consultar a CMP. Sem resposta conclusiva, nenhum bloco.
+    const fc = window.googlefc ||= {};
+    (fc.callbackQueue ||= []).push({ CONSENT_API_READY: () => {
+      if (typeof window.__tcfapi !== 'function') return;
+      window.__tcfapi('addEventListener', 2, (data, ok) => {
+        const european = data?.gdprApplies === true;
+        if (european && typeof fc.showRevocationMessage === 'function') {
+          revoke.hidden = false;
+          revoke.onclick = () => { panel.hidden = true; fc.showRevocationMessage(); };
+        }
+        const permit = ok && mayAdvertise() && data?.cmpStatus === 'loaded' &&
+          (data.gdprApplies === false || (european && data.tcString &&
+            ['tcloaded','useractioncomplete'].includes(data.eventStatus) &&
+            data.vendor?.consents?.[755] === true && data.purpose?.consents?.[1] === true));
+        if (!permit && authorized) {
+          authorized = false;
+          observer.disconnect();
+          changes?.disconnect();
+          placements.forEach(box => { box.hidden = true; box.replaceChildren(); if (box !== end) box.remove(); });
+          placements.length = 0;
+          return;
+        }
+        if (permit && !authorized) {
+          authorized = true;
+          prepare();
+          refresh();
+        }
+      });
+    }});
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.crossOrigin = 'anonymous';
+    tag.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + client;
+    document.head.append(tag);
+  }
+
   function apply(v) {
+    startAds();
     if (!v?.stats) clearStats();
     else if (!document.getElementById('cea-ga')) {
       window['ga-disable-' + id] = false;
@@ -125,6 +239,8 @@
   }
   const css = document.createElement('style');
   css.textContent = `
+    .publicidade[data-slot] {grid-column:1/-1;min-width:0;margin:24px auto;width:100%;text-align:center;font:13px/2 Arial,sans-serif;color:#514554;border-top:1px solid #dacdd1;padding-top:8px}
+    .publicidade[hidden], [data-privacidade] [hidden] {display:none!important}
     #cea-panel {position:fixed;z-index:10000;inset:auto 0 12px;margin:auto;width:min(690px,94vw);max-height:80vh;overflow:auto;background:#fff9ed;color:#431d50;padding:clamp(16px,3vw,24px);border-radius:20px;border:1px solid #d7c7dc;box-shadow:0 6px 44px #28112f45;text-align:left;font:16px/1.45 system-ui}
     #cea-panel h2 {font:700 24px/1.2 Georgia,serif;color:#431d50;margin:0 0 8px}
     #cea-panel p {font:inherit;color:inherit;margin:6px 0 12px}
@@ -150,6 +266,8 @@
       <p>Salvamos suas escolhas neste navegador por 180 dias. Você pode alterá-las no rodapé.</p>
       <label><input type="checkbox" id="cea-stats"> Estatísticas de acesso (Google Analytics)</label>
       <label><input type="checkbox" id="cea-type"> Fontes externas (Google Fonts)</label>
+      <label><input type="checkbox" id="cea-ads"> Publicidade no blog (Google AdSense)</label>
+      <p id="cea-ad-info"></p>
       <button data-save>Salvar preferências</button>
     </section>
     <div><button data-no>Recusar opcionais</button><button data-yes>Aceitar todos</button><button data-edit>Personalizar</button></div>`;
@@ -160,7 +278,18 @@
   edit.textContent = 'Preferências de cookies';
   host.append(edit);
   const stats = find('#cea-stats'), fonts = find('#cea-type');
+  const ads = find('#cea-ads');
+  ads.disabled = !adsEnabled;
+  find('#cea-ad-info').textContent = adsEnabled
+    ? 'Ao permitir, o blog poderá carregar o AdSense e solicitar escolhas adicionais do Google.'
+    : 'Publicidade desativada. Nenhuma autorização para anúncios será registrada.';
+  if (adsEnabled) find('p').prepend('O blog também usa o Google AdSense para exibir publicidade opcional. ');
+  const revoke = document.createElement('button');
+  revoke.hidden = true;
+  revoke.textContent = 'Gerenciar consentimento do Google';
+  host.append(revoke);
   function open(detail) {
+    ads.checked = adsEnabled && choice?.ads === true;
     stats.checked = !!choice?.stats;
     fonts.checked = !!choice?.fonts;
     find('section').hidden = !detail;
@@ -168,18 +297,19 @@
     panel.hidden = false;
     if (detail) find('h2').focus({preventScroll:true});
   }
-  function save(stats, fonts) {
-    const reload = choice?.stats && !stats;
-    choice = { stats, fonts, until: Date.now()+life*1000 };
+  function save(stats, fonts, advertising = false) {
+    const allowAds = adsEnabled && advertising === true;
+    const reload = (choice?.stats && !stats) || (adsStarted && !allowAds);
+    choice = { stats, fonts, ads: allowAds, until: Date.now()+life*1000 };
     try { localStorage.setItem(key, JSON.stringify(choice)); } catch {}
     panel.hidden = true;
     apply(choice);
     if (reload) location.reload();
   }
   edit.onclick = find('[data-edit]').onclick = () => open(true);
-  find('[data-yes]').onclick = () => save(true,true);
+  find('[data-yes]').onclick = () => save(true,true,true);
   find('[data-no]').onclick = () => save(false,false);
-  find('[data-save]').onclick = () => save(stats.checked,fonts.checked);
+  find('[data-save]').onclick = () => save(stats.checked,fonts.checked,ads.checked);
   panel.onkeydown = e => {
     if (e.key === 'Escape') { panel.hidden = true; edit.focus(); }
   };
