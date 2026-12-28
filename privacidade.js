@@ -22,6 +22,83 @@
       }
     }
   }
+  // Eventos complementares apenas nas reportagens, após a autorização de estatísticas.
+  function monitorArticle(gtag) {
+    const sections = document.querySelectorAll('article .text > section');
+    if (!sections.length) return;
+    const first = sections[0], last = sections[sections.length - 1];
+    const sources = document.querySelector('article .text > #fontes + ol');
+    const article = location.pathname.split('/').pop().replace(/^artigo-|\.html$/g, '');
+    const allowed = () => choice?.stats && choice.until > Date.now() && !window['ga-disable-' + id];
+    function send(name, params) {
+      if (allowed()) gtag('event', name, { send_to: id, artigo: article, ...params });
+    }
+
+    let next = 25, frame = false;
+    function check() {
+      frame = false;
+      if (!allowed() || document.hidden || next > 100) return;
+      const start = first.getBoundingClientRect().top;
+      const end = last.getBoundingClientRect().bottom;
+      if (end <= start || start >= innerHeight) return;
+      const depth = 100 * (innerHeight + 1 - start) / (end - start);
+      while (next <= 100 && depth >= next) {
+        send('leitura_' + next, { percentual: next });
+        next += 25;
+      }
+    }
+    function schedule() {
+      if (!frame && next <= 100 && allowed()) {
+        frame = true;
+        requestAnimationFrame(check);
+      }
+    }
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('load', schedule);
+    schedule();
+
+    // Somar os intervalos, sem contar novamente ao alternar entre abas.
+    let startTime = null, remainder = 0;
+    function flush() {
+      if (startTime === null) return;
+      const now = performance.now();
+      const ms = remainder + now - startTime;
+      const seconds = Math.floor(ms / 1000);
+      remainder = ms % 1000;
+      startTime = now;
+      if (seconds > 0) send('tempo_artigo', { segundos: seconds, value: seconds });
+    }
+    function pause() {
+      flush();
+      startTime = null;
+    }
+    function resume() {
+      if (document.hidden || !document.hasFocus() || !allowed()) return;
+      if (startTime === null) startTime = performance.now();
+      schedule();
+    }
+    window.addEventListener('focus', resume);
+    window.addEventListener('blur', pause);
+    window.addEventListener('pagehide', pause);
+    document.addEventListener('visibilitychange', () => document.hidden ? pause() : resume());
+    setInterval(flush, 30000);
+    resume();
+
+    function reference(e) {
+      if (e.type === 'auxclick' && e.button !== 1) return;
+      const link = e.target.closest('a[href]');
+      if (!link || !sources.contains(link)) return;
+      const url = new URL(link.href);
+      send('clique_referencia', {
+        referencia: Array.from(sources.querySelectorAll('a[href]')).indexOf(link) + 1,
+        link_domain: url.hostname,
+        link_url: url.origin + url.pathname
+      });
+    }
+    sources?.addEventListener('click', reference);
+    sources?.addEventListener('auxclick', reference);
+  }
   function apply(v) {
     if (!v?.stats) clearStats();
     else if (!document.getElementById('cea-ga')) {
@@ -36,6 +113,7 @@
       tag.async = true;
       tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
       document.head.append(tag);
+      monitorArticle(gtag);
     }
     if (v?.fonts && host.hasAttribute('data-fontes') && !document.getElementById('cea-fonts')) {
       const link = document.createElement('link');
@@ -106,7 +184,11 @@
     if (e.key === 'Escape') { panel.hidden = true; edit.focus(); }
   };
   window.addEventListener('storage', e => {
-    if (!e.key || e.key === key) location.reload();
+    if (!e.key || e.key === key) {
+      choice = read();
+      if (!choice?.stats) clearStats();
+      location.reload();
+    }
   });
   function expire() {
     if (choice && choice.until <= Date.now()) {
