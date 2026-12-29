@@ -55,7 +55,7 @@ function complementos(a){
 }
 function documentHTML(a,content,path,article){
  const url=base+path, image=base+(a.capa||'assets/logo.png'), desc=text(a.resumo);
- const title=a.pagina?text(a.titulo)+' | Blog do CEA':article?text(a.seo||a.titulo+' | Blog do CEA'):'Blog do CEA | Ciência e Engenharia de Alimentos';
+ const title=a.pagina?text(a.titulo)+' | Blog do CEA':article?text(a.seo||a.titulo+' | Blog do CEA'):'Blog do CEA - Conhecendo a Engenharia de Alimentos';
  const data=a.pagina?{...a.pagina,url,name:a.titulo,description:a.resumo}:article?{'@type':'BlogPosting',headline:a.titulo,description:a.resumo,image:[image,...a.secoes.filter(s=>s.imagem).map(s=>base+s.imagem)],datePublished:a.data,dateModified:a.atualizado||a.data,author:a.autor===assinatura?pessoa:{'@type':'Person',name:a.autor},publisher:{'@type':'Organization',name:'Projeto CEA',url:base,logo:base+'assets/logo.png'},articleSection:a.tema,mainEntityOfPage:url}:{'@type':'Blog',name:'Blog do CEA',description:a.resumo,url,blogPost:posts.map(p=>({'@type':'BlogPosting',headline:p.titulo,url:base+'pages/artigo-'+p.slug+'.html'}))};
  const trail=[['Projeto CEA',base],['Blog',base+blog],...(article||a.pagina?[[a.titulo,url]]:[])];
  if(article){
@@ -70,7 +70,7 @@ function documentHTML(a,content,path,article){
      author:posts[i].autor===assinatura?pessoa:{'@type':'Person',name:posts[i].autor}}));
  }
  const schema={'@context':'https://schema.org','@graph':[{...data,inLanguage:'pt-BR'},{'@type':'BreadcrumbList',itemListElement:trail.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))}]};
- return `<!doctype html>
+ const head=`<!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-8819390444301819">
@@ -83,7 +83,9 @@ function documentHTML(a,content,path,article){
 <meta property="og:image:alt" content="${text(a.alt||'Projeto CEA')}"><meta property="og:description" content="${desc}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${cleanJSON(schema)}</script>
-<style>${css}\n${extra}${article?articleCSS:capaCSS}
+`;
+ if(path===blog) return head+content+'<script src="../privacidade.js"></script></body></html>\n';
+ return head+`<style>${css}\n${extra}${article?articleCSS:capaCSS}
 .rodape{display:grid;grid-template-columns:1.55fr 1fr 1fr 1.1fr;gap:32px}
 .rodape>div,.rodape [data-privacidade]{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin:0}
 .rodape strong{color:#ffbc52;text-transform:uppercase;letter-spacing:1.45px;font:700 12px/1.5 Arial;padding:7px 0 10px}
@@ -184,24 +186,42 @@ for(const a of posts.sort((a,b)=>b.data.localeCompare(a.data))){
 <div class="text">${updated}<div class="atalhos">${shortcuts}</div>${body}${extras}${more}<h2 id="fontes">Fontes da reportagem</h2><ol>${refs}</ol><p><a href="politica-editorial.html#correcoes">Sugerir uma correção</a></p>${ad('fim-artigo')}<a class="go" href="blog.html">← Voltar à capa</a></div></div>
 <aside><h3>Nesta reportagem</h3>${toc}<a href="#fontes">Fontes ↘</a></aside></div></article>`;
   files.set(path,documentHTML(a,article,path,true));
-  cards.push({a,html:`<article class="chamada" data-tema="${a.tema}">
-<a href="${href}">${a.capa?picture(a.capa,a.alt,cards.length<2):''}<div class="label">${a.tema}</div><h2>${title}</h2></a>
-<p>${summary}</p>${meta}${a.perguntas?.length?'<a style="display:block;font-size:15px;text-decoration:underline;margin-top:12px" href="'+href+'#perguntas">Perguntas frequentes ↗</a>':''}</article>`});
+  cards.push({a,href,mins,title,summary,author});
   urls.push('    <url><loc>'+base+path+'</loc><lastmod>'+(a.atualizado||a.data)+'</lastmod></url>');
 }
 cards.sort((x,y)=>Number(y.a.destaque===true)-Number(x.a.destaque===true));
-const archive=`<section class="archive vitrine"><div class="cabeca"><h1>Reportagens</h1>
-<div class="busca"><input type="search" placeholder="Buscar artigos" aria-label="Buscar artigos"><select aria-label="Filtrar por tema"><option value="">Todos os temas</option>${themes.filter(t=>posts.some(p=>p.tema===t)).map(t=>'<option>'+t+'</option>').join('')}</select></div></div>
-<p role="status"></p><div class="grade">${cards.map(({html},i)=>i<2?html.replace('class="chamada"','class="chamada principal"'):html).join('\n')}</div></section>
-<script>
-const q=document.querySelector('.archive input'),t=document.querySelector('.archive select');
-const norm=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
-function filter(){let n=0;for(const el of document.querySelectorAll('.chamada')){
-el.hidden=!!(t.value&&t.value!==el.dataset.tema)||!norm(el.textContent).includes(norm(q.value.trim()));if(!el.hidden)n++}
-document.querySelector('.archive [role=status]').textContent=n?'Resultados: '+n:'Nenhum artigo encontrado.'}
-q.oninput=t.onchange=filter;
-</script>`;
-files.set(blog,documentHTML({...posts[0],resumo:'Conheça o mundo da Engenharia de Alimentos com o Projeto CEA. Explore tendências, mitos e a ciência por trás do que você come.'},archive+ad('apos-lista'),blog,false));
+const [lead,...others]=cards;
+const label=a=>'<div class="label">'+text(a.tema)+'</div>';
+const cover=(a,priority=false)=>a.capa?picture(a.capa,a.alt,priority):'';
+const featured={
+  'quanto-tempo-comida-fora-da-geladeira-no-calor':2,
+  'por-que-o-espumante-borbulha':3,
+  'tendencias-de-alimentos-2027':2
+};
+const questions=cards.flatMap(({a,href})=>(a.perguntas||[]).map(([q,r,i],k)=>({
+  first:k===(featured[a.slug]??0),
+  html:`<details><summary>${text(q)}</summary><div class="answer"><p>${text(r)}</p><a class="under" href="${href}#tema${i}">Ler a explicação na reportagem →</a></div></details>`
+}))).sort((x,y)=>Number(y.first)-Number(x.first)).map(x=>x.html);
+const extraCount=questions.length-5;
+const parts={
+  lead:`<a class="art" href="${lead.href}">${cover(lead.a,true)}</a>
+<div class="intro">${label(lead.a)}<h1>${lead.title}</h1><p>${lead.summary}</p>
+<div class="by">Por ${lead.author} &nbsp;·&nbsp; ${lead.mins} min de leitura</div>
+<a class="cta" href="${lead.href}">Ler reportagem <span>→</span></a></div>`,
+  cards:others.slice(0,4).map(({a,href,title,mins})=>
+    `<a class="card chamada" href="${href}">${cover(a)}<div>${label(a)}<h3>${title}</h3><div class="by">${mins} min de leitura</div></div></a>`).join('\n'),
+  ad:ad('apos-lista'),
+  answers:questions.slice(0,5).join('\n').replace('<details>','<details open>')+(extraCount>0?
+    `<div id="extra" hidden>${questions.slice(5).join('\n')}</div><button class="under more" aria-expanded="false" aria-controls="extra">Ver mais ${extraCount} ${extraCount===1?'pergunta':'perguntas'} ↓</button>`:''),
+  themes:themes.filter(t=>posts.some(p=>p.tema===t)).map(t=>'<option>'+text(t)+'</option>').join(''),
+  results:cards.map(({a,href,title})=>{
+    const keywords=[a.resumo,a.resposta,...(a.perguntas||[]).flat()].join(' ');
+    return `<a class="result" href="${href}" data-tema="${text(a.tema)}" data-search="${escape(keywords)}">${cover(a)}<span><small>${text(a.tema)}</small> ${title}</span></a>`;
+  }).join('\n')
+};
+const archive=read('capa-blog.html').replace(/\{\{(\w+)\}\}/g,(_,key)=>parts[key]);
+
+files.set(blog,documentHTML({...lead.a,resumo:'Conheça o mundo da Engenharia de Alimentos com o Projeto CEA. Explore tendências, mitos e a ciência por trás do que você come.'},archive,blog,false));
 
 function pagina(nome,info,html){
  const path='pages/'+nome;
