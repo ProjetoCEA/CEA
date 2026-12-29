@@ -1,5 +1,158 @@
 [
   {
+    "slug": "por-que-o-espumante-borbulha",
+    "tema": "Ciência na cozinha",
+    "autor": "Juliano G. Rocha",
+    "data": "2026-12-29",
+    "titulo": "Por que o espumante borbulha? A ciência por trás do brinde de Ano-Novo",
+    "seo": "Por que o espumante borbulha? A ciência do brinde | CEA",
+    "resumo": "Duas taças da mesma garrafa podem borbulhar de jeitos diferentes. Entenda o papel da fermentação, do vidro e da temperatura no brinde da virada.",
+    "capa": "img/cea-espumante-1.png",
+    "alt": "Cacho de uvas claras preso à videira ao lado de uma garrafa de espumante com rolha e gaiola de arame.",
+    "relacionado": "bocaiuva-como-usar-na-alimentacao",
+    "resposta": "O espumante borbulha porque, ao abrir a garrafa, a pressão cai e parte do gás carbônico (CO₂) dissolvido no vinho começa a escapar. Na taça, minúsculas bolsas de gás dão origem às bolhas que vemos subir.",
+    "secoes": [
+      {
+        "indice": "Duas taças",
+        "titulo": "Por que uma taça borbulha mais que a outra?",
+        "paragrafos": [
+          "Faltam poucos segundos para a meia-noite. Alguém serve duas taças com o mesmo espumante. Em uma delas, as bolhinhas sobem em fila indiana, sempre do mesmo lugar. Na outra, mal se vê movimento. Será que o gás acabou entre uma taça e outra?",
+          "Uma pista pode ter ficado no vidro quando alguém enxugou a taça. Ao observar o fenômeno ao microscópio, pesquisadores encontraram pequenas bolsas de gás dentro de fibras ocas de celulose aderidas à parede do vidro. Uma única fibra pode dar origem a uma fileira inteira de bolhas. [1]",
+          "Contar essas fileiras, portanto, diz pouco sobre quanto gás ainda resta na bebida. Para entender como ele foi parar ali, vale voltar à vinícola."
+        ]
+      },
+      {
+        "indice": "Na vinícola",
+        "titulo": "Como o gás entra no espumante?",
+        "paragrafos": [
+          "Quando as leveduras consomem os açúcares do suco de uva, produzem álcool e gás carbônico. Na elaboração do vinho que servirá de base para o espumante, boa parte desse gás se dispersa. Na etapa seguinte, a engenharia do recipiente faz toda a diferença. [2]",
+          "Nos métodos tradicional e Charmat, o produtor acrescenta açúcar e leveduras ao vinho-base para uma segunda fermentação. Desta vez, o recipiente fica fechado. À medida que o CO₂ se acumula, a pressão aumenta e uma parte do gás se dissolve no vinho. [2]",
+          "No método tradicional, a segunda fermentação ocorre na própria garrafa. No Charmat, ocorre em um tanque resistente à pressão. Nesse caso, o desafio continua na hora de transferir o vinho para as garrafas sem perder a efervescência. [2]"
+        ],
+        "imagem": "img/cea-espumante-2.png",
+        "alt": "Garrafa em corte ao lado de um tanque fechado com manômetro.",
+        "legenda": "Prancha II — Onde ocorre a segunda fermentação em cada método. Recipientes fora de escala."
+      },
+      {
+        "indice": "No rótulo",
+        "titulo": "Espumante, frisante e champanhe são a mesma coisa?",
+        "paragrafos": [
+          "No Brasil, uma diferença que cabe em números é a pressão. A legislação compara os vinhos à mesma temperatura, 20 °C. É uma referência para a medição, não uma sugestão de temperatura para o brinde. [3]",
+          "Já o nome Champagne identifica uma origem francesa protegida e regras próprias de produção. Um espumante brasileiro pode passar pela segunda fermentação na garrafa e continuar sendo um espumante brasileiro. [4]"
+        ]
+      },
+      {
+        "indice": "Da rolha à taça",
+        "titulo": "O que empurra a rolha e faz a bolha crescer?",
+        "paragrafos": [
+          "A pressão dentro da garrafa é maior que a do ar ao redor. Essa diferença empurra a rolha para fora. Por isso, ao abrir, mantenha o polegar sobre a rolha, aponte a garrafa para longe das pessoas e gire a garrafa devagar, segurando a rolha. [5]",
+          "Assim que a garrafa se abre, sobra CO₂ dissolvido para as novas condições de pressão. Na taça, parte desse gás migra para a pequena bolsa presa na fibra. Uma bolha cresce na ponta, se solta e sobe. Fica gás suficiente na cavidade para que o ciclo recomece. Os cientistas chamam o início da formação de uma bolha de nucleação. [1]",
+          "Durante a subida, mais CO₂ passa do vinho para dentro da bolha. É por isso que, seguindo uma fileira de baixo para cima, dá para perceber que as bolhas perto da superfície são maiores. [1] [4]",
+          "Ao estourar, uma bolha pode lançar gotículas acima da taça. Em 2009, pesquisadores compararam essas gotículas com o champanhe de onde saíram. Encontraram nelas concentrações maiores de certos compostos ligados ao aroma. Parte do que chega ao nariz pega carona nesse pequeno borrifo. [6]"
+        ],
+        "imagem": "img/cea-espumante-3.png",
+        "alt": "Taça com fileira de bolhas crescentes e duas ampliações que mostram uma fibra oca e gotículas lançadas na superfície.",
+        "legenda": "Prancha III — Acompanhe de baixo para cima. Uma bolha se desprende da fibra, cresce durante a subida e se rompe na superfície. Ampliações ilustrativas."
+      },
+      {
+        "indice": "Como servir",
+        "titulo": "Inclinar a taça ajuda a conservar o gás?",
+        "paragrafos": [
+          "Sim. Em um estudo publicado em 2010, a equipe de Gérard Liger-Belair mediu quanto CO₂ o champanhe perdia ao ser servido. O vinho começou com cerca de 11,4 gramas de gás dissolvido por litro. Os pesquisadores compararam duas maneiras de servir a 4 °C, 12 °C e 18 °C. [7]",
+          "Quando o líquido escorreu pela parede da taça inclinada, perdeu menos gás do que quando caiu direto no fundo da taça em pé. E quanto mais quente estava a bebida, mais CO₂ escapou durante o serviço. [7]",
+          "O experimento mediu a perda de gás ao servir. Para escolher a temperatura pensando também nos aromas, o Comité Champagne recomenda servir o champanhe entre 8 °C e 10 °C. [5]"
+        ]
+      },
+      {
+        "indice": "Depois da virada",
+        "titulo": "Uma colher no gargalo preserva as borbulhas?",
+        "paragrafos": [
+          "A colher deixa o gargalo aberto e o gás continua escapando. Se sobrou espumante depois da meia-noite, use uma tampa própria para espumantes, que se prende ao gargalo, e guarde a garrafa na geladeira. [5]",
+          "No próximo brinde, antes de encostar uma taça na outra, escolha uma fileira de bolhas e siga o caminho de volta até o vidro. Ali, em um ponto quase invisível, talvez tenha ficado um fio do pano de prato."
+        ]
+      }
+    ],
+    "fontes": [
+      {
+        "nome": "Liger-Belair e colaboradores. Modeling the kinetics of bubble nucleation in champagne and carbonated beverages. J. Phys. Chem. B, 2006.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17048938/"
+      },
+      {
+        "nome": "Embrapa Uva e Vinho. Conhecendo o essencial sobre uvas e vinhos. Documentos 48.",
+        "url": "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/540128/1/Doc48.pdf"
+      },
+      {
+        "nome": "Brasil. Lei nº 7.678, de 8 de novembro de 1988. Texto atualizado.",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/1980-1988/l7678.htm"
+      },
+      {
+        "nome": "Comité Champagne. Perguntas frequentes sobre a denominação e a efervescência.",
+        "url": "https://www.champagne.fr/en/champagne-frequently-asked-questions"
+      },
+      {
+        "nome": "Comité Champagne. Abertura, serviço e conservação da garrafa.",
+        "url": "https://www.champagne.fr/en/enjoying-champagne/prepare-to-enjoy-champagne/opening-a-bottle-of-champagne"
+      },
+      {
+        "nome": "Liger-Belair e colaboradores. Unraveling different chemical fingerprints between a champagne wine and its aerosols. PNAS, 2009.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19805335/"
+      },
+      {
+        "nome": "Liger-Belair e colaboradores. On the losses of dissolved CO₂ during champagne serving. J. Agric. Food Chem., 2010.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20681665/"
+      }
+    ],
+    "perguntas": [
+      [
+        "Toda borbulha vem de uma segunda fermentação?",
+        "Não. No moscatel espumante, por exemplo, o gás vem da fermentação do próprio mosto em recipiente fechado.",
+        2
+      ],
+      [
+        "Qual a diferença entre tradicional e Charmat?",
+        "A segunda fermentação acontece na garrafa no método tradicional e em tanque pressurizado no Charmat.",
+        1
+      ],
+      [
+        "Poucas bolhas significam que o espumante perdeu o gás?",
+        "Só a aparência não basta. A quantidade de pontos onde as bolhas conseguem se formar também varia entre taças.",
+        0
+      ],
+      [
+        "Como perder menos gás ao servir?",
+        "Sirva o espumante frio e deixe o líquido escorrer pela parede da taça inclinada.",
+        4
+      ]
+    ],
+    "tabela": {
+      "aposSecao": 2,
+      "titulo": "O que muda entre as categorias brasileiras?",
+      "colunas": [
+        "Categoria",
+        "Origem do gás",
+        "Pressão a 20 °C"
+      ],
+      "linhas": [
+        [
+          "Vinho frisante",
+          "Natural ou adicionado",
+          "De 1,1 a 2 atmosferas"
+        ],
+        [
+          "Espumante natural",
+          "Segunda fermentação do vinho",
+          "Pelo menos 4 atmosferas"
+        ],
+        [
+          "Moscatel espumante",
+          "Fermentação do mosto de uva em recipiente fechado",
+          "Pelo menos 4 atmosferas"
+        ]
+      ],
+      "nota": "Fonte — Lei nº 7.678/1988, arts. 9º, 11 e 12. A tabela compara apenas dois dos critérios legais. [3]"
+    }
+  },
+  {
     "slug": "bocaiuva-como-usar-na-alimentacao",
     "tema": "Sabores do Cerrado e do Pantanal",
     "titulo": "Bocaiuva, o “chiclete pantaneiro” que também vira farinha, óleo e sorvete",
