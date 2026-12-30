@@ -1,0 +1,212 @@
+{
+  "img/bocaiuva-caderno-I.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/bocaiuva-caderno-I-360.webp",
+      "720": "img/web/bocaiuva-caderno-I-720.webp",
+      "1080": "img/web/bocaiuva-caderno-I-1080.webp",
+      "1536": "img/web/bocaiuva-caderno-I-1536.webp"
+    }
+  },
+  "img/bocaiuva-caderno-II.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/bocaiuva-caderno-II-360.webp",
+      "720": "img/web/bocaiuva-caderno-II-720.webp",
+      "1080": "img/web/bocaiuva-caderno-II-1080.webp",
+      "1536": "img/web/bocaiuva-caderno-II-1536.webp"
+    }
+  },
+  "img/bocaiuva-caderno-III.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/bocaiuva-caderno-III-360.webp",
+      "720": "img/web/bocaiuva-caderno-III-720.webp",
+      "1080": "img/web/bocaiuva-caderno-III-1080.webp",
+      "1536": "img/web/bocaiuva-caderno-III-1536.webp"
+    }
+  },
+  "img/cea-2027-cafe.webp": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/cea-2027-cafe-360.webp",
+      "720": "img/web/cea-2027-cafe-720.webp",
+      "1080": "img/web/cea-2027-cafe-1080.webp",
+      "1536": "img/cea-2027-cafe.webp"
+    }
+  },
+  "img/cea-2027-caju.webp": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/cea-2027-caju-360.webp",
+      "720": "img/web/cea-2027-caju-720.webp",
+      "1080": "img/web/cea-2027-caju-1080.webp",
+      "1536": "img/cea-2027-caju.webp"
+    }
+  },
+  "img/cea-2027-granola.webp": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/cea-2027-granola-360.webp",
+      "720": "img/web/cea-2027-granola-720.webp",
+      "1080": "img/web/cea-2027-granola-1080.webp",
+      "1536": "img/cea-2027-granola.webp"
+    }
+  },
+  "img/cea-blog.png": {
+    "width": 1523,
+    "height": 617,
+    "variants": {
+      "360": "img/web/cea-blog-360.webp",
+      "720": "img/web/cea-blog-720.webp",
+      "1080": "img/web/cea-blog-1080.webp",
+      "1523": "img/web/cea-blog-1523.webp"
+    }
+  },
+  "img/cea-calor-1.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/cea-calor-1-360.webp",
+      "720": "img/web/cea-calor-1-720.webp",
+      "1080": "img/web/cea-calor-1-1080.webp",
+      "1536": "img/web/cea-calor-1-1536.webp"
+    }
+  },
+  "img/cea-calor-2.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/cea-calor-2-360.webp",
+      "720": "img/web/cea-calor-2-720.webp",
+      "1080": "img/web/cea-calor-2-1080.webp",
+      "1536": "img/web/cea-calor-2-1536.webp"
+    }
+  },
+  "img/cea-calor-3.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/cea-calor-3-360.webp",
+      "720": "img/web/cea-calor-3-720.webp",
+      "1080": "img/web/cea-calor-3-1080.webp",
+      "1536": "img/web/cea-calor-3-1536.webp"
+    }
+  },
+  "img/cea-calor-4.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/cea-calor-4-360.webp",
+      "720": "img/web/cea-calor-4-720.webp",
+      "1080": "img/web/cea-calor-4-1080.webp",
+      "1536": "img/web/cea-calor-4-1536.webp"
+    }
+  },
+  "img/cea-espumante-1.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/cea-espumante-1-360.webp",
+      "720": "img/web/cea-espumante-1-720.webp",
+      "1080": "img/web/cea-espumante-1-1080.webp",
+      "1536": "img/web/cea-espumante-1-1536.webp"
+    }
+  },
+  "img/cea-espumante-2.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/cea-espumante-2-360.webp",
+      "720": "img/web/cea-espumante-2-720.webp",
+      "1080": "img/web/cea-espumante-2-1080.webp",
+      "1536": "img/web/cea-espumante-2-1536.webp"
+    }
+  },
+  "img/cea-espumante-3.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/cea-espumante-3-360.webp",
+      "720": "img/web/cea-espumante-3-720.webp",
+      "1080": "img/web/cea-espumante-3-1080.webp",
+      "1536": "img/web/cea-espumante-3-1536.webp"
+    }
+  },
+  "img/cea-lentilha-1.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/cea-lentilha-1-360.webp",
+      "720": "img/web/cea-lentilha-1-720.webp",
+      "1080": "img/web/cea-lentilha-1-1080.webp",
+      "1536": "img/web/cea-lentilha-1-1536.webp"
+    }
+  },
+  "img/cea-lentilha-2.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/cea-lentilha-2-360.webp",
+      "720": "img/web/cea-lentilha-2-720.webp",
+      "1080": "img/web/cea-lentilha-2-1080.webp",
+      "1536": "img/web/cea-lentilha-2-1536.webp"
+    }
+  },
+  "img/cea-lentilha-3.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/cea-lentilha-3-360.webp",
+      "720": "img/web/cea-lentilha-3-720.webp",
+      "1080": "img/web/cea-lentilha-3-1080.webp",
+      "1536": "img/web/cea-lentilha-3-1536.webp"
+    }
+  },
+  "img/cea-lentilha-4.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/cea-lentilha-4-360.webp",
+      "720": "img/web/cea-lentilha-4-720.webp",
+      "1080": "img/web/cea-lentilha-4-1080.webp",
+      "1536": "img/web/cea-lentilha-4-1536.webp"
+    }
+  },
+  "img/cea-whey-bolo.webp": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/cea-whey-bolo-360.webp",
+      "720": "img/web/cea-whey-bolo-720.webp",
+      "1080": "img/web/cea-whey-bolo-1080.webp",
+      "1536": "img/cea-whey-bolo.webp"
+    }
+  },
+  "img/cea-whey-cafe.webp": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/cea-whey-cafe-360.webp",
+      "720": "img/web/cea-whey-cafe-720.webp",
+      "1080": "img/web/cea-whey-cafe-1080.webp",
+      "1536": "img/cea-whey-cafe.webp"
+    }
+  },
+  "img/cea-whey-panqueca.webp": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/cea-whey-panqueca-360.webp",
+      "720": "img/web/cea-whey-panqueca-720.webp",
+      "1080": "img/web/cea-whey-panqueca-1080.webp",
+      "1536": "img/cea-whey-panqueca.webp"
+    }
+  }
+}
