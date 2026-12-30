@@ -272,6 +272,7 @@ pagina('contato.html',{titulo:'Fale com o CEA',resumo:'Entre em contato com o Pr
 <p class="tag">Projeto CEA · Campo Grande, MS</p>
 <h1>Fale com o CEA</h1>
 <p>Para falar com a equipe do <a href="sobre.html">Conhecendo a Engenharia de Alimentos</a>, escreva para <a style="overflow-wrap:anywhere" href="mailto:conhecendoengdealimentos@gmail.com">conhecendoengdealimentos@gmail.com</a>.</p>
+<p>Instagram · <a style="overflow-wrap:anywhere" href="https://www.instagram.com/engenhariadealimentosufms/">@engenhariadealimentosufms</a></p>
 <h2>Pautas e dúvidas</h2><p>Que pergunta sobre alimentos você gostaria de ver respondida no blog? <a href="mailto:conhecendoengdealimentos@gmail.com?subject=Sugest%C3%A3o%20de%20pauta">Envie sua sugestão à redação</a>.</p>
 <h2>Entrevistas e parcerias</h2><p>Informe seu nome, a instituição ou veículo, o tema e o prazo. Para eventos, inclua a data e a cidade. Conheça o trabalho do <a href="juliano-g-rocha.html">coordenador do projeto</a>.</p>
 <h2>Correções</h2><p>Indique o link da reportagem, o trecho e, se possível, uma fonte para conferência. Consulte a <a href="politica-editorial.html#correcoes">política de correções</a>.</p>
