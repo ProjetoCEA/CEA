@@ -29,8 +29,9 @@ const picture=(src,alt,lead=false,sizes='(max-width: 900px) 94vw, 900px')=>{
 };
 
 const perfil='juliano-g-rocha.html', assinatura='Juliano G. Rocha';
-const pessoa={'@type':'Person',name:'Juliano Gonçalves Rocha',alternateName:assinatura,url:base+'pages/'+perfil,image:base+'img/juliano-rocha.jpg',sameAs:['https://busca-cv-lattes.cnpq.br/curriculo/7289753945284816','https://orcid.org/0009-0009-6478-8523','https://www.linkedin.com/in/julianogrocha/']};
-const autorHTML=n=>n===assinatura?'<a style="display:inline;text-decoration:underline" href="'+perfil+'">'+text(n)+'</a>':text(n);
+const pessoa={'@type':'Person',name:'Juliano Gonçalves Rocha',alternateName:assinatura,jobTitle:'Editorial Director',url:base+'pages/'+perfil,image:base+'img/juliano-rocha.jpg',sameAs:['https://busca-cv-lattes.cnpq.br/curriculo/7289753945284816','https://orcid.org/0009-0009-6478-8523','https://www.linkedin.com/in/julianogrocha/']};
+const cargoHTML='<i lang="en">'+text(pessoa.jobTitle)+'</i>';
+const autorHTML=n=>n===assinatura?'<a style="display:inline;text-decoration:underline" href="'+perfil+'">'+text(n)+'</a>, '+cargoHTML:text(n);
 const articleCSS = `
 .text .consulta{margin:2rem 0;padding:clamp(12px,3vw,24px);background:#fff3db;border-top:4px solid #e6a32b;color:#321039}
 .text .consulta h2,.text #perguntas h2{margin:0 0 1rem}
@@ -249,7 +250,7 @@ function pagina(nome,info,html){
 }
 pagina(perfil,{titulo:pessoa.name,resumo:'Conheça Juliano G. Rocha, coordenador-geral do Projeto CEA, suas pesquisas em alimentos e as reportagens que assina.',capa:'img/juliano-rocha.jpg',alt:pessoa.name,pagina:{'@type':'ProfilePage',mainEntity:pessoa}},`
 <div class="retrato"><img src="../img/juliano-rocha.jpg" alt="Juliano Gonçalves Rocha" width="2088" height="2088">
-<div><div class="label">Coordenação geral · Projeto CEA</div><h1>Juliano Gonçalves Rocha</h1>
+<div><div class="label">Coordenação geral · Projeto CEA</div><h1>Juliano Gonçalves Rocha</h1><p>${cargoHTML} · Blog do CEA</p>
 <p>Assina como <strong>Juliano G. Rocha</strong>. Estuda Engenharia de Alimentos e pesquisa o desenvolvimento de novos produtos e os bigéis, materiais que combinam um gel à base de água e outro à base de óleo.</p>
 <div class="redes">${pessoa.sameAs.map((url,i)=>'<a href="'+url+'">'+['Currículo Lattes','ORCID','LinkedIn'][i]+'</a>').join('')}</div></div></div>
 <h2>Do microfone à coordenação do CEA</h2>
