@@ -1,0 +1,19 @@
+footer a.cea-instagram {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: #ffbf56;
+}
+footer a.cea-instagram:hover,
+footer a.cea-instagram:focus-visible {
+    background: #ffbf56;
+    color: #321039;
+}
+footer a.cea-instagram:focus-visible {
+    outline: 2px solid #fff8e8;
+    outline-offset: 3px;
+}

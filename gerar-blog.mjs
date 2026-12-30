@@ -8,6 +8,7 @@ const themes=['Tendências e inovação','Mitos e verdades','Ciência na cozinha
 const base='https://projetocea.com.br/';
 const blog='pages/blog.html';
 
+const instagram='<a class="cea-instagram" href="https://www.instagram.com/engenhariadealimentosufms/" aria-label="Instagram do CEA, @engenhariadealimentosufms" title="@engenhariadealimentosufms"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1.25" fill="currentColor" stroke="none"/></svg></a>';
 const posts=JSON.parse(read('artigos.json'));
 assert(Array.isArray(posts));
 const marker='<!-- Artigo gerado por gerar-blog.mjs -->';
@@ -96,6 +97,7 @@ function documentHTML(a,content,path,article){
 <meta name="google-adsense-account" content="ca-pub-8819390444301819">
 <title>${title}</title><meta name="description" content="${desc}">
 <meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="stylesheet" href="../css/instagram.css">
 <link rel="canonical" href="${url}"><link rel="icon" href="../assets/logo.png">
 <meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Blog do CEA">
 <meta property="og:title" content="${article?text(a.titulo):title}"><meta property="og:type" content="${article?'article':'website'}">
@@ -124,7 +126,7 @@ ${article?'<progress max="100" value="0" aria-label="Progresso da leitura"></pro
 <p>Publicação independente da equipe do Projeto CEA.</p></div>
 <div><strong>Explore</strong><a href="blog.html">Reportagens</a><a href="conteudos.html">Conteúdos do CEA</a><a href="../">Projeto CEA ↗</a></div>
 <div><strong>Redação</strong><a href="juliano-g-rocha.html">Juliano G. Rocha</a><a href="politica-editorial.html">Política editorial</a><a href="politica-editorial.html#correcoes">Correções</a></div>
-<div><strong>Contato e privacidade</strong><a href="contato.html">Fale com o CEA</a><a href="mailto:conhecendoengdealimentos@gmail.com">Sugira uma pauta</a><div data-privacidade><a href="../privacidade.html">Privacidade</a></div></div>
+<div><strong>Contato e privacidade</strong><a href="contato.html">Fale com o CEA</a><a href="mailto:conhecendoengdealimentos@gmail.com">Sugira uma pauta</a>${instagram}<div data-privacidade><a href="../privacidade.html">Privacidade</a></div></div>
 </div></footer>
 ${article?`<script>function progress(){document.querySelector('progress').value=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)}addEventListener('scroll',progress,{passive:true});progress()</script>`:''}
 <script src="../privacidade.js"></script></body></html>\n`;
@@ -239,7 +241,7 @@ const parts={
     return `<a class="result" href="${href}" data-tema="${text(a.tema)}" data-search="${escape(keywords)}">${cover(a,false,'120px')}<span><small>${text(a.tema)}</small> ${title}</span></a>`;
   }).join('\n')
 };
-const archive=read('_modelos/capa-blog.html').replace(/\{\{(\w+)\}\}/g,(_,key)=>parts[key]);
+const archive=read('_modelos/capa-blog.html').replace('{{instagram}}',instagram).replace(/\{\{(\w+)\}\}/g,(_,key)=>parts[key]);
 
 files.set(blog,documentHTML({...lead.a,resumo:'Conheça o mundo da Engenharia de Alimentos com o Projeto CEA. Explore tendências, mitos e a ciência por trás do que você come.'},archive,blog,false));
 
