@@ -36,6 +36,18 @@ const articleCSS = `
 @media(max-height:760px){.columns>aside{position:static}}
 .text li:target{background:#fff0ca}
 `;
+function editorial(a,value){
+  const terms=new Map();
+  for(const [lang,names] of Object.entries(a.italicos||{})){
+    assert(/^[a-z]{2,3}(-[A-Za-z]+)?$/.test(lang));
+    for(const name of names) terms.set(text(name),lang);
+  }
+  if(!terms.size) return text(value);
+  const pattern=[...terms.keys()].sort((x,y)=>y.length-x.length)
+    .map(name=>name.replace(/[.*+?^$()|[\]{}\\]/g,'\\$&')).join('|');
+  return text(value).replace(new RegExp('(?<![\\p{L}\\p{N}])(?:'+pattern+')(?![\\p{L}\\p{N}])','gu'),
+    name=>'<i lang="'+terms.get(name)+'">'+name+'</i>');
+}
 function complementos(a){
  const t=a.tabela, faq=a.perguntas;
  let out='';
@@ -43,7 +55,7 @@ function complementos(a){
    assert(t.colunas.length===3 && t.linhas.length && t.linhas.every(row=>row.length===3),'Confira a tabela');
    const headings=t.colunas.map(h=>'<th scope="col">'+text(h)+'</th>').join('');
    const rows=t.linhas.map(([h,...cells])=>'<tr><th scope="row">'+text(h)+'</th>'+cells.map(c=>'<td>'+text(c)+'</td>').join('')+'</tr>').join('');
-   out+='<section class="consulta" id="comparacao"><h2 id="tabela-titulo">'+text(t.titulo)+'</h2><table aria-labelledby="tabela-titulo"><thead><tr>'+headings+'</tr></thead><tbody>'+rows+'</tbody></table><p>'+text(t.nota).replace(/\[(\d+)\]/g, '<a href="#fonte-$1">[$1]</a>')+'</p></section>';
+   out+='<section class="consulta" id="comparacao"><h2 id="tabela-titulo">'+text(t.titulo)+'</h2><table aria-labelledby="tabela-titulo"><thead><tr>'+headings+'</tr></thead><tbody>'+rows+'</tbody></table><p>'+editorial(a,t.nota).replace(/\[(\d+)\]/g, '<a href="#fonte-$1">[$1]</a>')+'</p></section>';
  }
  if(faq?.length){
    out+='<section id="perguntas"><h2>Perguntas frequentes</h2>'+faq.map(([q,r,i],n)=>{
@@ -161,11 +173,11 @@ for(const a of posts.sort((a,b)=>b.data.localeCompare(a.data))){
       return '<a href="#fonte-'+n+'" title="'+text(a.fontes[n-1].nome)+'" aria-label="Fonte '+n+'">['+n+']</a>';
     });
     const apoio=links.length?'<p class="apoio">Ver '+(links.length===1?'fonte':'fontes')+' '+links.join(' ')+'</p>':'';
-    return '<section id="tema'+i+'"><h2>'+text(s.titulo)+'</h2>'+photo+s.paragrafos.map(p=>'<p>'+text(p).replace(/Acrocomia aculeata/g,'<i>Acrocomia aculeata</i>').replace(/\[(\d+)\]/g,(m,n)=>{assert(a.fontes[n-1]);return '<a href="#fonte-'+n+'" aria-label="Fonte '+n+'">'+m+'</a>'})+'</p>').join('')+apoio+'</section>'+(a.tabela?.aposSecao===i?complementos({tabela:a.tabela}):'');
+    return '<section id="tema'+i+'"><h2>'+text(s.titulo)+'</h2>'+photo+s.paragrafos.map(p=>'<p>'+editorial(a,p).replace(/Acrocomia aculeata/g,'<i>Acrocomia aculeata</i>').replace(/\[(\d+)\]/g,(m,n)=>{assert(a.fontes[n-1]);return '<a href="#fonte-'+n+'" aria-label="Fonte '+n+'">'+m+'</a>'})+'</p>').join('')+apoio+'</section>'+(a.tabela?.aposSecao===i?complementos({tabela:a.tabela,italicos:a.italicos}):'');
   }).join('\n');
   const refs=a.fontes.map((f,i)=>{
     assert(new URL(f.url).protocol==='https:');
-    return '<li id="fonte-'+(i+1)+'"><a href="'+text(f.url)+'">'+text(f.nome)+'</a></li>';
+    return '<li id="fonte-'+(i+1)+'"><a href="'+text(f.url)+'">'+editorial(a,f.nome)+'</a></li>';
   }).join('');
   const cover=a.capa?picture(a.capa,a.alt,true):'';
   const extras=complementos(a.tabela?.aposSecao!=null?{...a,tabela:null}:a);
