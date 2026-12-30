@@ -1,3 +1,4 @@
+import {colecao} from './colecao.mjs';
 /* Execute com Node.js a partir da raiz. Somente conteúdo aprovado deve entrar em artigos.json. */
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import assert from 'node:assert/strict';
@@ -62,8 +63,8 @@ function complementos(a){
  let out='';
  if(t){
    assert(t.colunas.length===3 && t.linhas.length && t.linhas.every(row=>row.length===3),'Confira a tabela');
-   const headings=t.colunas.map(h=>'<th scope="col">'+text(h)+'</th>').join('');
-   const rows=t.linhas.map(([h,...cells])=>'<tr><th scope="row">'+text(h)+'</th>'+cells.map(c=>'<td>'+text(c)+'</td>').join('')+'</tr>').join('');
+   const headings=t.colunas.map(h=>'<th scope="col">'+editorial(a,h)+'</th>').join('');
+   const rows=t.linhas.map(([h,...cells])=>'<tr><th scope="row">'+editorial(a,h)+'</th>'+cells.map(c=>'<td>'+editorial(a,c)+'</td>').join('')+'</tr>').join('');
    out+='<section class="consulta" id="comparacao"><h2 id="tabela-titulo">'+text(t.titulo)+'</h2><table aria-labelledby="tabela-titulo"><thead><tr>'+headings+'</tr></thead><tbody>'+rows+'</tbody></table><p>'+editorial(a,t.nota).replace(/\[(\d+)\]/g, '<a href="#fonte-$1">[$1]</a>')+'</p></section>';
  }
  if(faq?.length){
@@ -107,7 +108,7 @@ function documentHTML(a,content,path,article){
 <script type="application/ld+json">${cleanJSON(schema)}</script>
 `;
  if(path===blog) return head+content+'<script src="../privacidade.js"></script></body></html>\n';
- return head+`<style>${css}\n${extra}${article?articleCSS:capaCSS}
+ return head+(article?'<link rel="stylesheet" href="../css/leitura.css">':'')+`<style>${css}\n${extra}${article?articleCSS:capaCSS}
 .rodape{display:grid;grid-template-columns:1.55fr 1fr 1fr 1.1fr;gap:32px}
 .rodape>div,.rodape [data-privacidade]{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin:0}
 .rodape strong{color:#ffbc52;text-transform:uppercase;letter-spacing:1.45px;font:700 12px/1.5 Arial;padding:7px 0 10px}
@@ -176,7 +177,7 @@ for(const a of posts.sort((a,b)=>b.data.localeCompare(a.data))){
   const label='<div class="label">'+a.tema+'</div>';
   const body=a.secoes.map((s,i)=>{
     assert(Array.isArray(s.paragrafos)&&s.paragrafos.length);
-    if(s.indice)toc+='<a href="#tema'+i+'"><b>'+String(a.secoes[0].indice?i+1:i).padStart(2,'0')+'</b>'+text(s.indice)+'</a>';
+    toc+='<a href="#tema'+i+'"><b>'+String(i+1).padStart(2,'0')+'</b>'+text(s.indice||s.titulo)+'</a>';
     const photo=s.imagem?'<figure>'+picture(s.imagem,s.alt)+(s.legenda?'<figcaption>'+text(s.legenda)+'</figcaption>':'')+'</figure>':'';
     const links=(s.referencias||[]).map(n=>{
       assert(Number.isInteger(n)&&n>0&&a.fontes[n-1],'Referência inexistente');
@@ -191,8 +192,6 @@ for(const a of posts.sort((a,b)=>b.data.localeCompare(a.data))){
   }).join('');
   const cover=a.capa?picture(a.capa,a.alt,true):'';
   const extras=complementos(a.tabela?.aposSecao!=null?{...a,tabela:null}:a);
-  if(a.tabela)toc+='<a href="#comparacao">Tabela comparativa</a>';
-  if(a.perguntas?.length)toc+='<a href="#perguntas">Perguntas frequentes</a>';
   if(a.atualizado)assert(/^\d{4}-\d\d-\d\d$/.test(a.atualizado)&&new Date(a.atualizado).toISOString().startsWith(a.atualizado)&&a.atualizado>=a.data,'Atualização inválida');
   const updated=a.atualizado?'<p class="revisao">Atualizado em <time datetime="'+a.atualizado+'">'+a.atualizado.split('-').reverse().join('/')+'</time></p>':'';
   const shortcuts=(a.tabela?'<a href="#comparacao">Tabela comparativa</a> ':'')+(a.perguntas?.length?'<a href="#perguntas">Perguntas frequentes</a> ':'')+'<a href="#fontes">Fontes</a>';
@@ -201,12 +200,28 @@ for(const a of posts.sort((a,b)=>b.data.localeCompare(a.data))){
   const date=d.toLocaleDateString('pt-BR',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
   const meta=`<div class="meta">Por ${author} &nbsp; · &nbsp; <time datetime="${a.data}">${date}</time> &nbsp; · &nbsp; ${mins} min de leitura</div>`;
   const intro='<p class="intro">'+(a.resposta?text(a.resposta):summary)+'</p>'+meta;
-  const related=posts.find(p=>p.slug===a.relacionado);
-  const more=related?'<p>Leia também <a href="artigo-'+related.slug+'.html">'+text(related.titulo)+'</a></p>':'';
+  const canonical=base+path;
+  const icon=path=>'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
+  const tools=`<div class="acoes">
+    <button id="partilhar" aria-label="Compartilhar" title="Compartilhar" hidden>${icon('M12 15V2M6 8l6-6 6 6M4 12v9h16v-9')}</button>
+    <button id="copiar-link" title="Copiar link" aria-label="Copiar link">${icon('M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7')}</button>
+    <a title="WhatsApp" aria-label="Compartilhar pelo WhatsApp" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent(a.titulo+' '+canonical)}">${icon('M3 21l1.3-4.6a9.2 9.2 0 1 1 3.4 3.4L3 21ZM8 7l2 3-1 1q1 3 4 4l1-1 3 1q0 3-3 2-6-2-7-8Z')}</a>
+  </div>`;
+  const names=(a.autor===assinatura?pessoa.name:a.autor).trim().split(' ');
+  const writer=names.pop().toUpperCase()+', '+names.join(' ');
+  const published=date.replaceAll(' de ',' ');
+  const citation=`<details id="citar"><summary>Citar em ABNT</summary>
+    <p id="referencia">${text(writer)}. ${title}${/[?!.]$/.test(a.titulo)?'':'.'} In: <strong>Blog do CEA</strong>. Campo Grande, MS, ${published}. Disponível em: <a href="${canonical}">${canonical}</a>. Acesso em: <span id="acesso">[data de consulta]</span>.</p>
+    <button id="copiar-ref">Copiar referência</button></details>`;
+  const sidebar=`<aside class="indice"><details open><summary>Nesta reportagem</summary>${toc}<div class="extras">${shortcuts}</div></details><div class="ferramentas">${tools}${citation}</div></aside>`;
+  const picks=[...(a.sugestoes||[]),a.relacionado,...posts.filter(p=>p.tema===a.tema).map(p=>p.slug),...posts.map(p=>p.slug)];
+  const others=[...new Set(picks)].map(slug=>posts.find(p=>p.slug===slug)).filter(p=>p&&p!==a).slice(0,2);
+  const more=others.length?`<section class="leituras"><h2>Reportagens <i>relacionadas</i></h2><div>${others.map(p=>`<a href="artigo-${p.slug}.html">${picture(p.capa,p.alt,false,'(max-width: 700px) 92vw, 580px')}<span class="selo">${text(p.tema)}</span><h3>${text(p.titulo)}</h3></a>`).join('')}</div></section>`:'';
+
   const article=`${marker}<article><div class="heading">${label}<h1>${title}</h1>${intro}</div>
 <div class="columns"><div>${cover?'<figure>'+cover+(a.credito?'<figcaption>'+text(a.credito)+'</figcaption>':'')+'</figure>':''}
-<div class="text">${updated}<div class="atalhos">${shortcuts}</div>${body}${extras}${more}<h2 id="fontes">Fontes da reportagem</h2><ol>${refs}</ol><p><a href="politica-editorial.html#correcoes">Sugerir uma correção</a></p>${ad('fim-artigo')}<a class="go" href="blog.html">← Voltar à capa</a></div></div>
-<aside><h3>Nesta reportagem</h3>${toc}<a href="#fontes">Fontes ↘</a></aside></div></article>`;
+<div class="text">${updated}${body}${extras}<h2 id="fontes">Fontes da reportagem</h2><ol>${refs}</ol><p><a href="politica-editorial.html#correcoes">Sugerir uma correção</a></p><div id="fim-leitura"></div>${ad('fim-artigo')}<a class="go" href="blog.html">← Voltar à capa</a></div></div>
+${sidebar}</div></article><span role="status" id="aviso"></span>${more}<script defer src="../js/leitura.js"></script>`;
   files.set(path,documentHTML(a,article,path,true));
   cards.push({a,href,mins,title,summary,author});
   urls.push('    <url><loc>'+base+path+'</loc><lastmod>'+(a.atualizado||a.data)+'</lastmod></url>');
@@ -279,6 +294,7 @@ pagina('contato.html',{titulo:'Fale com o CEA',resumo:'Entre em contato com o Pr
 <h2>Entrevistas e parcerias</h2><p>Informe seu nome, a instituição ou veículo, o tema e o prazo. Para eventos, inclua a data e a cidade. Conheça o trabalho do <a href="juliano-g-rocha.html">coordenador do projeto</a>.</p>
 <h2>Correções</h2><p>Indique o link da reportagem, o trecho e, se possível, uma fonte para conferência. Consulte a <a href="politica-editorial.html#correcoes">política de correções</a>.</p>
 <h2>Privacidade</h2><p>Para pedidos sobre seus dados, use o e-mail acima com o assunto “Privacidade”. Consulte a <a href="../privacidade.html">política de privacidade</a> para saber como alterar suas preferências.</p>`);
+colecao(posts,files,urls,base,instagram);
 const map=read('sitemap.xml').replace(/ *<!-- ARTIGOS -->[^]*?<!-- FIM ARTIGOS -->\n/,'');
 files.set('sitemap.xml',map.replace('</urlset>',['    <!-- ARTIGOS -->',...urls,'    <!-- FIM ARTIGOS -->','</urlset>'].join('\n')));
 for(const [f,html] of files)writeFileSync(f,html);

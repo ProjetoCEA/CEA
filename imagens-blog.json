@@ -208,5 +208,55 @@
       "1080": "img/web/cea-whey-panqueca-1080.webp",
       "1536": "img/cea-whey-panqueca.webp"
     }
+  },
+  "img/cea-ceia-1.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/cea-ceia-1-360.webp",
+      "720": "img/web/cea-ceia-1-720.webp",
+      "1080": "img/web/cea-ceia-1-1080.webp",
+      "1536": "img/web/cea-ceia-1-1536.webp"
+    }
+  },
+  "img/cea-ceia-2.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/cea-ceia-2-360.webp",
+      "720": "img/web/cea-ceia-2-720.webp",
+      "1080": "img/web/cea-ceia-2-1080.webp",
+      "1536": "img/web/cea-ceia-2-1536.webp"
+    }
+  },
+  "img/cea-ceia-3.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/cea-ceia-3-360.webp",
+      "720": "img/web/cea-ceia-3-720.webp",
+      "1080": "img/web/cea-ceia-3-1080.webp",
+      "1536": "img/web/cea-ceia-3-1536.webp"
+    }
+  },
+  "img/cea-ceia-5.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/cea-ceia-5-360.webp",
+      "720": "img/web/cea-ceia-5-720.webp",
+      "1080": "img/web/cea-ceia-5-1080.webp",
+      "1536": "img/web/cea-ceia-5-1536.webp"
+    }
+  },
+  "img/cea-ceia-4-v2.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/cea-ceia-4-v2-360.webp",
+      "720": "img/web/cea-ceia-4-v2-720.webp",
+      "1080": "img/web/cea-ceia-4-v2-1080.webp",
+      "1536": "img/web/cea-ceia-4-v2-1536.webp"
+    }
   }
 }

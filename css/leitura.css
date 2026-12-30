@@ -1,0 +1,30 @@
+#aviso:not(:empty){position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#321039;color:white;padding:12px 20px;z-index:10;border-radius:18px;font:16px Arial}
+.columns>aside.indice{position:sticky;top:100px;max-height:calc(100dvh - 116px);overflow:auto}
+.indice summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;font:bold 25px Georgia;margin-bottom:10px}
+.indice summary::after{content:'+'}
+.indice [open] summary::after{content:'−'}
+.indice a{padding:9px 4px;line-height:1.25;align-items:center;gap:12px}
+.indice a[aria-current]{background:#fff0d2;box-shadow:inset 3px 0 #d98514;padding-left:10px}
+.indice .extras a{font-size:14px;color:#68345a;padding:10px}
+.text [id],#citar{scroll-margin-top:112px}
+ .selo{font:bold 12px/1.4 Arial;letter-spacing:1.4px;color:#89440a;text-transform:uppercase;display:block}
+.leituras{border-top:2px solid #421c50;margin:54px 0 64px;padding-top:24px}
+.leituras h2{font:bold clamp(29px,4vw,44px)/1.1 Georgia;margin:0 0 26px}
+.leituras>div{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.leituras img{aspect-ratio:1.6;object-fit:cover;border:5px solid #fffcf6;outline:1px solid #cdbcaa;outline-offset:-1px;margin-bottom:15px}
+.leituras h3{font:bold clamp(22px,2.3vw,30px)/1.12 Georgia;margin:9px 0}
+@media(max-width:850px){.columns>aside.indice{position:static;max-height:none}.indice summary{font-size:22px}}
+@media(max-width:680px){.leituras>div{grid-template-columns:1fr}}
+
+.ferramentas{position:relative;border-top:1px solid #dacecf;margin:12px 0 20px;padding-top:6px;color:#421c50}
+.acoes{position:absolute;top:6px;right:0;display:flex}
+.ferramentas button,.ferramentas a,.ferramentas summary{border:0;background:none;color:inherit;cursor:pointer;font:600 14px Arial;padding:0}
+.acoes button:not([hidden]),.acoes a{display:grid;place-items:center;width:40px;height:44px}
+#citar summary{display:flex;justify-content:flex-start;gap:6px;align-items:center;width:fit-content;min-height:44px;margin:0;font-size:13px}
+#citar summary:after{content:'+';font-size:16px}
+#citar[open] summary:after{content:'−'}
+.ferramentas :is(a,button,summary):hover{color:#994b12}
+#referencia,#referencia a{display:block;overflow-wrap:anywhere;font:16px/1.5 Georgia;margin:8px 0}
+#referencia a{display:inline;text-decoration:underline}
+#copiar-ref{min-height:40px;text-decoration:underline;text-underline-offset:4px}
+#fim-leitura .ferramentas{border-bottom:1px solid #dacecf;padding-bottom:6px;margin:28px 0}

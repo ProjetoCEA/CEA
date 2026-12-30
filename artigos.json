@@ -1,5 +1,199 @@
 [
   {
+    "titulo": "Por que tantas frutas da nossa ceia vieram de outros continentes?",
+    "seo": "Por que tantas frutas da nossa ceia vieram de outros continentes?",
+    "slug": "origem-das-frutas-da-ceia",
+    "autor": "Juliano G. Rocha",
+    "tema": "Sabores do Cerrado e do Pantanal",
+    "data": "2026-12-30",
+    "capa": "img/cea-ceia-1.png",
+    "alt": "Uvas claras, pêssegos e uma romã aberta em uma travessa à luz de vela.",
+    "resumo": "Da história da videira à colheita da guavira, o que determina quais frutas chegam à mesa em dezembro?",
+    "resposta": "Ao longo de séculos, agricultores trouxeram ao Brasil plantas cultivadas em outros continentes. Hoje, a diferença entre encontrar uva ou guavira para a ceia passa também pela época da colheita, pelo transporte e pelo tempo que a fruta se conserva.",
+    "italicos": {
+      "la": [
+        "Vitis vinifera",
+        "Campomanesia adamantium"
+      ],
+      "en": [
+        "Science",
+        "The Pomegranate",
+        "PLOS ONE"
+      ]
+    },
+    "sugestoes": [
+      "bocaiuva-como-usar-na-alimentacao",
+      "por-que-comemos-lentilha-no-ano-novo"
+    ],
+    "fontes": [
+      {
+        "nome": "Ceasa/MS (19 dez. 2025). Comercialização de frutas nas festas de fim de ano.",
+        "url": "https://www.ceasa.ms.gov.br/ceasa-ms-projeta-aumento-de-25-nas-vendas-com-a-chegada-das-festas-de-fim-de-ano/"
+      },
+      {
+        "nome": "Dong e colaboradores (2023). Domesticação da videira. Science.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36862793/"
+      },
+      {
+        "nome": "Embrapa. Evolução da produção de uva no Brasil.",
+        "url": "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1122706/1/Cap42-EvolucaoProducaoUva.pdf"
+      },
+      {
+        "nome": "Zheng e colaboradores (2014). Evidências arqueológicas do cultivo de pêssegos na China. PLOS ONE.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25192436/"
+      },
+      {
+        "nome": "Universidade da Flórida. The Pomegranate. Origem e história.",
+        "url": "https://ask.ifas.ufl.edu/publication/MG056"
+      },
+      {
+        "nome": "Embrapa Mandioca e Fruticultura. Origem e cultivo do abacaxi.",
+        "url": "https://www.embrapa.br/en/web/mandioca-e-fruticultura/cultivos/abacaxi"
+      },
+      {
+        "nome": "Agraer. Cultivo e reintrodução da guavira na Serra da Bodoquena.",
+        "url": "https://www.agraer.ms.gov.br/guavira-a-fruta-que-gera-renda-preserva-o-cerrado-e-mantem-viva-a-identidade-de-ms/"
+      },
+      {
+        "nome": "Revista Brasileira de Fruticultura. Conservação pós-colheita de guavira sob diferentes revestimentos e temperaturas.",
+        "url": "https://www.scielo.br/j/rbf/a/M4jGcNGsRK4z6ZDmBjVfDNc/?format=html&lang=pt"
+      },
+      {
+        "nome": "Acervo Embrapa. Produção de uva de mesa no Vale do São Francisco.",
+        "url": "https://ainfo.cnptia.embrapa.br/digital/bitstream/item/76498/1/UVA-VALE-SAO-FRANCISCO0001.pdf"
+      },
+      {
+        "nome": "Ministério da Saúde. Guia alimentar para a população brasileira, capítulo 5.",
+        "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf"
+      },
+      {
+        "nome": "Embrapa. Obtenção da farinha de bocaiúva na Casa do Artesão de Corumbá, MS.",
+        "url": "https://www.alice.cnptia.embrapa.br/alice/handle/doc/938444"
+      }
+    ],
+    "secoes": [
+      {
+        "indice": "As compras de dezembro",
+        "titulo": "O que os comerciantes procuram em dezembro?",
+        "paragrafos": [
+          "Na lista de preços que a Ceasa de Mato Grosso do Sul divulgou às vésperas do Natal de 2025, a uva Niágara aparecia em caixas de cinco quilos. O abacaxi era vendido por unidade. Na mesma lista de frutas procuradas para as festas, havia espaço para uma espécie originária da América do Sul e para uma das muitas variedades de uva cultivadas no país. [1] [6]",
+          "Entre novembro e dezembro de 2024, o entreposto comercializou 771,3 toneladas de uvas. Um ano depois, a central destacou também a procura por pêssego e morango e lembrou que banana, melancia e laranja continuavam com boa saída. [1]",
+          "Essas vendas incluem compras para diferentes ocasiões. Uma caixa pode abastecer a frutaria do bairro, um restaurante ou uma confeitaria. O levantamento permite observar o comércio local, mas não revela quantas famílias serviram uva no Natal nem qual foi a fruta mais consumida no Brasil na virada do ano."
+        ]
+      },
+      {
+        "indice": "Origem e cultivo",
+        "titulo": "De onde vieram a uva, o pêssego e a romã?",
+        "paragrafos": [
+          "Na feira, perguntar de onde veio o pêssego costuma render o nome de um município. Para um arqueólogo, a resposta pode começar nos caroços encontrados em sítios antigos da China. Ao comparar exemplares de diferentes épocas, pesquisadores identificaram mudanças de tamanho e forma associadas à seleção dos frutos ao longo de gerações. [4]",
+          "Para a videira Vitis vinifera, uma equipe que comparou genomas de plantas silvestres e cultivadas encontrou indícios de domesticação na Ásia Ocidental e no Cáucaso. A domesticação é o processo pelo qual o cultivo e a seleção, geração após geração, alteram características de uma população de plantas. Essa história diz respeito a uma espécie. A palavra “uva” também abrange outras espécies e híbridos. [2]",
+          "A Embrapa situa a introdução de videiras europeias pelos portugueses na região de São Vicente, no século XVI. Séculos depois, a produção de uvas de mesa no Vale do São Francisco, entre Bahia e Pernambuco, mostra como uma fruta com essa história pode chegar ao consumidor a partir de um cultivo nacional. [3] [9]",
+          "A romã também tem raízes asiáticas. Seu cultivo antigo na Pérsia, na Índia e no Egito ajuda a entender por que a fruta aparece em tradições culinárias de lugares tão distantes. Determinar quando uma receita entrou na ceia de uma família exigiria conhecer a história daquela família. [5]"
+        ],
+        "imagem": "img/cea-ceia-2.png",
+        "alt": "Mapa ilustrativo dos continentes com uvas e abacaxi nas margens."
+      },
+      {
+        "indice": "Frutas nativas",
+        "titulo": "O abacaxi também faz parte dessa história",
+        "paragrafos": [
+          "Na ceia, o abacaxi pode aparecer em rodelas ao lado do assado ou em pedaços numa sobremesa. É um exemplo de fruta nativa que circula muito além da região onde foi colhida. O abacaxi, originário da região que hoje corresponde ao Brasil e ao Paraguai, tem cultivo distribuído por grande parte do país. [1] [6]",
+          "Já em Corumbá, a bocaiuva pode aparecer na mesa dentro de um bolo. A produção local de farinha a partir da polpa desidratada foi documentada na Casa do Artesão. Quem observasse apenas a fruteira deixaria de contar esse ingrediente. [11]",
+          "Também vale distinguir dois sentidos de “local”. Uma uva cultivada perto de casa pode ser um produto da região, mesmo se a espécie foi introduzida ali. Uma fruta nativa de outra parte do Brasil pode ter viajado centenas de quilômetros até chegar à mesma loja."
+        ],
+        "imagem": "img/cea-ceia-3.png",
+        "alt": "Estudo ilustrado de caju, jabuticabas e guaviras."
+      },
+      {
+        "indice": "A guavira e a distribuição",
+        "titulo": "Quanto tempo a guavira tem para chegar à feira?",
+        "paragrafos": [
+          "Na Serra da Bodoquena, em Mato Grosso do Sul, a Agraer acompanha iniciativas de cultivo e reintrodução da guavira. Em Jardim, o trabalho reúne pesquisa, assistência técnica e participação de agricultores. Para quem quer oferecer a fruta com regularidade, uma das tarefas é planejar quanto será possível colher e em que período. [7]",
+          "Depois da colheita, cada etapa ocupa parte do tempo em que o fruto conserva a qualidade. Se o produtor precisa esperar dois dias para reunir uma carga, são dois dias a menos para transportar, expor e vender a fruta nas mesmas condições. Esse exemplo ajuda a entender por que a distância até o comprador importa.",
+          "Em um estudo com a guavira Campomanesia adamantium, pesquisadores compararam frutos com e sem revestimentos, embalados e mantidos a 5, 10 e 15 °C. A combinação de baixa temperatura e revestimento de pectina com cálcio ajudou a limitar a perda de massa. A equipe também acompanhou a acidez e o teor de vitamina C. [8]",
+          "Manter essas condições entre a propriedade e o comércio exige equipamento, energia e coordenação. O resultado do experimento vale para o sistema estudado. Não estabelece um prazo de conservação para a fruta comprada na feira."
+        ],
+        "imagem": "img/cea-ceia-4-v2.png",
+        "alt": "Duas trabalhadoras de mangas compridas, calças e botas colhem guaviras no Cerrado."
+      },
+      {
+        "indice": "Escolhas das famílias",
+        "titulo": "O que pesa na hora de escolher a sobremesa?",
+        "paragrafos": [
+          "Pense em quem se comprometeu a preparar sobremesa para doze pessoas. Para repetir uma receita conhecida, talvez baste consultar a lista de ingredientes do ano passado. Para usar guavira pela primeira vez, surgem outras perguntas. Onde comprar? Quanto sobra de polpa depois de retirar as sementes? Se a fruta faltar na véspera, o que pode entrar no lugar?",
+          "O Guia alimentar para a população brasileira identifica oferta, custo, tempo e habilidades culinárias entre os fatores que condicionam as escolhas alimentares. Na prática, comparar duas frutas pelo preço do quilo pode esconder diferenças no rendimento. Para uma mousse, interessa saber quanto custa obter a quantidade de polpa pedida na receita. [10]",
+          "Para uma família que já colhe guavira e conhece o preparo, a conta pode ser outra. Os dados de venda disponíveis tampouco permitem separar o efeito do preço, do gosto e do acesso. Seria precipitado atribuir a ausência da fruta em determinada ceia à falta de interesse."
+        ]
+      },
+      {
+        "indice": "Ideias para a ceia",
+        "titulo": "O que muda quando a fruta vira polpa ou farinha?",
+        "paragrafos": [
+          "Para fazer sorvete, uma polpa congelada pode permitir que a cozinha receba a fruta já despolpada, inclusive depois da colheita. O trabalho de separar sementes e padronizar porções passa para quem processa a fruta. A distribuição continua a depender de transporte e armazenamento sob congelamento.",
+          "Na farinha de bocaiuva, a transformação é outra. A secagem reduz a quantidade de água na polpa. Depois da moagem, o ingrediente pode entrar na massa de um bolo. Para quem produz, uma questão importante é escolher uma embalagem que limite a entrada de umidade. [11]",
+          "Uma maneira de experimentar é começar por uma parte da refeição. A calda de jabuticaba pode acompanhar um pudim que a família já prepara. Se houver polpa de guavira disponível, vale testar uma pequena porção de mousse antes de calcular a receita para todos.",
+          "Para planejar a próxima ceia, uma pergunta útil ao feirante é em que semana ele espera receber a fruta. A resposta pode decidir se ela chega à mesa fresca, em uma sobremesa ou em outra época do ano."
+        ],
+        "imagem": "img/cea-ceia-5.png",
+        "alt": "Bolo de bocaiuva, mousse de guavira e calda de jabuticaba."
+      }
+    ],
+    "tabela": {
+      "aposSecao": 1,
+      "titulo": "Quatro frutas e suas origens",
+      "colunas": [
+        "Fruta",
+        "Região",
+        "O que sabemos"
+      ],
+      "linhas": [
+        [
+          "Uva de Vitis vinifera",
+          "Ásia Ocidental e Cáucaso",
+          "Evidências genéticas de domesticação [2]"
+        ],
+        [
+          "Pêssego",
+          "China",
+          "Caroços preservados em sítios arqueológicos [4]"
+        ],
+        [
+          "Romã",
+          "Ásia Central",
+          "Área de origem indicada pela Universidade da Flórida [5]"
+        ],
+        [
+          "Abacaxi",
+          "América do Sul",
+          "A Embrapa aponta Brasil e Paraguai [6]"
+        ]
+      ],
+      "nota": "A origem da espécie, o local de domesticação e o país da colheita podem ser diferentes. Para saber de onde veio o lote à venda, consulte a identificação do produto ou pergunte ao vendedor."
+    },
+    "perguntas": [
+      [
+        "Toda fruta de origem estrangeira é importada?",
+        "Não. A importação diz respeito à procedência do lote. Uma espécie introduzida pode ser cultivada e colhida no Brasil.",
+        1
+      ],
+      [
+        "O abacaxi é nativo do Brasil?",
+        "Sim. Sua área de origem na América do Sul inclui o Brasil e o Paraguai.",
+        2
+      ],
+      [
+        "Por que a guavira pode ser difícil de encontrar?",
+        "A disponibilidade depende da região, da época de colheita e das condições para conservar e distribuir a fruta.",
+        3
+      ],
+      [
+        "Como incluir uma fruta regional na ceia?",
+        "Consulte a oferta local e teste o rendimento em uma porção pequena. Uma calda ou um recheio permite usar uma receita já conhecida.",
+        5
+      ]
+    ]
+  },
+  {
     "slug": "por-que-comemos-lentilha-no-ano-novo",
     "tema": "Ciência na cozinha",
     "autor": "Juliano G. Rocha",
@@ -190,7 +384,11 @@
         "Physicochemical and functional characteristics of lentil starch",
         "Carbohydrate Polymers"
       ]
-    }
+    },
+    "sugestoes": [
+      "por-que-o-espumante-borbulha",
+      "quanto-tempo-comida-fora-da-geladeira-no-calor"
+    ]
   },
   {
     "slug": "quanto-tempo-comida-fora-da-geladeira-no-calor",
@@ -374,7 +572,11 @@
         ]
       ],
       "nota": "Critérios para refeições em casa, com base nas orientações da FDA e da Anvisa. A tabela pressupõe que não houve contaminação durante o preparo. [1] [3] [6]"
-    }
+    },
+    "sugestoes": [
+      "por-que-comemos-lentilha-no-ano-novo",
+      "whey-protein-aquecido"
+    ]
   },
   {
     "slug": "por-que-o-espumante-borbulha",
@@ -527,7 +729,11 @@
         ]
       ],
       "nota": "Fonte — Lei nº 7.678/1988, arts. 9º, 11 e 12. A tabela compara apenas dois dos critérios legais. [3]"
-    }
+    },
+    "sugestoes": [
+      "por-que-comemos-lentilha-no-ano-novo",
+      "quanto-tempo-comida-fora-da-geladeira-no-calor"
+    ]
   },
   {
     "slug": "bocaiuva-como-usar-na-alimentacao",
@@ -678,6 +884,10 @@
         "No teste com 16 pessoas, as médias de sabor foram 6,2 e 6,3 em uma escala de sete pontos. O grupo não distinguiu os bolos de forma estatisticamente significativa nesse quesito.",
         4
       ]
+    ],
+    "sugestoes": [
+      "tendencias-de-alimentos-2027",
+      "por-que-comemos-lentilha-no-ano-novo"
     ]
   },
   {
@@ -839,6 +1049,10 @@
         "Na desnaturação, a proteína muda de forma. Na glicação, açúcares redutores reagem com grupos da proteína e podem diminuir a disponibilidade de aminoácidos como a lisina.",
         4
       ]
+    ],
+    "sugestoes": [
+      "tendencias-de-alimentos-2027",
+      "quanto-tempo-comida-fora-da-geladeira-no-calor"
     ]
   },
   {
@@ -1024,6 +1238,10 @@
         "Confira a região indicada na embalagem e procure o nome da indicação geográfica. Um exemplo é a Região do Cerrado Mineiro.",
         6
       ]
+    ],
+    "sugestoes": [
+      "bocaiuva-como-usar-na-alimentacao",
+      "whey-protein-aquecido"
     ]
   }
 ]

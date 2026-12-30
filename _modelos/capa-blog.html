@@ -112,8 +112,23 @@ summary{font-size:21px}
 .utility{border-top:1px solid #ffffff44;display:flex;align-items:center;justify-content:center;gap:12px 22px;flex-wrap:wrap;font-size:14px;padding:16px 0}
 .utility [data-privacidade]{margin:0}
 .grid:has(>.card:nth-child(3):last-child){grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
- @media(max-width:560px){.utility{justify-content:flex-start}} </style></head><body>
-<header id="topo"><nav class="wrap"><a class="brand" href="#topo"><img src="../img/cea-blog.png" srcset="../img/web/cea-blog-360.webp 360w, ../img/web/cea-blog-720.webp 720w" sizes="128px" alt="CEA">blog</a><div class="links"><a href="#acervo">Reportagens</a><a href="#responde">CEA responde</a><a href="https://projetocea.com.br/">Projeto CEA ↗</a></div><button class="search" data-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>Buscar</button></nav></header>
+ @media(max-width:560px){.utility{justify-content:flex-start}} </style><style>
+header#topo{position:relative;z-index:8}
+.explorar{position:relative;border:0}
+header .explorar summary{display:flex;align-items:center;gap:9px;list-style:none;font:inherit;letter-spacing:normal;cursor:pointer;padding:7px 0}
+.explorar summary::-webkit-details-marker{display:none}
+header .explorar summary:after{content:"";width:6px;height:6px;border:solid #ffc15d;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg)}
+.explorar[open] summary,.explorar summary:hover{color:#ffc15d}
+header .explorar[open] summary:after{transform:translateY(2px) rotate(225deg)}
+.explorar>div{position:absolute;top:calc(100% + 8px);left:-20px;width:214px;background:#fffbf3;color:#321039;padding:4px 20px;border-top:3px solid #ebb147;box-shadow:0 6px 24px #210c3126;border-radius:0 0 8px 8px}
+.explorar>div a{display:block;padding:14px 0;font:bold 15px/1.25 Arial}
+.explorar>div a+a{border-top:1px solid #e3d6d6}
+.explorar>div a:hover,.explorar>div a:focus-visible{color:#843e11;text-decoration:underline;text-underline-offset:4px}
+.explorar>div a:last-child{display:none}
+@media(max-width:970px){header .links>a:last-child{display:none}.explorar>div a:last-child{display:block}.explorar>div{right:0;left:auto}}
+@media(max-width:740px){.links{padding-top:4px}header .explorar summary{gap:6px}}
+</style></head><body>
+<header id="topo"><nav class="wrap"><a class="brand" href="#topo"><img src="../img/cea-blog.png" srcset="../img/web/cea-blog-360.webp 360w, ../img/web/cea-blog-720.webp 720w" sizes="128px" alt="CEA">blog</a><div class="links"><a href="#acervo">Reportagens</a><a href="#responde">CEA responde</a><details class="explorar"><summary>Explorar</summary><div><a href="dicionario.html">Dicionário</a><a href="fichas.html">Fichas ilustradas</a><a href="enciclopedia.html">Enciclopédia</a><a href="https://projetocea.com.br/">Projeto CEA ↗</a></div></details><a href="https://projetocea.com.br/">Projeto CEA ↗</a></div><button class="search" data-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>Buscar</button></nav></header>
 <main><div class="wrap"><section class="hero">{{lead}}</section><section id="acervo" class="vitrine"><div class="row"><h2>Mais <i>reportagens</i></h2><button data-search>Ver todas →</button></div><div class="grid grade">{{cards}}</div>{{ad}}</section></div>
 <section id="responde" class="qa"><div class="wrap split"><div class="side"><small>Ciência no dia a dia</small><h2>O CEA <em>responde</em></h2><p>Abra uma pergunta para ler a resposta curta. Na reportagem, você encontra os estudos e as fontes.</p></div><div>{{answers}}</div></div></section></main>
 <footer><div class="foot wrap"><span>Blog do CEA - Conhecendo a Engenharia de Alimentos</span><a href="juliano-g-rocha.html">Sobre o autor ↗</a><a href="#topo">Voltar ao topo ↑</a></div>
@@ -153,4 +168,12 @@ summary{font-size:21px}
     };
   }
 })();
+</script>
+
+<script>
+{
+ const menu=document.querySelector('.explorar');
+ for(const event of ['click','focusin']) document.addEventListener(event,e=>{if(!menu.contains(e.target))menu.open=false});
+ document.addEventListener('keydown',e=>{if(menu.open&&e.key==='Escape'){menu.open=false;menu.querySelector('summary').focus()}});
+}
 </script>
