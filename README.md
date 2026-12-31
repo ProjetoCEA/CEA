@@ -57,7 +57,7 @@ Use Node.js 20 ou superior. A lista pública em `artigos.json` contém apenas ar
 }
 ```
 
-1. Substitua o exemplo pelas informações revisadas. Escolha **Tendências e inovação**, **Mitos e verdades** ou **Ciência na cozinha**. Use um identificador permanente com letras minúsculas sem acentos, números e hífens. A data ordena os artigos e não agenda publicações.
+1. Substitua o exemplo pelas informações revisadas. Escolha **Tendências e inovação**, **Mitos e verdades**, **Ciência na cozinha**, **Sabores do Cerrado e do Pantanal**, **Segurança dos alimentos** ou **Engenharia e tecnologia**. Use um identificador permanente com letras minúsculas sem acentos, números e hífens. A data ordena os artigos e não agenda publicações.
 2. Para incluir uma imagem autorizada, informe o caminho a partir da raiz, como `img/capa.webp`, e descreva a imagem em `alt`. Sem imagem, deixe os dois campos vazios.
 3. Execute `node gerar-blog.mjs` na raiz. O comando gera páginas HTML individuais, busca, filtros, ordem cronológica, tempo de leitura aproximado e URLs no sitemap. Alterar apenas o JSON no GitHub não executa o gerador.
 4. Confira os links, a autoria, as fontes e a prévia no celular. Publique juntos o JSON, as imagens, `pages/blog.html`, `pages/artigo-*.html` e `sitemap.xml`. Para retirar um artigo, remova sua entrada, gere novamente e retire também o HTML correspondente do repositório.
