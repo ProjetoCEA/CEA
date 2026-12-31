@@ -1,3 +1,5 @@
+import {integrar} from './verbetes.mjs';
+import {atlas,styles} from './atlas.mjs';
 import {colecao} from './colecao.mjs';
 /* Execute com Node.js a partir da raiz. Somente conteúdo aprovado deve entrar em artigos.json. */
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
@@ -34,7 +36,7 @@ const perfil='juliano-g-rocha.html', assinatura='Juliano G. Rocha';
 const pessoa={'@type':'Person',name:'Juliano Gonçalves Rocha',alternateName:assinatura,jobTitle:'Editorial Director',url:base+'pages/'+perfil,image:base+'img/juliano-rocha.jpg',sameAs:['https://busca-cv-lattes.cnpq.br/curriculo/7289753945284816','https://orcid.org/0009-0009-6478-8523','https://www.linkedin.com/in/julianogrocha/']};
 const cargoHTML='<i lang="en">'+text(pessoa.jobTitle)+'</i>';
 const autorHTML=n=>n===assinatura?'<a style="display:inline;text-decoration:underline" href="'+perfil+'">'+text(n)+'</a>, '+cargoHTML:text(n);
-const articleCSS = `
+const articleCSS = `.text a.verbete{color:#71345d;text-decoration:underline dotted;text-underline-offset:.18em}.text a.verbete:hover,.text a.verbete:focus{text-decoration:underline}${styles}
 .text .consulta{margin:2rem 0;padding:clamp(12px,3vw,24px);background:#fff3db;border-top:4px solid #e6a32b;color:#321039}
 .text .consulta h2,.text #perguntas h2{margin:0 0 1rem}
 .consulta table{width:100%;border-collapse:collapse;table-layout:fixed;font:clamp(14px,2vw,17px)/1.4 Arial,sans-serif;overflow-wrap:anywhere}
@@ -175,7 +177,7 @@ for(const a of posts.sort((a,b)=>b.data.localeCompare(a.data))){
   assert(Array.isArray(a.secoes)&&a.secoes.length&&Array.isArray(a.fontes)&&a.fontes.length,'Inclua seções e fontes');
   let toc='';
   const label='<div class="label">'+a.tema+'</div>';
-  const body=a.secoes.map((s,i)=>{
+  const vincular=integrar(a);const body=a.secoes.map((s,i)=>{
     assert(Array.isArray(s.paragrafos)&&s.paragrafos.length);
     toc+='<a href="#tema'+i+'"><b>'+String(i+1).padStart(2,'0')+'</b>'+text(s.indice||s.titulo)+'</a>';
     const photo=s.imagem?'<figure>'+picture(s.imagem,s.alt)+(s.legenda?'<figcaption>'+text(s.legenda)+'</figcaption>':'')+'</figure>':'';
@@ -184,7 +186,7 @@ for(const a of posts.sort((a,b)=>b.data.localeCompare(a.data))){
       return '<a href="#fonte-'+n+'" title="'+text(a.fontes[n-1].nome)+'" aria-label="Fonte '+n+'">['+n+']</a>';
     });
     const apoio=links.length?'<p class="apoio">Ver '+(links.length===1?'fonte':'fontes')+' '+links.join(' ')+'</p>':'';
-    return '<section id="tema'+i+'"><h2>'+text(s.titulo)+'</h2>'+photo+s.paragrafos.map(p=>'<p>'+editorial(a,p).replace(/Acrocomia aculeata/g,'<i>Acrocomia aculeata</i>').replace(/\[(\d+)\]/g,(m,n)=>{assert(a.fontes[n-1]);return '<a href="#fonte-'+n+'" aria-label="Fonte '+n+'">'+m+'</a>'})+'</p>').join('')+apoio+'</section>'+(a.tabela?.aposSecao===i?complementos({tabela:a.tabela,italicos:a.italicos}):'');
+    return '<section id="tema'+i+'"><h2>'+text(s.titulo)+'</h2>'+photo.replace('</figure>',atlas(s)+'</figure>')+s.paragrafos.map(p=>'<p>'+vincular(editorial(a,p),i).replace(/Acrocomia aculeata/g,'<i>Acrocomia aculeata</i>').replace(/\[(\d+)\]/g,(m,n)=>{assert(a.fontes[n-1]);return '<a href="#fonte-'+n+'" aria-label="Fonte '+n+'">'+m+'</a>'})+'</p>').join('')+apoio+'</section>'+(a.tabela?.aposSecao===i?complementos({tabela:a.tabela,italicos:a.italicos}):'');
   }).join('\n');
   const refs=a.fontes.map((f,i)=>{
     assert(new URL(f.url).protocol==='https:');

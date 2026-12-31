@@ -5,3 +5,13 @@
 .fontes{margin-top:18px}.fontes summary{font:600 15px Arial;letter-spacing:0;padding:10px 0;gap:8px}.fontes p{font:16px/1.5 Georgia}.fontes a{display:block;font:14px/1.6 Arial;margin:8px 0}.ficha:has(.fontes[open]){align-items:start}
 
 footer{flex-wrap:wrap}footer a.cea-instagram{color:#421c50}footer [data-privacidade]{margin:0;color:#421c50}footer [data-privacidade] button{color:inherit}
+
+#lista .letra{display:grid;grid-template-columns:58px minmax(0,1fr);border-top:1px solid #cbbbc2}
+#lista .letra:first-child{border-top:2px solid}
+#lista .letra:not(:has(details:not([hidden]))){display:none}
+#lista .letra h2{margin:0;padding:20px 0;color:#9c5323;font:italic 26px/34px Georgia}
+#lista details:not([hidden]){border-top:0}
+#lista details:not([hidden])~details:not([hidden]){border-top:1px solid #cbbbc2}
+#lista details article{margin-left:0}
+#lista summary{overflow-wrap:anywhere}
+@media(max-width:700px){#lista .letra{grid-template-columns:36px minmax(0,1fr)}#lista .letra h2{font-size:23px;line-height:27px}}

@@ -258,5 +258,45 @@
       "1080": "img/web/cea-ceia-4-v2-1080.webp",
       "1536": "img/web/cea-ceia-4-v2-1536.webp"
     }
+  },
+  "img/quimica0.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/quimica0-360.webp",
+      "720": "img/web/quimica0-720.webp",
+      "1080": "img/web/quimica0-1080.webp",
+      "1536": "img/web/quimica0-1536.webp"
+    }
+  },
+  "img/quimica1.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/quimica1-360.webp",
+      "720": "img/web/quimica1-720.webp",
+      "1080": "img/web/quimica1-1080.webp",
+      "1536": "img/web/quimica1-1536.webp"
+    }
+  },
+  "img/quimica2.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/quimica2-360.webp",
+      "720": "img/web/quimica2-720.webp",
+      "1080": "img/web/quimica2-1080.webp",
+      "1536": "img/web/quimica2-1536.webp"
+    }
+  },
+  "img/quimica3.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/quimica3-360.webp",
+      "720": "img/web/quimica3-720.webp",
+      "1080": "img/web/quimica3-1080.webp",
+      "1536": "img/web/quimica3-1536.webp"
+    }
   }
 }

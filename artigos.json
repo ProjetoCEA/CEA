@@ -1,5 +1,176 @@
 [
   {
+    "data": "2026-12-31",
+    "autor": "Juliano G. Rocha",
+    "tema": "Ciência na cozinha",
+    "slug": "marinada-de-um-dia-para-o-outro",
+    "titulo": "O que acontece com os alimentos quando marinamos de um dia para o outro?",
+    "seo": "Marinar de um dia para o outro amacia a carne?",
+    "capa": "img/quimica0.png",
+    "alt": "Bifes em uma travessa com alho, limão e alecrim.",
+    "sugestoes": [
+      "quanto-tempo-comida-fora-da-geladeira-no-calor",
+      "por-que-comemos-lentilha-no-ano-novo"
+    ],
+    "resumo": "Sal, limão e abacaxi agem de maneiras diferentes. A espessura do corte ajuda a explicar por que o tempero pode ficar concentrado nas bordas.",
+    "resposta": "Durante a noite na geladeira, o sal pode avançar pelo alimento, enquanto os ácidos alteram proteínas sobretudo perto da superfície. Enzimas de algumas frutas também cortam cadeias de proteínas. Em uma peça espessa, a parte externa pode amolecer demais antes que o centro fique temperado.",
+    "secoes": [
+      {
+        "indice": "O primeiro corte",
+        "titulo": "Por que a borda tem mais gosto de tempero?",
+        "paragrafos": [
+          "Uma travessa vai para a geladeira com dois bifes finos e uma peça alta de carne. Todos passam a noite no mesmo molho de limão, alho e sal. No almoço, cada garfada de bife traz bastante tempero. Já uma fatia tirada do meio da peça pode ter pouco gosto de alho.",
+          "Parte da explicação cabe na ponta do garfo. Uma tira fina carrega uma porção generosa de superfície em relação ao volume de carne. No centro da peça alta, pode haver vários centímetros entre a mordida e o molho.",
+          "A outra parte está no próprio líquido. Dissolver sal, espremer limão e macerar ervas reúne na travessa substâncias que se deslocam e interagem com o tecido de maneiras diferentes. [1]"
+        ]
+      },
+      {
+        "indice": "O caminho do sal",
+        "titulo": "Como se acompanha o sal dentro da carne?",
+        "paragrafos": [
+          "Na água, o cloreto de sódio se separa em íons sódio e cloreto. Eles se movimentam em várias direções. Onde existe diferença de concentração, o resultado coletivo tende a ser um fluxo da região mais concentrada para a menos concentrada. É a difusão.",
+          "Hanne Bertram e colegas usaram ressonância magnética para acompanhar o sódio em uma peça de um quilo. A equipe observou o que acontecia entre 3 e 100 horas em salmoura com 10% de sal em massa. Até a facilidade com que o sódio se deslocava mudou ao longo do ensaio. [2]",
+          "Era um estudo de cura. Usar seus tempos como receita doméstica ignoraria a concentração da salmoura e a geometria da peça. Uma aproximação ajuda mais. Em um modelo simples de difusão, se a difusividade e a concentração na superfície permanecerem constantes, dobrar a distância exige cerca de quatro vezes o tempo para atingir a mesma concentração relativa. Na cozinha, cortar a peça pode fazer mais diferença do que começar o preparo algumas horas antes."
+        ],
+        "imagem": "img/quimica1.png",
+        "alt": "Sal e carne crua com ampliação esquemática das fibras musculares."
+      },
+      {
+        "indice": "Limão e vinagre",
+        "titulo": "O que a acidez muda na textura?",
+        "paragrafos": [
+          "O limão fornece ácido cítrico. No vinagre, predomina o ácido acético. A prancha mostra os dois ácidos na forma neutra. Na marinada, uma parte dessas moléculas libera íons de hidrogênio. Ao baixar o pH perto da superfície, eles alteram as cargas elétricas de grupos presentes nas proteínas. Isso afeta a maneira como essas proteínas se aproximam e quanta água fica retida entre elas. [1]",
+          "A direção da mudança depende do pH atingido. Perto do ponto em que as cargas positivas e negativas se equilibram, muitas proteínas musculares retêm menos água. Em condições mais ácidas, as fibras podem voltar a inchar. Por isso, uma dose maior de limão não garante um bife mais suculento.",
+          "Já o cheiro que se desprende ao torcer a casca vem em parte do limoneno, um composto aromático pouco solúvel em água. O nariz percebe esse óleo mesmo quando ele permanece na superfície."
+        ],
+        "imagem": "img/quimica2.png",
+        "alt": "Limão e vinagre de maçã, com as estruturas dos ácidos cítrico e acético."
+      },
+      {
+        "indice": "Enzimas das frutas",
+        "titulo": "Por que o abacaxi pode deixar a carne pastosa?",
+        "paragrafos": [
+          "A bromelina do abacaxi e a papaína, presente no látex do mamão verde, são exemplos de enzimas proteolíticas. Elas quebram ligações peptídicas. Essas ligações unem os aminoácidos das proteínas. A quebra, chamada proteólise, pode enfraquecer estruturas que dão resistência à mordida. Na ilustração, R e R′ representam as partes da cadeia de cada lado da ligação que a enzima ajuda a romper. [1] [5]",
+          "Essa distinção ajuda a entender duas palavras da química. Na desnaturação proteica, a proteína muda de forma. Na proteólise, a cadeia é cortada em fragmentos menores. Na prática, uma marinada com fruta fresca pode reunir acidez e atividade enzimática.",
+          "Quando há muita enzima ativa por tempo prolongado, a camada em contato com a fruta pode perder a firmeza e se desfazer ao toque. Para uma receita nova, vale ensaiar com uma porção pequena, refrigerada, e avaliar a textura depois do cozimento antes de temperar um corte inteiro."
+        ],
+        "imagem": "img/quimica3.png",
+        "alt": "Abacaxi, mamão e gota de látex com esquema da hidrólise de uma ligação peptídica."
+      },
+      {
+        "indice": "Peixe e vegetais",
+        "titulo": "E se a travessa tiver peixe ou pepino?",
+        "paragrafos": [
+          "Um filé fino de peixe pode ficar opaco em contato com limão porque as proteínas mudam de organização e passam a dispersar a luz de outra maneira. Essa mudança visual não comprova que o alimento esteja seguro para consumo. [6]",
+          "No pepino, a firmeza depende em parte da pressão da água dentro das células. Ao salgar rodelas, a solução do lado de fora fica mais concentrada e parte da água sai por osmose. O líquido que se acumula no fundo da tigela dilui o tempero. Para manter a crocância, faz sentido temperar mais perto de servir.",
+          "As duas situações ajudam a escolher o momento do preparo. Quem procura apenas o perfume de uma erva em rodelas finas tem pouca razão para deixá-las mergulhadas a noite inteira."
+        ]
+      },
+      {
+        "indice": "Cuidados na geladeira",
+        "titulo": "Como deixar a marinada pronta na véspera?",
+        "paragrafos": [
+          "Antes de juntar a carne, separe em outro recipiente a parte do molho que vai à mesa. Guarde a carne coberta na prateleira inferior, dentro de um recipiente que contenha vazamentos, em geladeira abaixo de 5 °C. Descarte a marinada que tocou a carne crua. [3] [4]",
+          "Conte também o tempo que o alimento já passou refrigerado antes do tempero. A marinada não reinicia o prazo de conservação. Se o objetivo é adiantar o almoço, uma opção é deixar o molho separado e acrescentar o ingrediente enzimático só perto do preparo.",
+          "Na hora de assar, retire o excesso de líquido da superfície. Na grelha, a água que ainda cobre o bife vai disputar o calor com as reações que formam a crosta."
+        ]
+      }
+    ],
+    "tabela": {
+      "aposSecao": 3,
+      "titulo": "O que cada ingrediente faz na marinada?",
+      "colunas": [
+        "Ingrediente",
+        "Ação principal",
+        "O que observar"
+      ],
+      "linhas": [
+        [
+          "Sal",
+          "Difusão de íons",
+          "A espessura influencia o tempo até o centro."
+        ],
+        [
+          "Limão ou vinagre",
+          "Redução do pH",
+          "A textura das bordas pode mudar primeiro."
+        ],
+        [
+          "Abacaxi fresco",
+          "Proteólise",
+          "Em excesso, pode desmanchar a superfície."
+        ],
+        [
+          "Ervas e raspas",
+          "Aromatização",
+          "O cheiro intenso não mede a penetração."
+        ]
+      ],
+      "nota": "A concentração, o corte e a temperatura mudam o resultado. [1]"
+    },
+    "perguntas": [
+      [
+        "Toda marinada precisa de uma noite inteira?",
+        "Não. Fatias finas têm mais superfície em relação ao volume e podem precisar de menos tempo.",
+        0
+      ],
+      [
+        "O limão cozinha o peixe?",
+        "Ele pode deixar a carne opaca, mas não substitui o tratamento térmico para controle de microrganismos.",
+        4
+      ],
+      [
+        "Posso servir o molho da marinada?",
+        "Reserve uma porção antes de colocar a carne e descarte o líquido que entrou em contato com o alimento cru.",
+        5
+      ]
+    ],
+    "fontes": [
+      {
+        "nome": "EHSANUR RAHMAN, S. M. et al. Marination ingredients on meat quality and safety—a review. Food Quality and Safety, v. 7, fyad027, 2023.",
+        "url": "https://doi.org/10.1093/fqsafe/fyad027"
+      },
+      {
+        "nome": "BERTRAM, H. C. et al. Salt diffusion and distribution in meat studied by 23Na nuclear magnetic resonance imaging and relaxometry. Journal of Agricultural and Food Chemistry, v. 53, n. 20, p. 7814–7818, 2005.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16190635/"
+      },
+      {
+        "nome": "BRASIL. Agência Nacional de Vigilância Sanitária. Cartilha sobre boas práticas para serviços de alimentação. Brasília, DF: Anvisa, 2004.",
+        "url": "https://www.gov.br/anvisa/pt-br/centraisdeconteudo/publicacoes/alimentos/manuais-guias-e-orientacoes/cartilha-boas-praticas-para-servicos-de-alimentacao.pdf/@@download/file"
+      },
+      {
+        "nome": "USDA. Food Safety and Inspection Service. How long can meat and poultry be marinated? Washington, DC, 2024.",
+        "url": "https://ask.fsis.usda.gov/article/How-long-can-meat-and-poultry-be-marinated"
+      },
+      {
+        "nome": "MARQUES, A. Y. C.; MARÓSTICA, M. R.; PASTORE, G. M. Some nutritional, technological and environmental advances in the use of enzymes in meat products. Enzyme Research, v. 2010, 480923, 2010.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21048865/"
+      },
+      {
+        "nome": "FDA. Selecting and serving fresh and frozen seafood safely. Silver Spring: Food and Drug Administration, [s. d.].",
+        "url": "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely"
+      }
+    ],
+    "italicos": {
+      "en": [
+        "Marination ingredients on meat quality and safety—a review.",
+        "Salt diffusion and distribution in meat studied by 23Na nuclear magnetic resonance imaging and relaxometry.",
+        "How long can meat and poultry be marinated?",
+        "Some nutritional, technological and environmental advances in the use of enzymes in meat products.",
+        "Selecting and serving fresh and frozen seafood safely.",
+        "Food Chemistry",
+        "Meat Science",
+        "Food Science of Animal Resources",
+        "Enzyme Research",
+        "Food Quality and Safety",
+        "Journal of Agricultural and Food Chemistry",
+        "Phenolic Compounds in Food and Their Effects on Health I",
+        "Food Safety and Inspection Service",
+        "Food and Drug Administration"
+      ]
+    }
+  },
+  {
     "titulo": "Por que tantas frutas da nossa ceia vieram de outros continentes?",
     "seo": "Por que tantas frutas da nossa ceia vieram de outros continentes?",
     "slug": "origem-das-frutas-da-ceia",
