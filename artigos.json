@@ -3,14 +3,190 @@
     "data": "2026-12-31",
     "autor": "Juliano G. Rocha",
     "tema": "Ciência na cozinha",
+    "slug": "carne-na-churrasqueira-reacao-de-maillard",
+    "titulo": "Por que a carne fica mais saborosa na churrasqueira?",
+    "seo": "Por que a carne fica mais saborosa na churrasqueira?",
+    "capa": "img/quimica4.png",
+    "alt": "Picanha dourada sobre brasas.",
+    "sugestoes": [
+      "marinada-de-um-dia-para-o-outro",
+      "quanto-tempo-comida-fora-da-geladeira-no-calor"
+    ],
+    "resumo": "Da crosta dourada ao cheiro da fumaça, conheça as moléculas que dão ao churrasco seu aroma e o experimento que colocou a selagem à prova.",
+    "resposta": "Na grelha, a superfície da carne perde água e aquece o suficiente para acelerar a reação de Maillard. Açúcares e grupos amino dão origem a compostos com aromas de assado. A gordura aquecida e a fumaça também contribuem para o cheiro que reconhecemos como churrasco.",
+    "secoes": [
+      {
+        "indice": "Da panela à grelha",
+        "titulo": "Por que o cheiro muda quando a água seca?",
+        "paragrafos": [
+          "Coloque vários bifes frios de uma vez em uma frigideira pequena. Em pouco tempo, pode se formar uma poça. Enquanto a carne cozinha nesse líquido, o cheiro lembra o de um caldo. À medida que a água evapora e surgem as primeiras áreas douradas, o aroma muda.",
+          "Na churrasqueira, parte do líquido escorre pelos espaços da grelha. As brasas irradiam calor para uma área maior do que as linhas marcadas pelo metal. Uma vez que a película de água diminui, a temperatura da superfície pode subir bem acima da temperatura de ebulição da água. O interior, mais úmido, aquece em outro ritmo. [1] [2]",
+          "Essa diferença entre a borda e o centro ajuda a explicar por que uma fatia fina de crosta tem cheiro tão intenso. E também por que uma boa frigideira consegue produzir parte desse aroma mesmo sem carvão."
+        ]
+      },
+      {
+        "indice": "Reação de Maillard",
+        "titulo": "De onde vem o aroma da crosta?",
+        "paragrafos": [
+          "No músculo há pequenas quantidades de açúcares redutores, entre eles a ribose. Na forma de cadeia aberta, a ribose expõe um grupo aldeído. Ele pode reagir com um grupo amino disponível, por exemplo, o de um aminoácido como a glicina. A ilustração mostra a ribose aberta para destacar o aldeído e a glicina na forma neutra para facilitar a leitura. Em água, perto do pH neutro, a glicina apresenta principalmente os grupos NH₃⁺ e COO⁻. O encontro entre um grupo amino livre e uma carbonila é uma das portas de entrada da reação de Maillard. [1]",
+          "Depois do encontro inicial, há perda de água e rearranjos. Alguns produtos se fragmentam e voltam a reagir. Entre os resultados estão substâncias voláteis que chegam ao nariz e pigmentos marrons chamados melanoidinas. A cor e o cheiro têm uma história em comum, mas as moléculas responsáveis por eles são diferentes.",
+          "A caramelização também escurece alimentos. Nela, o calor transforma açúcares sem exigir a participação de um grupo amino. Um molho açucarado sobre a grelha pode favorecer os dois processos. Já a própria carne tem os ingredientes necessários para dourar sem açúcar adicionado."
+        ],
+        "imagem": "img/quimica5.png",
+        "alt": "Detalhe ampliado da crosta dourada, com as estruturas da D-ribose e da glicina."
+      },
+      {
+        "indice": "Moléculas do aroma",
+        "titulo": "Quais moléculas dão cheiro ao churrasco?",
+        "paragrafos": [
+          "Ao mastigar, o ar leva compostos voláteis da boca até a região olfativa do nariz. É a via retronasal. Ela ajuda a explicar por que duas porções igualmente salgadas podem parecer tão diferentes quando uma delas tem a superfície bem tostada.",
+          "Algumas pirazinas lembram castanhas torradas. Já substâncias que contêm enxofre, como o 2-metil-3-furanotiol, podem evocar carne cozida em concentrações muito baixas. A disponibilidade de enxofre importa aqui. A dupla ribose e glicina, sozinha, não contém esse elemento. Outros precursores, como a cisteína, entram em cena. [1]",
+          "O guaiacol oferece uma pista sobre a origem de outra nota. Ele pode se formar quando a lignina da madeira se decompõe pelo calor. Transportado pela fumaça, chega à superfície do alimento e contribui para o aroma defumado. A composição muda conforme o combustível e a forma de queima. [3]"
+        ],
+        "imagem": "img/quimica6.png",
+        "alt": "Madeira em brasa e carne assada, com guaiacol, 2,5-dimetilpirazina e 2-metil-3-furanotiol."
+      },
+      {
+        "indice": "Gordura e calor",
+        "titulo": "O que muda entre a crosta e o centro?",
+        "paragrafos": [
+          "Ao aquecer uma fatia com capa de gordura, parte da gordura derrete e recobre a carne. Ao mesmo tempo, a oxidação de lipídios pode gerar aldeídos e outros voláteis. Alguns interagem com intermediários da reação de Maillard. Por isso, trocar o corte ou o tipo de gordura pode mudar o aroma mesmo quando o dourado parece igual. [1]",
+          "Nas fibras musculares, proteínas como a miosina e a actina perdem sua organização original em diferentes faixas de temperatura. À medida que as estruturas se contraem, parte da água é expulsa. Dá para observar gotas surgindo na superfície de um bife ainda na grelha. [2]",
+          "A mioglobina, proteína que contém ferro e contribui para a cor vermelha, também se transforma com o calor. O tom do centro depende ainda do estado químico desse pigmento. Para avaliar o aquecimento, a cor sozinha é um indicador impreciso."
+        ],
+        "imagem": "img/quimica7.png",
+        "alt": "Corte de um bife mostrando as camadas entre o centro e a crosta."
+      },
+      {
+        "indice": "O teste da selagem",
+        "titulo": "Selar a carne mantém os sucos dentro do bife?",
+        "paragrafos": [
+          "Ji Hyun Yoo e colegas dividiram bifes bovinos descongelados em dois grupos. Um foi preparado inteiramente no forno. O outro saiu do forno antes do fim e terminou em uma frigideira muito quente. Nos dois grupos, a equipe encerrou o preparo quando o centro atingiu 60 °C. Os 60 °C serviram para comparar os métodos de preparo. Não são uma recomendação de segurança para o churrasco. [4]",
+          "Os bifes que passaram pela frigideira receberam notas maiores para sabor geral e sabor de carne assada. Os pesquisadores também encontraram mais produtos da reação de Maillard. Já a perda de peso no cozimento, o teor de água e a suculência percebida não apresentaram diferença estatisticamente significativa.",
+          "O ensaio avaliou uma selagem no fim do preparo. Ele ajuda a separar dois efeitos que muita gente associa ao mesmo gesto. Naquelas condições, a crosta acrescentou sabor, mas os pesquisadores não encontraram evidência de que ela retivesse mais água."
+        ]
+      },
+      {
+        "indice": "Dourar sem queimar",
+        "titulo": "Quando é hora de afastar a carne das brasas?",
+        "paragrafos": [
+          "Se a gordura pingar nas brasas e as chamas começarem a atingir a carne, transfira o corte para uma área de calor menos intenso. A fumaça dessa combustão pode transportar hidrocarbonetos policíclicos aromáticos. Temperaturas elevadas por tempo prolongado também favorecem a formação de aminas heterocíclicas no tecido muscular. [5]",
+          "Uma forma de ter controle é concentrar as brasas em um lado da churrasqueira. Assim, depois de dourar a superfície, dá para continuar aquecendo o centro mais longe do fogo direto. Vire a carne com frequência e retire partes carbonizadas antes de servir. [5]",
+          "Use um termômetro na parte mais espessa, longe do osso. Para serviços de alimentação, a Anvisa orienta que todas as partes do alimento atinjam pelo menos 70 °C. A norma também prevê temperaturas inferiores a 70 °C por tempos específicos quando se comprova que o tratamento garante a segurança do alimento. [7] Use uma travessa limpa para receber a carne pronta. [6]",
+          "Na próxima vez que cortar uma fatia, experimente primeiro o centro e depois uma porção com a borda dourada. A diferença de aroma entre as duas mordidas é uma maneira simples de perceber quanto da experiência do churrasco se forma nos primeiros milímetros da carne."
+        ]
+      }
+    ],
+    "tabela": {
+      "aposSecao": 2,
+      "titulo": "Três pistas para reconhecer aromas",
+      "colunas": [
+        "Composto",
+        "Nota sensorial",
+        "Origem possível"
+      ],
+      "linhas": [
+        [
+          "2,5-dimetilpirazina",
+          "Notas terrosas, de batata e de torra",
+          "Reações de Maillard"
+        ],
+        [
+          "2-metil-3-furanotiol",
+          "Carne cozida",
+          "Reações com precursores de enxofre"
+        ],
+        [
+          "Guaiacol",
+          "Defumado",
+          "Decomposição térmica da lignina"
+        ]
+      ],
+      "nota": "Os descritores são aproximações. A concentração e a mistura de voláteis influenciam o que percebemos. [1] [3]"
+    },
+    "perguntas": [
+      [
+        "A reação de Maillard só acontece na churrasqueira?",
+        "Não. Uma frigideira quente também favorece o douramento e a formação de aromas de assado.",
+        0
+      ],
+      [
+        "Preciso colocar açúcar na carne para dourar?",
+        "Não. A carne já contém açúcares redutores e grupos amino disponíveis.",
+        1
+      ],
+      [
+        "Selar evita a perda de água?",
+        "A crosta continua permeável. No estudo com bifes, a selagem final melhorou o sabor sem reduzir significativamente a perda de peso.",
+        4
+      ],
+      [
+        "A cor indica que a carne está segura?",
+        "A cor pode enganar. Confira a temperatura com termômetro na parte mais espessa.",
+        5
+      ]
+    ],
+    "fontes": [
+      {
+        "nome": "MOTTRAM, D. S. Flavour formation in meat and meat products: a review. Food Chemistry, v. 62, n. 4, p. 415–424, 1998.",
+        "url": "https://doi.org/10.1016/S0308-8146(98)00076-4"
+      },
+      {
+        "nome": "TORNBERG, E. Effects of heat on meat proteins: implications on structure and quality of meat products. Meat Science, v. 70, p. 493–508, 2005.",
+        "url": "https://doi.org/10.1016/j.meatsci.2004.11.021"
+      },
+      {
+        "nome": "MAGA, J. A. Contribution of phenolic compounds to smoke flavor. In: Phenolic Compounds in Food and Their Effects on Health I. Washington, DC: ACS, 1992. cap. 13, p. 170–179.",
+        "url": "https://doi.org/10.1021/bk-1992-0506.ch013"
+      },
+      {
+        "nome": "YOO, J. H. et al. Effects of searing cooking on sensory and physicochemical properties of beef steak. Food Science of Animal Resources, v. 40, n. 1, p. 44–54, 2020.",
+        "url": "https://doi.org/10.5851/kosfa.2019.e80"
+      },
+      {
+        "nome": "NATIONAL CANCER INSTITUTE. Chemicals in meat cooked at high temperatures and cancer risk. Bethesda, 2017.",
+        "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/diet/cooked-meats-fact-sheet"
+      },
+      {
+        "nome": "BRASIL. Agência Nacional de Vigilância Sanitária. Cartilha sobre boas práticas para serviços de alimentação. Brasília, DF: Anvisa, 2004.",
+        "url": "https://www.gov.br/anvisa/pt-br/centraisdeconteudo/publicacoes/alimentos/manuais-guias-e-orientacoes/cartilha-boas-praticas-para-servicos-de-alimentacao.pdf/@@download/file"
+      },
+      {
+        "nome": "BRASIL. Agência Nacional de Vigilância Sanitária. Resolução RDC nº 216, de 15 de setembro de 2004. Regulamento técnico de boas práticas para serviços de alimentação. Item 4.8.8.",
+        "url": "https://saude.londrina.pr.gov.br/images/DVS/visa_alimentos/Resolu%C3%A7%C3%A3o_RDC_n%C2%BA_216_15-09-2004_Boas_Pr%C3%A1ticas_para_Servi%C3%A7os_de_Alimenta%C3%A7%C3%A3o.pdf#page=5"
+      }
+    ],
+    "italicos": {
+      "en": [
+        "Flavour formation in meat and meat products: a review.",
+        "Effects of heat on meat proteins: implications on structure and quality of meat products.",
+        "Contribution of phenolic compounds to smoke flavor.",
+        "Effects of searing cooking on sensory and physicochemical properties of beef steak.",
+        "Chemicals in meat cooked at high temperatures and cancer risk.",
+        "Food Chemistry",
+        "Meat Science",
+        "Food Science of Animal Resources",
+        "Enzyme Research",
+        "Food Quality and Safety",
+        "Journal of Agricultural and Food Chemistry",
+        "Phenolic Compounds in Food and Their Effects on Health I",
+        "Food Safety and Inspection Service",
+        "Food and Drug Administration"
+      ]
+    }
+  },
+  {
+    "data": "2026-12-31",
+    "autor": "Juliano G. Rocha",
+    "tema": "Ciência na cozinha",
     "slug": "marinada-de-um-dia-para-o-outro",
     "titulo": "O que acontece com os alimentos quando marinamos de um dia para o outro?",
     "seo": "Marinar de um dia para o outro amacia a carne?",
     "capa": "img/quimica0.png",
     "alt": "Bifes em uma travessa com alho, limão e alecrim.",
     "sugestoes": [
-      "quanto-tempo-comida-fora-da-geladeira-no-calor",
-      "por-que-comemos-lentilha-no-ano-novo"
+      "carne-na-churrasqueira-reacao-de-maillard",
+      "quanto-tempo-comida-fora-da-geladeira-no-calor"
     ],
     "resumo": "Sal, limão e abacaxi agem de maneiras diferentes. A espessura do corte ajuda a explicar por que o tempero pode ficar concentrado nas bordas.",
     "resposta": "Durante a noite na geladeira, o sal pode avançar pelo alimento, enquanto os ácidos alteram proteínas sobretudo perto da superfície. Enzimas de algumas frutas também cortam cadeias de proteínas. Em uma peça espessa, a parte externa pode amolecer demais antes que o centro fique temperado.",

@@ -298,5 +298,45 @@
       "1080": "img/web/quimica3-1080.webp",
       "1536": "img/web/quimica3-1536.webp"
     }
+  },
+  "img/quimica4.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/quimica4-360.webp",
+      "720": "img/web/quimica4-720.webp",
+      "1080": "img/web/quimica4-1080.webp",
+      "1536": "img/web/quimica4-1536.webp"
+    }
+  },
+  "img/quimica5.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/quimica5-360.webp",
+      "720": "img/web/quimica5-720.webp",
+      "1080": "img/web/quimica5-1080.webp",
+      "1536": "img/web/quimica5-1536.webp"
+    }
+  },
+  "img/quimica6.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/quimica6-360.webp",
+      "720": "img/web/quimica6-720.webp",
+      "1080": "img/web/quimica6-1080.webp",
+      "1536": "img/web/quimica6-1536.webp"
+    }
+  },
+  "img/quimica7.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/quimica7-360.webp",
+      "720": "img/web/quimica7-720.webp",
+      "1080": "img/web/quimica7-1080.webp",
+      "1536": "img/web/quimica7-1536.webp"
+    }
   }
 }
