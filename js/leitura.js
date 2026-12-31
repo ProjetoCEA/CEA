@@ -29,10 +29,12 @@
   update()
   const date=()=>new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'short',year:'numeric'}).replaceAll(' de ',' ')
   get('acesso').textContent=date()
+  const share=method=>document.dispatchEvent(new CustomEvent('cea-share',{detail:method}))
   let timer
   async function copy(value,message){
     try{await navigator.clipboard.writeText(value)}
     catch{window.prompt('Selecione e copie o texto',value);return}
+    if(value===url)share('copiar_link')
     get('aviso').textContent=message
     clearTimeout(timer)
     timer=setTimeout(()=>get('aviso').textContent='',2400)
@@ -45,7 +47,7 @@
   if(navigator.share){
     get('partilhar').hidden=false
     get('partilhar').onclick=async()=>{
-      try{await navigator.share({title:document.querySelector('h1').textContent,url})}
+      try{await navigator.share({title:document.querySelector('h1').textContent,url});share('nativo')}
       catch(e){if(e.name!=='AbortError')get('copiar-link').click()}
     }
   }

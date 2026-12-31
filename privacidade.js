@@ -13,7 +13,42 @@
     } catch {}
     return null;
   }
+  const internalKey='cea.interno.v1';
+  function internal(){
+    try { return localStorage.getItem(internalKey)==='1'; } catch { return true; }
+  }
   let choice = read();
+  const allowed=()=>choice?.stats && choice.until>Date.now() && !internal() && !window['ga-disable-'+id];
+  function monitorCollection(gtag){
+    const dictionary=location.pathname.endsWith('/dicionario.html');
+    if(!dictionary && !location.pathname.endsWith('/fichas.html')) return;
+    const emit=(name,item)=>{
+      if(item && allowed()) gtag('event',name,{send_to:id,item_name:item.hash?.slice(1)||item.id});
+    };
+    if(dictionary){
+      const list=document.querySelector('#lista');
+
+      function linked(){
+        const entry=list?.querySelector('details[open]');
+        if(entry && location.hash===encodeURI('#'+entry.id))emit('abrir_verbete',entry);
+      }
+      linked();
+      window.addEventListener('hashchange',()=>requestAnimationFrame(linked));
+      list?.addEventListener('click',e=>{
+        const entry=e.target.closest('summary')?.parentElement;
+        if(entry && !entry.open) requestAnimationFrame(()=>{if(entry.open)emit('abrir_verbete',entry)});
+      });
+    }else{
+      let previous;
+      function ficha(){
+        const current=document.querySelector('.tabs a[aria-current="true"]');
+        if(current && current!==previous)emit('ver_ficha',current);
+        previous=current;
+      }
+      ficha();
+      window.addEventListener('hashchange',()=>requestAnimationFrame(ficha));
+    }
+  }
   function clearStats() {
     window['ga-disable-' + id] = true;
     for (const name of ['_ga', '_ga_FK88FPD8LT']) {
@@ -24,34 +59,40 @@
   }
   // Eventos complementares apenas nas reportagens, após a autorização de estatísticas.
   function monitorArticle(gtag) {
-    const sections = document.querySelectorAll('article .text > section');
+    const sections = document.querySelectorAll('article .text > section[id^=tema]');
     if (!sections.length) return;
     const first = sections[0], last = sections[sections.length - 1];
     const sources = document.querySelector('article .text > #fontes + ol');
     const article = location.pathname.split('/').pop().replace(/^artigo-|\.html$/g, '');
-    const allowed = () => choice?.stats && choice.until > Date.now() && !window['ga-disable-' + id];
+
     function send(name, params) {
       if (allowed()) gtag('event', name, { send_to: id, artigo: article, ...params });
     }
 
-    let next = 25, frame = false;
-    function check() {
-      frame = false;
-      if (!allowed() || document.hidden || next > 100) return;
-      const start = first.getBoundingClientRect().top;
-      const end = last.getBoundingClientRect().bottom;
-      if (end <= start || start >= innerHeight) return;
-      const depth = 100 * (innerHeight + 1 - start) / (end - start);
-      while (next <= 100 && depth >= next) {
-        send('leitura_' + next, { percentual: next });
-        next += 25;
+    document.addEventListener('cea-share',e=>{
+      if(['nativo','copiar_link'].includes(e.detail))send('share',{method:e.detail,content_type:'article',item_id:article});
+    });
+    const marks=new Set();
+    let frame=false,complete=false;
+    function check(){
+      frame=false;
+      if(!allowed() || document.hidden || !document.hasFocus())return;
+      const start=first.getBoundingClientRect().top, end=last.getBoundingClientRect().bottom;
+      if(end<=start)return;
+      for(const mark of [25,50,75,100]){
+        const y=start+(end-start)*mark/100;
+        if(!marks.has(mark) && y>=0 && y<=innerHeight+1){
+          marks.add(mark);
+          send('leitura_'+mark,{percentual:mark});
+        }
+      }
+      if(!complete && marks.size===4 && visibleMs+(startTime===null?0:performance.now()-startTime)>=30000 && end>=0 && end<=innerHeight+1){
+        complete=true;
+        send('leitura_concluida',{segundos:Math.floor((visibleMs+(startTime===null?0:performance.now()-startTime))/1000)});
       }
     }
-    function schedule() {
-      if (!frame && next <= 100 && allowed()) {
-        frame = true;
-        requestAnimationFrame(check);
-      }
+    function schedule(){
+      if(!frame && allowed()){frame=true;requestAnimationFrame(check)}
     }
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
@@ -59,10 +100,11 @@
     schedule();
 
     // Somar os intervalos, sem contar novamente ao alternar entre abas.
-    let startTime = null, remainder = 0;
+    let startTime = null, remainder = 0, visibleMs=0;
     function flush() {
       if (startTime === null) return;
       const now = performance.now();
+      visibleMs+=now-startTime;
       const ms = remainder + now - startTime;
       const seconds = Math.floor(ms / 1000);
       remainder = ms % 1000;
@@ -82,7 +124,7 @@
     window.addEventListener('blur', pause);
     window.addEventListener('pagehide', pause);
     document.addEventListener('visibilitychange', () => document.hidden ? pause() : resume());
-    setInterval(flush, 30000);
+    setInterval(()=>{flush();schedule()}, 30000);
     resume();
 
     function reference(e) {
@@ -214,7 +256,7 @@
 
   function apply(v) {
     startAds();
-    if (!v?.stats) clearStats();
+    if (!v?.stats || internal()) clearStats();
     else if (!document.getElementById('cea-ga')) {
       window['ga-disable-' + id] = false;
       window.dataLayer = window.dataLayer || [];
@@ -228,6 +270,7 @@
       tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
       document.head.append(tag);
       monitorArticle(gtag);
+      monitorCollection(gtag);
     }
     if (v?.fonts && host.hasAttribute('data-fontes') && !document.getElementById('cea-fonts')) {
       const link = document.createElement('link');
@@ -314,9 +357,9 @@
     if (e.key === 'Escape') { panel.hidden = true; edit.focus(); }
   };
   window.addEventListener('storage', e => {
-    if (!e.key || e.key === key) {
+    if (!e.key || e.key === key || e.key===internalKey) {
       choice = read();
-      if (!choice?.stats) clearStats();
+      if (!choice?.stats || internal()) clearStats();
       location.reload();
     }
   });

@@ -72,7 +72,7 @@ function complementos(a){
  if(faq?.length){
    out+='<section id="perguntas"><h2>Perguntas frequentes</h2>'+faq.map(([q,r,i],n)=>{
      assert(Number.isInteger(i)&&a.secoes[i],'Seção da resposta inválida');
-     return '<h3 id="pergunta-'+(n+1)+'">'+text(q)+'</h3><p>'+text(r)+' <a href="#tema'+i+'">'+text(a.secoes[i].indice||'Ver contexto')+'</a></p>';
+     return '<h3 id="pergunta-'+(n+1)+'">'+editorial(a,q)+'</h3><p>'+editorial(a,r)+' <a href="#tema'+i+'">'+text(a.secoes[i].indice||'Ver contexto')+'</a></p>';
    }).join('')+'</section>';
  }
  return out;
@@ -186,7 +186,7 @@ for(const a of posts.sort((a,b)=>b.data.localeCompare(a.data))){
       return '<a href="#fonte-'+n+'" title="'+text(a.fontes[n-1].nome)+'" aria-label="Fonte '+n+'">['+n+']</a>';
     });
     const apoio=links.length?'<p class="apoio">Ver '+(links.length===1?'fonte':'fontes')+' '+links.join(' ')+'</p>':'';
-    return '<section id="tema'+i+'"><h2>'+text(s.titulo)+'</h2>'+photo.replace('</figure>',atlas(s)+'</figure>')+s.paragrafos.map(p=>'<p>'+vincular(editorial(a,p),i).replace(/Acrocomia aculeata/g,'<i>Acrocomia aculeata</i>').replace(/\[(\d+)\]/g,(m,n)=>{assert(a.fontes[n-1]);return '<a href="#fonte-'+n+'" aria-label="Fonte '+n+'">'+m+'</a>'})+'</p>').join('')+apoio+'</section>'+(a.tabela?.aposSecao===i?complementos({tabela:a.tabela,italicos:a.italicos}):'');
+    return '<section id="tema'+i+'"><h2>'+editorial(a,s.titulo)+'</h2>'+photo.replace('</figure>',atlas(s)+'</figure>')+s.paragrafos.map(p=>'<p>'+vincular(editorial(a,p),i).replace(/Acrocomia aculeata/g,'<i>Acrocomia aculeata</i>').replace(/\[(\d+)\]/g,(m,n)=>{assert(a.fontes[n-1]);return '<a href="#fonte-'+n+'" aria-label="Fonte '+n+'">'+m+'</a>'})+'</p>').join('')+apoio+'</section>'+(a.tabela?.aposSecao===i?complementos({tabela:a.tabela,italicos:a.italicos}):'');
   }).join('\n');
   const refs=a.fontes.map((f,i)=>{
     assert(new URL(f.url).protocol==='https:');
@@ -201,7 +201,7 @@ for(const a of posts.sort((a,b)=>b.data.localeCompare(a.data))){
   const d=new Date(a.data+'T12:00:00Z');
   const date=d.toLocaleDateString('pt-BR',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
   const meta=`<div class="meta">Por ${author} &nbsp; · &nbsp; <time datetime="${a.data}">${date}</time> &nbsp; · &nbsp; ${mins} min de leitura</div>`;
-  const intro='<p class="intro">'+(a.resposta?text(a.resposta):summary)+'</p>'+meta;
+  const intro='<p class="intro">'+(a.resposta?editorial(a,a.resposta):summary)+'</p>'+meta;
   const canonical=base+path;
   const icon=path=>'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
   const tools=`<div class="acoes">

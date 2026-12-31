@@ -1,0 +1,18 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Visitas internas · CEA</title>
+<style>body{background:#fffaf2;color:#35143e;margin:12vh auto;max-width:36rem;padding:1.5rem;font:18px/1.55 Arial}h1{font: bold 2.5rem Georgia}button{background:#421c50;color:white;border:none;border-radius:3em;padding:1em 1.5em;font:bold 1rem Arial;cursor:pointer}a{color:inherit}small{letter-spacing:.15em}</style>
+<small>CEA · EQUIPE EDITORIAL</small><h1>Visitas internas</h1>
+<p>Use esta opção no navegador em que você revisa o site. Ela impede a coleta pelo Google Analytics neste navegador até você desfazer a escolha ou limpar os dados do site. As preferências de consentimento continuam valendo.</p>
+<p role="status"></p><button disabled></button><p><a href="blog.html">Voltar ao blog →</a></p>
+<script>
+const key='cea.interno.v1',button=document.querySelector('button'),statusText=document.querySelector('[role=status]')
+function render(){
+ try{
+ const on=localStorage.getItem(key)==='1'
+ statusText.textContent=location.protocol==='file:'?'Prévia local. Abra a página no domínio oficial para excluir as visitas reais.':on?'Visitas internas excluídas neste navegador.':'Exclusão interna desativada neste navegador.'
+ button.textContent=on?'Desfazer exclusão':'Excluir minhas visitas'
+ button.disabled=location.protocol==='file:'
+ button.onclick=()=>{try{on?localStorage.removeItem(key):localStorage.setItem(key,'1');render()}catch{statusText.textContent='O navegador bloqueou o armazenamento da escolha.'}}
+ }catch{statusText.textContent='Armazenamento indisponível.'}
+}
+window.addEventListener('storage',render);window.addEventListener('pageshow',render);render()
+</script></html>

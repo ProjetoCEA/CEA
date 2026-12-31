@@ -1068,15 +1068,15 @@
     "seo": "Whey protein perde o efeito quando aquecido? | Blog do CEA",
     "autor": "Juliano G. Rocha",
     "data": "2026-12-27",
-    "resumo": "Pode colocar whey no café quente ou na massa do bolo? Entenda por que a proteína forma grumos, o que muda com o calor e como acertar a textura.",
+    "resumo": "Pode colocar whey no leite quente, na água ou no café? Veja como evitar grumos, usar o micro-ondas e entender o que o calor muda na proteína.",
     "capa": "img/cea-whey-panqueca.webp",
     "alt": "Ilustração de uma medida de whey protein ao lado de panquecas com morangos e café",
     "secoes": [
       {
-        "titulo": "O whey ainda conta como proteína depois de ir ao fogo?",
+        "titulo": "O que acontece com a proteína do whey quando ela esquenta?",
         "indice": null,
         "paragrafos": [
-          "Sim. Em preparos comuns, como uma panqueca ou um café com leite, aquecer o whey não faz a proteína perder automaticamente seu valor nutricional. O calor pode mudar a forma das proteínas do soro do leite e a textura da receita. Isso, por si só, não impede que o organismo aproveite seus aminoácidos.",
+          "Na massa de uma panqueca ou em um café com leite, o calor pode mudar a forma das proteínas do soro do leite. Essa mudança, chamada desnaturação, por si só não impede que o organismo aproveite os aminoácidos.",
           "A dúvida costuma surgir quando a colher encontra uma bolinha de pó no fundo da xícara. Se o whey ficou empelotado, será que estragou? A aparência pode dizer bastante sobre a mistura que você preparou. Para saber quanto da proteína o corpo consegue aproveitar, porém, precisamos olhar para outra escala."
         ],
         "referencias": [
@@ -1097,10 +1097,10 @@
         ]
       },
       {
-        "titulo": "Pode colocar whey no café quente sem empelotar?",
-        "indice": "Whey no café",
+        "titulo": "Pode colocar whey no leite quente, na água ou no café?",
+        "indice": "Leite, água e café",
         "paragrafos": [
-          "Pode. Para obter uma bebida mais lisa, coloque o whey em uma xícara com um pouco de água ou leite em temperatura ambiente. Mexa até formar um creme uniforme. Acrescente o café aos poucos, sem parar de mexer.",
+          "Pode. Para preparar uma xícara de leite quente com whey, reserve um pouco do leite antes de aquecê-lo. Misture essa parte com o pó até obter um creme liso. Despeje o restante do leite quente aos poucos, mexendo. Se preferir água ou café, o mesmo método funciona com um pouco de água em temperatura ambiente.",
           "Quando muito pó encontra o líquido de uma só vez, a parte externa de cada montinho pode se hidratar antes do centro. Ao abrir um grumo com a colher, às vezes você encontra pó seco no meio. Esse é um problema de dispersão. O aquecimento também pode favorecer a agregação das proteínas já hidratadas.",
           "Quer comparar? Divida a mesma quantidade de café entre duas xícaras. Em uma, misture o pó diretamente. Na outra, faça o creme primeiro. Use as mesmas quantidades de whey e leite nas duas. Observe a textura e o fundo de cada xícara. Esse teste mostra o efeito da ordem de mistura, mas não mede a qualidade nutricional."
         ],
@@ -1110,10 +1110,10 @@
         "rotulo": "Na xícara"
       },
       {
-        "titulo": "E no bolo, na panqueca ou no micro-ondas?",
+        "titulo": "Pode esquentar whey no micro-ondas ou levar ao fogo?",
         "indice": "Forno e micro-ondas",
         "paragrafos": [
-          "Também dá para usar whey nesses preparos. Uma frase como “assei o bolo a 180 °C” informa a temperatura selecionada no forno. Ela não descreve a temperatura que cada parte da massa atingiu ao longo do tempo.",
+          "Sim. Para fazer um mingau no fogão, uma opção é cozinhar a aveia e incorporar o whey já dissolvido depois de desligar o fogo. No forno, vale prestar atenção à diferença entre o calor do ambiente e o da receita. Uma frase como “assei o bolo a 180 °C” informa a temperatura selecionada no forno. Ela não descreve a temperatura que cada parte da massa atingiu ao longo do tempo.",
           "Enquanto o miolo retém bastante água, a superfície perde umidade, aquece de outro modo e forma a crosta. É por isso que um mesmo bolinho pode sair dourado por fora e úmido por dentro. Na frigideira, a diferença entre a face da panqueca que encosta no metal e a que fica exposta ao ar é ainda mais fácil de perceber.",
           "No micro-ondas, a distribuição do calor também varia. Se for aquecer um mingau já pronto, use intervalos curtos e mexa entre eles. Outra opção é misturar o whey depois de aquecer a aveia. Assim você controla a consistência enquanto acrescenta o pó.",
           "Se o bolo ficou seco ou elástico, olhe para a proporção dos ingredientes. A farinha fornece amido e, no caso do trigo, proteínas que formam o glúten. O whey não cumpre as mesmas funções. Antes de trocar toda a farinha pelo suplemento, teste uma substituição pequena ou use uma receita formulada com whey."
@@ -1176,8 +1176,8 @@
       }
     ],
     "relacionado": "tendencias-de-alimentos-2027",
-    "atualizado": "2026-12-28",
-    "resposta": "Aquecer o whey no café ou na massa de uma panqueca pode mudar a textura sem eliminar a proteína. A intensidade e a duração do aquecimento, o pH e os demais ingredientes influenciam o que acontece com os aminoácidos.",
+    "atualizado": "2026-12-31",
+    "resposta": "Em geral, não. Aquecer o whey protein pode mudar a textura da bebida ou da receita sem eliminar seu valor nutricional. Para reduzir os grumos, misture o pó com um pouco de leite em temperatura ambiente antes de acrescentar o leite quente.",
     "tabela": {
       "titulo": "Quanto de proteína do whey há em cada bolinho?",
       "colunas": [
@@ -1219,12 +1219,35 @@
         "Desnaturação e glicação são a mesma coisa?",
         "Na desnaturação, a proteína muda de forma. Na glicação, açúcares redutores reagem com grupos da proteína e podem diminuir a disponibilidade de aminoácidos como a lisina.",
         4
+      ],
+      [
+        "Pode fazer whey com água quente?",
+        "Sim. Dissolva o pó em um pouco de água em temperatura ambiente e adicione a água quente aos poucos, mexendo.",
+        2
+      ],
+      [
+        "Posso colocar whey no leite quente?",
+        "Sim. Reserve um pouco de leite antes de aquecer, misture com o pó e incorpore o leite quente aos poucos para reduzir os grumos.",
+        2
+      ],
+      [
+        "Pode esquentar whey no micro-ondas?",
+        "Sim. Para reaquecer um mingau com whey, faça pausas curtas e mexa entre elas para distribuir o calor.",
+        3
       ]
     ],
     "sugestoes": [
       "tendencias-de-alimentos-2027",
       "quanto-tempo-comida-fora-da-geladeira-no-calor"
-    ]
+    ],
+    "italicos": {
+      "en": [
+        "Whey protein",
+        "whey protein",
+        "Whey",
+        "whey"
+      ]
+    }
   },
   {
     "slug": "tendencias-de-alimentos-2027",
