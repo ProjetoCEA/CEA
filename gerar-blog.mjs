@@ -187,14 +187,21 @@ for(const a of posts.sort((a,b)=>b.data.localeCompare(a.data))){
   const label=themeLabel(a);
   const vincular=integrar(a);const body=a.secoes.map((s,i)=>{
     assert(Array.isArray(s.paragrafos)&&s.paragrafos.length);
-    toc+='<a href="#tema'+i+'"><b>'+String(i+1).padStart(2,'0')+'</b>'+text(s.indice||s.titulo)+'</a>';
+    toc+='<a href="#tema'+i+'"><b>'+String(i+1).padStart(2,'0')+'</b>'+editorial(a,s.indice||s.titulo)+'</a>';
+    function linkEmpresa(html, pos) {
+      if (!s.linkEmpresa || pos !== 0) return html;
+      const [nome, numero] = s.linkEmpresa;
+      const href = a.fontes[numero-1].url;
+      assert(new URL(href).protocol === 'https:' && html.includes(editorial(a,nome)));
+      return html.replace(editorial(a,nome), () => '<a href="'+text(href)+'">'+editorial(a,nome)+'</a>');
+    }
     const photo=s.imagem?'<figure>'+picture(s.imagem,s.alt)+(s.legenda?'<figcaption>'+text(s.legenda)+'</figcaption>':'')+'</figure>':'';
     const links=(s.referencias||[]).map(n=>{
       assert(Number.isInteger(n)&&n>0&&a.fontes[n-1],'Referência inexistente');
       return '<a href="#fonte-'+n+'" title="'+text(a.fontes[n-1].nome)+'" aria-label="Fonte '+n+'">['+n+']</a>';
     });
     const apoio=links.length?'<p class="apoio">Ver '+(links.length===1?'fonte':'fontes')+' '+links.join(' ')+'</p>':'';
-    return '<section id="tema'+i+'"><h2>'+editorial(a,s.titulo)+'</h2>'+photo.replace('</figure>',atlas(s)+'</figure>')+s.paragrafos.map(p=>'<p>'+vincular(editorial(a,p),i).replace(/Acrocomia aculeata/g,'<i>Acrocomia aculeata</i>').replace(/\[(\d+)\]/g,(m,n)=>{assert(a.fontes[n-1]);return '<a href="#fonte-'+n+'" aria-label="Fonte '+n+'">'+m+'</a>'})+'</p>').join('')+apoio+'</section>'+(a.tabela?.aposSecao===i?complementos({tabela:a.tabela,italicos:a.italicos}):'');
+    return '<section id="tema'+i+'"><h2>'+editorial(a,s.titulo)+'</h2>'+photo.replace('</figure>',atlas(s)+'</figure>')+s.paragrafos.map((p,pos)=>'<p>'+linkEmpresa(vincular(editorial(a,p),i),pos).replace(/Acrocomia aculeata/g,'<i>Acrocomia aculeata</i>').replace(/\[(\d+)\]/g,(m,n)=>{assert(a.fontes[n-1]);return '<a href="#fonte-'+n+'" aria-label="Fonte '+n+'">'+m+'</a>'})+'</p>').join('')+apoio+'</section>'+(a.tabela?.aposSecao===i?complementos({tabela:a.tabela,italicos:a.italicos}):'');
   }).join('\n');
   const refs=a.fontes.map((f,i)=>{
     assert(new URL(f.url).protocol==='https:');

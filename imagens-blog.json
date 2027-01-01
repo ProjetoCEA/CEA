@@ -338,5 +338,45 @@
       "1080": "img/web/quimica7-1080.webp",
       "1536": "img/web/quimica7-1536.webp"
     }
+  },
+  "img/mundo0.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/mundo0-360.webp",
+      "720": "img/web/mundo0-720.webp",
+      "1080": "img/web/mundo0-1080.webp",
+      "1536": "img/web/mundo0-1536.webp"
+    }
+  },
+  "img/mundo1.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/mundo1-360.webp",
+      "720": "img/web/mundo1-720.webp",
+      "1080": "img/web/mundo1-1080.webp",
+      "1536": "img/web/mundo1-1536.webp"
+    }
+  },
+  "img/mundo2.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/mundo2-360.webp",
+      "720": "img/web/mundo2-720.webp",
+      "1080": "img/web/mundo2-1080.webp",
+      "1536": "img/web/mundo2-1536.webp"
+    }
+  },
+  "img/mundo3.png": {
+    "width": 1536,
+    "height": 1024,
+    "variants": {
+      "360": "img/web/mundo3-360.webp",
+      "720": "img/web/mundo3-720.webp",
+      "1080": "img/web/mundo3-1080.webp",
+      "1536": "img/web/mundo3-1536.webp"
+    }
   }
 }

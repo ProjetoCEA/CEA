@@ -1,5 +1,224 @@
 [
   {
+    "data": "2027-01-01",
+    "autor": "Juliano G. Rocha",
+    "tema": "Tendências e inovação",
+    "slug": "alimentos-pelo-mundo-inovacoes-da-industria",
+    "titulo": "Alimentos pelo Mundo: o que a indústria de alimentos está criando em outros países?",
+    "seo": "Alimentos pelo Mundo: inovações da indústria de alimentos | CEA",
+    "capa": "img/mundo0.png",
+    "alt": "Mapa-múndi em aquarela com girassol, aveia, cobertura marrom, lentilhas e massa vermelha.",
+    "sugestoes": [
+      "tendencias-de-alimentos-2027",
+      "bocaiuva-como-usar-na-alimentacao"
+    ],
+    "resumo": "Conheça o gelo de toranja da Morinaga, os confeitos de girassol da Treets e outras invenções que abrem a série Alimentos pelo Mundo.",
+    "resposta": "Na Alemanha, aveia e sementes de girassol viraram ingredientes de uma alternativa ao chocolate. Nos Estados Unidos, há macarrão feito só de lentilha vermelha. O que aproxima esses produtos é o desafio de mudar a receita e ainda conseguir a textura que esperamos na primeira mordida.",
+    "secoes": [
+      {
+        "indice": "O gelo do Japão",
+        "titulo": "O que cabe no copo de Ice Box?",
+        "paragrafos": [
+          "No Japão, quem abre um copo de Ice Box da Morinaga pode mastigar os pedaços de gelo sabor toranja ou despejar água com gás por cima. Conforme o gelo derrete, a bebida ganha sabor. A versão clássica leva 6% de suco de toranja. [3]",
+          "A marca também vende uma versão com pedaços grandes. O tamanho influencia a rapidez com que o gelo derrete. Se dividirmos um cubo em oito cubinhos iguais e os separarmos, a quantidade de gelo continua a mesma, mas a área de contato com a bebida dobra.",
+          "Para que os pedaços cheguem soltos ao consumidor, a temperatura precisa se manter estável no transporte e no freezer da loja. Basta que uma fina camada de água se forme na superfície de dois pedaços encostados e volte a congelar para uni-los.",
+          "O Ice Box abre a série Alimentos pelo Mundo. Ao longo de janeiro, o Blog do CEA vai investigar como se fabricam produtos que vão de um confeito alemão recheado de amendoim a um sorvete vendido em Singapura. Nesse último, um dos ingredientes vem de microrganismos cultivados na Finlândia."
+        ],
+        "linkEmpresa": [
+          "Morinaga",
+          3
+        ]
+      },
+      {
+        "indice": "Doces de Singapura",
+        "titulo": "Como uma proteína finlandesa foi parar nos doces do Festival do Meio do Outono?",
+        "imagem": "img/mundo2.png",
+        "alt": "Representação de um biorreator de bancada e de uma amostra de ingrediente em pó.",
+        "paragrafos": [
+          "Para presentear familiares e amigos no Festival do Meio do Outono de 2024, em Singapura, a Ajinomoto lançou uma caixa de doces com estampas inspiradas na cultura peranakan. Em sua versão dos tradicionais bolinhos da lua, a marca Atlr.72 colocou entre dois biscoitos uma espuma doce parecida com marshmallow. Os quatro sabores eram yuzu, chá verde matcha de Uji, framboesa e cassis. [9]",
+          "Havia também um sanduíche gelado. Entre os biscoitos decorados, o recheio reunia sorvete de baunilha e mochi, uma massa de arroz elástica. Os dois lançamentos tinham em comum o Solein, ingrediente produzido na Finlândia pela Solar Foods. [9]",
+          "O nome identifica um ingrediente rico em proteína que a empresa finlandesa Solar Foods obtém a partir de biomassa microbiana. A expressão “proteína do ar” deixa de fora o organismo que realiza a transformação. O dióxido de carbono fornece carbono e a produção também depende de energia e de outros nutrientes. [7]",
+          "Antes da festa, o Solein já tinha aparecido em outro corredor do comércio de Singapura. A finlandesa Fazer vendeu em lojas selecionadas da rede Cocoa Tree uma edição limitada da barra Taste the Future, com chocolate amargo 70%, avelã, morango desidratado e flocos crocantes de aveia. [6]",
+          "Há uma diferença importante para quem vai formular cada receita. Na espuma, é preciso manter bolhas de ar no recheio. No sorvete, entram em cena também os cristais de gelo. Na barra, a umidade que chega aos flocos de aveia pode tirar a crocância."
+        ]
+      },
+      {
+        "indice": "Amendoim alemão",
+        "titulo": "O que há entre o amendoim e a casquinha de açúcar da Treets?",
+        "imagem": "img/mundo1.png",
+        "alt": "Aquarela com embalagens imaginárias de doces, massa de lentilha e gelo de toranja.",
+        "paragrafos": [
+          "Na Alemanha, a Treets manteve o amendoim no centro e a casquinha de açúcar por fora. A novidade da versão vegana anunciada em setembro de 2024 ficou escondida entre os dois. Na camada marrom que envolve o amendoim, a empresa usou ChoViva, uma cobertura à base de sementes de girassol, sem cacau. [10]",
+          "Em fevereiro de 2024, a empresa alemã Planet A Foods anunciou a chegada de produtos com ChoViva às redes REWE e PENNY. Na formulação apresentada naquele lançamento, a aveia e as sementes de girassol faziam parte de uma alternativa ao chocolate sem cacau. [1]",
+          "Para entender o trabalho de desenvolver essa cobertura, vale separar duas etapas da mastigação. Primeiro se rompe a casquinha rígida. Depois, a camada de gordura e partículas sólidas se espalha entre a língua e o céu da boca. É nessa segunda etapa que uma cobertura pode parecer cremosa ou deixar uma sensação arenosa.",
+          "Em um estudo com chocolate derretido, Rodrigues e colegas mediram como varia o atrito quando muda a quantidade de gordura. O experimento oferece uma maneira de estudar a textura de uma cobertura. Para comparar a versão de girassol à de cacau seria preciso testar as duas nas mesmas condições. [2]"
+        ]
+      },
+      {
+        "indice": "O teste da panela",
+        "titulo": "Como saber se um macarrão de lentilha resiste ao cozimento?",
+        "paragrafos": [
+          "Nos Estados Unidos, a Barilla vende um penne feito só de lentilha vermelha. [4] Como saber se os tubos resistem à fervura? Uma forma de comparar duas massas é medir quanto de cada uma se desprende durante o cozimento e vai parar na água da panela.",
+          "Uma equipe liderada por Andrea Bresciani comparou três caminhos. Em dois deles, os pesquisadores partiram de lentilha crua e mudaram as condições da extrusão, processo em que a massa é forçada a passar por uma abertura que lhe dá forma. No terceiro, a lentilha recebeu tratamento térmico antes da extrusão convencional. [5]",
+          "Depois de cozinhar a massa, é possível recolher a água, evaporá-la e pesar os sólidos que ficaram. Quanto mais material se desprende do macarrão, maior é a perda no cozimento. No ensaio, a menor perda foi de 5,7%, na amostra feita com lentilha previamente tratada pelo calor. [5]",
+          "Isso equivale a 5,7 gramas de sólidos na água para cada 100 gramas de massa seca. O resultado veio das amostras preparadas pelos pesquisadores. A Barilla informa qual lentilha usa, mas a lista de ingredientes não revela se a farinha passou por esse tratamento térmico. [4] [5]"
+        ]
+      },
+      {
+        "indice": "Skyr islandês",
+        "titulo": "Quanto leite cabe em uma colher de skyr?",
+        "paragrafos": [
+          "A Icelandic Provisions calcula que usa quase quatro xícaras de leite para obter uma de skyr. A marca produz na América do Norte com culturas de origem islandesa. Na linha com frutas, combina pêssego com amora-ártica e morango com lingonberry, uma pequena fruta vermelha de regiões frias. [11]",
+          "O que acontece com as outras três xícaras? Durante a fermentação, a acidez aumenta e as proteínas do leite formam uma rede que retém água. Ao separar parte do soro, o fabricante concentra a porção que fica na colher. O líquido que sai leva consigo água, lactose e minerais. [12]"
+        ],
+        "linkEmpresa": [
+          "Icelandic Provisions",
+          11
+        ]
+      },
+      {
+        "indice": "Ingredientes brasileiros",
+        "titulo": "E se o ponto de partida fosse o caju?",
+        "imagem": "img/mundo3.png",
+        "alt": "Caju com castanha, frutos da bocaiuva e uma pequena porção de farinha em aquarela botânica.",
+        "paragrafos": [
+          "Depois que o suco é extraído, sobra uma porção fibrosa do caju. No Ceará, pesquisadores da Embrapa Agroindústria Tropical desenvolveram duas formulações de hambúrguer com essa fibra. Uma delas combinava o ingrediente com feijão-caupi. [8]",
+          "O destino da fibra muda conforme a receita. Num suco, o excesso de fios pode incomodar quem bebe. Em um hambúrguer, esses mesmos fios ajudam a compor a textura da mordida. Para ajustar a receita, um teste possível seria comparar discos com a mesma quantidade de feijão e diferentes tamanhos de fibra, medindo quanta água cada um perde na chapa.",
+          "Na próxima reportagem de Alimentos pelo Mundo, voltamos à Alemanha para acompanhar o caminho da semente de girassol até a cobertura do amendoim. Em que etapa do preparo surgem os aromas que lembram cacau?"
+        ]
+      }
+    ],
+    "perguntas": [
+      [
+        "O que é o Ice Box japonês?",
+        "É um gelo em pedaços da Morinaga. A versão de toranja tem 6% de suco e pode ser consumida pura ou com uma bebida.",
+        0
+      ],
+      [
+        "Quais produtos usaram Solein em Singapura?",
+        "A barra Taste the Future da Fazer, os bolinhos da lua e o sanduíche de sorvete da Atlr.72.",
+        1
+      ],
+      [
+        "Como se mede a perda de sólidos no cozimento do macarrão?",
+        "Os pesquisadores recolhem a água do cozimento, evaporam a água e pesam o resíduo que a massa deixou na panela.",
+        3
+      ]
+    ],
+    "fontes": [
+      {
+        "nome": "PLANET A FOODS. ChoViva available at REWE. Planegg, 7 fev. 2024.",
+        "url": "https://planet-a-foods.com/de/presse/artikel/or0iwkvc5ezsfq1k5ikxw0fg/choviva-available-at-rewe"
+      },
+      {
+        "nome": "RODRIGUES, S. A. et al. Frictional behaviour of molten chocolate as a function of fat content. Food & Function, v. 12, n. 6, p. 2457–2467, 2021.",
+        "url": "https://doi.org/10.1039/D0FO03378B"
+      },
+      {
+        "nome": "MORINAGA. Ice Box. Catálogo de produtos. Japão, [s. d.].",
+        "url": "https://www.morinaga.co.jp/icebox/"
+      },
+      {
+        "nome": "BARILLA. Red Lentil Penne Pasta. Estados Unidos, [s. d.].",
+        "url": "https://www.barilla.com/en-us/products/pasta/legume/red-lentil-penne"
+      },
+      {
+        "nome": "BRESCIANI, A. et al. Pasta from Red Lentils (Lens culinaris): The Effect of Pasta-Making Process on Starch and Protein Features, and Cooking Behavior. Foods, v. 11, n. 24, 4040, 2022.",
+        "url": "https://doi.org/10.3390/foods11244040"
+      },
+      {
+        "nome": "SOLAR FOODS. A new snack bar launched in Singapore demonstrates the versatility of Solein. 2024.",
+        "url": "https://solarfoods.com/a-new-snack-bar-launched-in-singapore-demonstrates-the-versatility-of-solein/"
+      },
+      {
+        "nome": "SOLAR FOODS. Solar Foods and Ajinomoto. Comunicado de imprensa, 18 jul. 2025.",
+        "url": "https://solarfoods.com/wp-content/uploads/2025/07/Press-release_Ajinomoto_18.7.2025_Final.pdf"
+      },
+      {
+        "nome": "EMBRAPA. Hambúrguer de caju aproveita fibra descartada da indústria. Fortaleza, 2015.",
+        "url": "https://www.embrapa.br/pt/agencia-de-noticias-embrapa/busca-de-noticias/-/noticia/6659300/hamburguer-de-caju-aproveita-fibra-descartada-da-industria"
+      },
+      {
+        "nome": "AJINOMOTO. Atlr.72 Flowering Mooncakes e Ice Cream Sandwich. Comunicado com fotos dos produtos, 2024.",
+        "url": "https://solarfoods.com/wp-content/uploads/2024/08/Ajinomoto-Atlr.72-Press-release_2024_08_09E.pdf"
+      },
+      {
+        "nome": "PLANET A FOODS. Lançamento de Treets com ChoViva, 19 set. 2024.",
+        "url": "https://planet-a-foods.com/press/articles/usz46xv9zcxj1owtkoz7jgpo/treets-launch-with-choviva"
+      },
+      {
+        "nome": "ICELANDIC PROVISIONS. Produtos e fabricação do skyr.",
+        "url": "https://www.icelandicprovisions.com/"
+      },
+      {
+        "nome": "The effect of acid whey composition on the removal of calcium and lactate during electrodialysis. International Dairy Journal, 2021.",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0958694621000133"
+      }
+    ],
+    "italicos": {
+      "en": [
+        "Ice Box",
+        "Red Lentil Penne Pasta",
+        "Food & Function",
+        "Foods",
+        "ChoViva available at REWE",
+        "Frictional behaviour of molten chocolate as a function of fat content",
+        "Pasta from Red Lentils (Lens culinaris): The Effect of Pasta-Making Process on Starch and Protein Features, and Cooking Behavior",
+        "A new snack bar launched in Singapore demonstrates the versatility of Solein",
+        "Taste the Future",
+        "marshmallow",
+        "lingonberry",
+        "Icelandic Provisions",
+        "Treets",
+        "Planet A Foods",
+        "Solar Foods",
+        "Cocoa Tree",
+        "freezer",
+        "Flowering Mooncakes",
+        "Ice Cream Sandwich",
+        "International Dairy Journal",
+        "The effect of acid whey composition on the removal of calcium and lactate during electrodialysis"
+      ],
+      "it": [
+        "penne",
+        "Penne",
+        "Barilla",
+        "Andrea Bresciani"
+      ],
+      "ko": [
+        "kimchi"
+      ],
+      "is": [
+        "skyr",
+        "Skyr"
+      ],
+      "ja": [
+        "Morinaga",
+        "Ajinomoto",
+        "Atlr.72",
+        "yuzu",
+        "matcha",
+        "Uji",
+        "mochi"
+      ],
+      "de": [
+        "ChoViva",
+        "REWE",
+        "PENNY"
+      ],
+      "fi": [
+        "Fazer",
+        "Solein"
+      ],
+      "ms": [
+        "peranakan"
+      ],
+      "fr": [
+        "cassis"
+      ]
+    }
+  },
+  {
     "data": "2026-12-31",
     "autor": "Juliano G. Rocha",
     "tema": "Ciência na cozinha",
